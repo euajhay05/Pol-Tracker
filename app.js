@@ -436,7 +436,7 @@
 
   const SUPABASE_URL = 'https://lufmszmhflmecvpislwy.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_z8a0uQ0ri_txFoxzPvYV2A_4xRG44N-';
-  const SUPABASE_ROW_URL = `${SUPABASE_URL}/rest/v1/tracker_state?id=eq.1`;
+  const SUPABASE_STATE_URL = `${SUPABASE_URL}/rest/v1/tracker_state`;
 
   /* ---------------- auth (real Supabase email + password login) ---------------- */
 
@@ -455,6 +455,25 @@
     while (s.length % 4) s += '=';
     return JSON.parse(atob(s));
   }
+  // v199: each signed in person has their own row in tracker_state (user_id = their uid).
+  // Personal mode hides the freelance parts (shoots, clients, gear, documents).
+  const PROFILES = {
+    '295c2b20-8c7a-4ab3-a02a-78235844992e': { mode: 'full', name: 'Pol' },
+    '35c58105-2ed9-474f-9faf-29dadec528dc': { mode: 'personal', name: 'Elijah' },
+  };
+  const PERSONAL_HIDDEN_VIEWS = new Set(['shoots', 'clients', 'gear', 'docs']);
+  let CURRENT_UID = null;
+  function decodeUid() {
+    try {
+      if (!accessToken) return null;
+      const payload = b64urlToJson(accessToken.split('.')[1]);
+      return (payload && payload.sub) || null;
+    } catch (e) { return null; }
+  }
+  function currentProfile() { return PROFILES[CURRENT_UID] || { mode: 'full', name: 'Pol' }; }
+  function isPersonal() { return currentProfile().mode === 'personal'; }
+  function isOwner() { return CURRENT_UID === OWNER_UID; }
+  function rowUrl() { return `${SUPABASE_STATE_URL}?user_id=eq.${encodeURIComponent(CURRENT_UID || 'none')}`; }
   function decodeIsViewer() {
     try {
       if (!accessToken) return false;
@@ -976,19 +995,21 @@
   async function fetchRemoteState() {
     // select=* so a column that may not exist yet (e.g. other_income before its migration)
     // never 400s the whole load; applyPersistedData just skips columns that are absent.
-    const res = await authedFetch(`${SUPABASE_ROW_URL}&select=*`);
+    if (!CURRENT_UID) throw new Error('No signed in user');
+    const res = await authedFetch(`${rowUrl()}&select=*`);
     if (!res.ok) throw new Error('Failed to load remote state: ' + res.status);
     const rows = await res.json();
     return rows[0] || null;
   }
 
   // --- offline (view-only) support ---
-  const DATA_CACHE_KEY = 'shoottracker_data_cache';
+  // The owner keeps the original cache key; anyone else gets their own, so data never mixes on a shared device.
+  function dataCacheKey() { return (!CURRENT_UID || CURRENT_UID === OWNER_UID) ? 'shoottracker_data_cache' : 'shoottracker_data_cache_' + CURRENT_UID; }
   function saveDataCache(remote) {
-    try { localStorage.setItem(DATA_CACHE_KEY, JSON.stringify(remote)); } catch (e) { /* storage full/unavailable */ }
+    try { localStorage.setItem(dataCacheKey(), JSON.stringify(remote)); } catch (e) { /* storage full/unavailable */ }
   }
   function loadDataCache() {
-    try { const raw = localStorage.getItem(DATA_CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+    try { const raw = localStorage.getItem(dataCacheKey()); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
   }
   // Copy a persisted-columns object (from the server OR the offline cache) into state,
   // applying the same normalizations used on load.
@@ -1052,12 +1073,15 @@
     changedKeys.forEach(k => { payload[PERSIST_COLUMNS[k]] = state[k]; });
     showSaveStatus('saving');
     try {
-      const res = await authedFetch(SUPABASE_ROW_URL, {
+      const res = await authedFetch(`${rowUrl()}&select=id`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      // A PATCH the database refuses by policy still returns 200 with no rows, so count it as failed.
+      const updated = await res.json().catch(() => null);
+      if (!Array.isArray(updated) || updated.length === 0) throw new Error('No row updated');
       lastFailedKeys = null;
       showSaveStatus('saved');
     } catch (e) {
@@ -1731,7 +1755,7 @@
     const yearlyGoalIncome = 1200000;
     const yearlyProgressPercent = Math.min(100, Math.round((combinedTotalAll / yearlyGoalIncome) * 100));
 
-    const userFirstName = 'Pol';
+    const userFirstName = currentProfile().name;
     const liveDateTimeLabel = new Date().toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
     const WEEK_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -1964,17 +1988,17 @@
       </div>
       <nav class="navlist">
         ${navBtn('dashboard', 'layout-dashboard', 'Dashboard')}
-        <div class="nav-section">Production</div>
+        ${isPersonal() ? '' : `<div class="nav-section">Production</div>
         ${navBtn('shoots', 'video', 'Shoots')}
-        ${navBtn('clients', 'user', 'Clients')}
+        ${navBtn('clients', 'user', 'Clients')}`}
         <div class="nav-section">Money</div>
         ${navBtn('finances', 'wallet', 'Income')}
         ${navBtn('expenses', 'receipt', 'Expenses')}
         ${navBtn('loans', 'building-bank', 'Loans')}
         ${navBtn('goals', 'target-arrow', 'Goals')}
-        ${navBtn('gear', 'camera', 'Gear ROI')}
+        ${isPersonal() ? '' : navBtn('gear', 'camera', 'Gear ROI')}
         <div class="nav-section">Tools</div>
-        ${navBtn('docs', 'file-text', 'Documents')}
+        ${isPersonal() ? '' : navBtn('docs', 'file-text', 'Documents')}
         ${navBtn('insights', 'chart-bar', 'Insights')}
       </nav>
       <button type="button" class="nav-btn" style="margin-top:auto" data-action="change-password" title="Change password">
@@ -1992,8 +2016,8 @@
     return `
     <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px">
       <div>
-        <div class="sg" style="font-size:30px;font-weight:700;letter-spacing:-0.01em">Welcome Back, <span style="color:oklch(0.4 0.13 150)">${esc(ctx.userFirstName)}</span></div>
-        <div class="page-sub">Your production priorities at a glance</div>
+        <div class="sg" style="font-size:30px;font-weight:700;letter-spacing:-0.01em">${isPersonal() ? 'Hi, ' : 'Welcome Back, '}<span style="color:oklch(0.4 0.13 150)">${esc(ctx.userFirstName)}</span></div>
+        <div class="page-sub">${isPersonal() ? 'Your money at a glance' : 'Your production priorities at a glance'}</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
         ${installReady ? `<button type="button" data-action="install-app" class="btn-primary" style="padding:10px 16px">⬇ Install app</button>` : ''}
@@ -2028,7 +2052,7 @@
       </div>
     </div>` : ''}
 
-    <div class="dash-hero-grid" style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch">
+    <div class="dash-hero-grid" style="display:grid;grid-template-columns:${isPersonal() ? '1fr' : '1.1fr 1fr'};gap:16px;margin-bottom:16px;align-items:stretch">
       <div style="background:linear-gradient(160deg, oklch(0.42 0.14 150), oklch(0.28 0.1 155));border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;color:oklch(1 0 0);min-height:150px">
         <div style="display:flex;justify-content:space-between;align-items:flex-start">
           <div style="font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:oklch(0.9 0.05 150)">${ctx.dashMonthKey === THIS_MONTH_KEY ? 'This Month' : 'Viewing Month'}</div>
@@ -2051,9 +2075,10 @@
         </div>
         <div style="display:flex;gap:26px;margin-top:14px;flex-wrap:wrap">
           <div><div style="font-size:11px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Net Profit</div><div data-count-up="${Math.round(ctx.dashNetProfit)}" data-count-prefix="₱" style="font-size:16px;font-weight:700;margin-top:2px">₱0</div></div>
-          <div><div style="font-size:11px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Pending</div><div data-count-up="${Math.round(ctx.outstanding)}" data-count-prefix="₱" style="font-size:16px;font-weight:700;margin-top:2px">₱0</div></div>
+          ${isPersonal() ? '' : `<div><div style="font-size:11px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Pending</div><div data-count-up="${Math.round(ctx.outstanding)}" data-count-prefix="₱" style="font-size:16px;font-weight:700;margin-top:2px">₱0</div></div>`}
         </div>
       </div>
+      ${isPersonal() ? '' : `
       <div class="card" style="display:flex;flex-direction:column">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
           <div class="card-title" style="margin-bottom:0">This Week</div>
@@ -2077,10 +2102,10 @@
             </div>`).join('')}
           ${ctx.weekAgendaMore > 0 ? `<div style="font-size:11px;color:oklch(0.5 0.015 150);text-align:center;margin-top:2px">+ ${ctx.weekAgendaMore} more this week</div>` : ''}
         </div>`}
-      </div>
+      </div>`}
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+    ${isPersonal() ? '' : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
       ${ctx.statCards.map(sc => sc.split ? `
         <button type="button" data-action="chip-open" data-key="${sc.key}" style="all:unset;cursor:pointer;min-width:0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg, oklch(0.4 0.13 150), oklch(0.3 0.1 150));color:oklch(1 0 0)">
           <div style="display:flex;align-items:center;justify-content:space-between">
@@ -2135,6 +2160,7 @@
       </div>
     </div>
 
+    `}
     <div style="margin-top:20px">
       <div class="card-title">Goals</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
@@ -2494,7 +2520,7 @@
       </div>
     </div>
     <div class="tabbar" style="margin-bottom:24px">
-      ${tab('sidehustle', 'Side Hustle')}${tab('fulltime', 'Full-Time')}${tab('other', 'Other')}${tab('combined', 'Combined')}
+      ${isPersonal() ? '' : tab('sidehustle', 'Side Hustle')}${tab('fulltime', 'Full-Time')}${tab('other', 'Other')}${tab('combined', 'Combined')}
     </div>
     ${state.financeTab === 'sidehustle' ? sideHustle : state.financeTab === 'fulltime' ? fullTime : state.financeTab === 'other' ? other : combined}`;
   }
@@ -3113,7 +3139,7 @@
     <div class="page-head">
       <div><div class="page-title sg">Insights</div><div class="page-sub">AI-generated analysis of your business</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn-primary" data-action="monthly-report" title="Generate a clean PDF summary of this month (shoots, revenue, expenses, net)">📄 Monthly Report</button>
+        ${isPersonal() ? '' : `<button type="button" class="btn-primary" data-action="monthly-report" title="Generate a clean PDF summary of this month (shoots, revenue, expenses, net)">📄 Monthly Report</button>`}
         <button type="button" class="btn-telegram" data-action="export-data-csv" title="Download separate CSV files for Shoots, Expenses, Income, Clients, Loans, and Goals">⬇ Export Data</button>
         <button type="button" class="btn-telegram" data-action="backup-download" title="Download a full backup (single JSON file) of ALL your data">⬇ Backup</button>
         <button type="button" class="btn-telegram" data-action="backup-restore" title="Restore all data from a backup file — replaces your current data">⬆ Restore</button>
@@ -3139,12 +3165,12 @@
         ${ctx.smartInsights.mover.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:oklch(0.95 0.06 45);color:oklch(0.62 0.17 45)">▲ ${ctx.smartInsights.mover.pct}% vs last month</span></div>` : ''}
         <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:9px;line-height:1.5">Dito pinaka lumaki yung gastos mo. Last month: ${esc(ctx.smartInsights.mover.lastLabel)}.</div>
       </div>` : ''}
-      <div class="card" style="padding:16px">
+      ${isPersonal() ? '' : `      <div class="card" style="padding:16px">
         <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0.015 150)"><span>📷</span> Gear payback</div>
         <div class="sg" style="font-size:22px;font-weight:700;margin-top:8px">${ctx.smartInsights.gear.pct}% bawi</div>
         <div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:oklch(0.93 0.06 150);color:oklch(0.5 0.14 150)">${ctx.smartInsights.gear.reached ? 'fully recovered' : 'on track'}</span></div>
         <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:9px;line-height:1.5">${ctx.smartInsights.gear.reached ? 'Bawi na ang gear mo, surplus na ang susunod.' : (ctx.smartInsights.gear.payLabel ? 'Sa pace ng side income mo, fully recovered mga ' + esc(ctx.smartInsights.gear.payLabel) + '.' : esc(ctx.smartInsights.gear.remainingLabel) + ' na lang bago fully bawi.')}</div>
-      </div>
+      </div>`}
     </div>` : ''}
     <div class="card" style="margin-bottom:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
@@ -3216,7 +3242,7 @@
           ? `<button type="button" data-action="chip-open" data-key="${ic.clickKey}" style="all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px">${header}${inner}</button>`
           : `<div class="card">${header}${inner}</div>`;
       }).join('')}
-      <div class="card" style="margin-top:16px">
+      ${!isOwner() ? '' : `      <div class="card" style="margin-top:16px">
         <div class="card-title sg" style="font-size:15px;margin-bottom:4px">Auto Backups</div>
         <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-bottom:14px">Kusang kumukuha ng kopya sa server kada araw at bago mag restore. Hinahawakan ang huling 20, para ligtas kahit ma overwrite ang data.</div>
         ${(ctx.snapshots && ctx.snapshots.length) ? ctx.snapshots.map((s, i) => `
@@ -3232,7 +3258,7 @@
           <button type="button" data-action="snapshot-now" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:oklch(0.4 0.13 150);background:oklch(0.93 0.06 150);padding:9px 14px;border-radius:10px">Save backup now</button>
           <button type="button" data-action="snapshot-refresh" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:oklch(0.5 0.015 150);background:var(--card2);padding:9px 14px;border-radius:10px">Refresh</button>
         </div>
-      </div>
+      </div>`}
     </div>`;
   }
 
@@ -4327,6 +4353,7 @@
   let ctxGlobal = null;
 
   function render() {
+    if (isPersonal() && PERSONAL_HIDDEN_VIEWS.has(state.view)) state = { ...state, view: 'dashboard' };
     const active = document.activeElement;
     const activeBind = active && active.dataset ? active.dataset.bind : null;
     const selStart = active && 'selectionStart' in active ? active.selectionStart : null;
@@ -6101,8 +6128,10 @@
 
   async function init() {
     markActive();
-    IS_VIEWER = decodeIsViewer();
-    try { ensureViewerStyles(); document.body.classList.toggle('viewer', IS_VIEWER); } catch (e) { /* ignore */ }
+    CURRENT_UID = decodeUid();
+    IS_VIEWER = false; // v199: everyone edits their own row, no more view only mode
+    try { document.body.classList.toggle('viewer', false); } catch (e) { /* ignore */ }
+    if (isPersonal()) state = { ...state, financeTab: 'fulltime' };
     startIdleWatch();
     wireListeners();
     startClockInterval();
@@ -6112,6 +6141,21 @@
     try {
       const remote = await fetchRemoteState();
       offlineMode = false;
+      if (!remote) {
+        // No row for this account. Never fall back to empty data, since a save would have nowhere to go.
+        const noRowApp = document.getElementById('app');
+        noRowApp.innerHTML = `
+          <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px">
+            <div style="width:360px;max-width:100%;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;text-align:center">
+              <div class="sg" style="font-weight:700;font-size:16px">No tracker set up for this account yet</div>
+              <div style="color:var(--text-dim);font-size:13px;line-height:1.55">Your login works, but there is no data space linked to it. Ask Pol to set it up, then log in again.</div>
+              <button type="button" id="no-row-logout" class="btn-primary" style="text-align:center">Log out</button>
+            </div>
+          </div>`;
+        const outBtn = document.getElementById('no-row-logout');
+        if (outBtn) outBtn.addEventListener('click', () => { clearSession(); location.reload(); });
+        return;
+      }
       if (remote) {
         applyPersistedData(remote);
         saveDataCache(remote); // keep a local copy so the app can show data offline (view-only)
@@ -6166,14 +6210,14 @@
     try {
       const savedView = localStorage.getItem('shoottracker_last_view');
       const VALID_VIEWS = ['dashboard', 'shoots', 'clients', 'finances', 'expenses', 'loans', 'goals', 'docs', 'insights'];
-      if (savedView && VALID_VIEWS.includes(savedView)) {
+      if (savedView && VALID_VIEWS.includes(savedView) && !(isPersonal() && PERSONAL_HIDDEN_VIEWS.has(savedView))) {
         state = { ...state, view: savedView };
       }
     } catch (e) { /* storage unavailable */ }
 
     render();
     refreshUsdRate(); // fire-and-forget: fetch live USD→PHP for the Foreign estimate
-    if (!offlineMode) bootstrapSnapshots(); // fire-and-forget: daily auto backup + load the snapshot list
+    if (!offlineMode && isOwner()) bootstrapSnapshots(); // fire-and-forget: daily auto backup + load the snapshot list
   }
 
   // Fetches the current mid-market USD→PHP rate (keyless, free) once every ~12h and caches it
