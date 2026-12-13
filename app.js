@@ -694,6 +694,29 @@
     }
   }
 
+  // Password reset by 6 digit code (immune to email link scanners that consume one time links).
+  // Verifies the recovery OTP for this email and returns a session to use for the password update.
+  async function verifyRecoveryCode(email, token) {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'recovery', email: email, token: token }),
+    });
+    if (!res.ok) {
+      let msg = 'That code did not work. Check the 6 digits, or send a new code.';
+      try {
+        const j = await res.json();
+        const m = j.msg || j.message || j.error_description || '';
+        if (/expired/i.test(m)) msg = 'That code has expired. Send a new one and use it right away.';
+        else if (m) msg = m;
+      } catch (e) { /* keep default */ }
+      throw new Error(msg);
+    }
+    const j = await res.json();
+    if (!j.access_token) throw new Error('That code did not work. Send a new code.');
+    return { access_token: j.access_token, refresh_token: j.refresh_token, expires_in: j.expires_in || 3600 };
+  }
+
   function authCard(inner) {
     return `
       <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px">
@@ -761,13 +784,13 @@
     }
     app.innerHTML = authCard(`
       <div class="sg" style="font-weight:700;font-size:16px;text-align:center">Forgot password</div>
-      ${authNoteHtml('Enter your email and we will send you a link to choose a new password.')}
+      ${authNoteHtml('Enter your email and we will send you a 6 digit code to choose a new password.')}
       <div class="field">
         <label>Email</label>
         <input type="email" id="fp-email" placeholder="you@email.com" autocomplete="username"/>
       </div>
       ${authErrorHtml(errorMsg)}
-      <button type="submit" class="btn-primary" style="text-align:center" id="fp-submit">Send reset link</button>
+      <button type="submit" class="btn-primary" style="text-align:center" id="fp-submit">Send reset code</button>
       <button type="button" id="fp-back" style="${linkBtnStyle}">Back to sign in</button>`);
     const emailInput = document.getElementById('fp-email');
     emailInput.focus();
@@ -780,9 +803,61 @@
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
         await requestPasswordReset(email);
-        renderForgotPasswordScreen(null, email);
+        renderResetCodeScreen(email);
       } catch (err) {
         renderForgotPasswordScreen(err.message);
+      }
+    });
+  }
+
+  // After a reset code is requested: enter the 6 digit code plus the new password in one step.
+  function renderResetCodeScreen(email, errorMsg) {
+    const app = document.getElementById('app');
+    app.innerHTML = authCard(`
+      <div class="sg" style="font-weight:700;font-size:16px;text-align:center">Enter your reset code</div>
+      ${authNoteHtml(`We emailed a 6 digit code to ${email}. Type it below with your new password. Check Spam too. The code still works even when an email link does not.`)}
+      <div class="field">
+        <label>6 digit code</label>
+        <input type="text" id="rc-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"/>
+      </div>
+      <div class="field">
+        <label>New password</label>
+        <input type="password" id="rc-new" placeholder="At least 8 characters" autocomplete="new-password"/>
+      </div>
+      <div class="field">
+        <label>Confirm new password</label>
+        <input type="password" id="rc-confirm" placeholder="Type it again" autocomplete="new-password"/>
+      </div>
+      ${authErrorHtml(errorMsg)}
+      <button type="submit" class="btn-primary" style="text-align:center" id="rc-submit">Save new password</button>
+      <button type="button" id="rc-resend" style="${linkBtnStyle}">Send a new code</button>
+      <button type="button" id="rc-back" style="${linkBtnStyle}">Back to sign in</button>`);
+    document.getElementById('rc-code').focus();
+    document.getElementById('rc-back').addEventListener('click', () => renderLockScreen(false));
+    document.getElementById('rc-resend').addEventListener('click', async () => {
+      const b = document.getElementById('rc-resend');
+      b.disabled = true; b.textContent = 'Sending…';
+      try { await requestPasswordReset(email); b.textContent = 'New code sent'; }
+      catch (err) { renderResetCodeScreen(email, err.message); }
+    });
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('rc-code').value.trim();
+      const pw = document.getElementById('rc-new').value;
+      const pw2 = document.getElementById('rc-confirm').value;
+      if (!/^\d{6}$/.test(code)) { renderResetCodeScreen(email, 'Enter the 6 digit code from the email.'); return; }
+      if (pw.length < 8) { renderResetCodeScreen(email, 'Password must be at least 8 characters.'); return; }
+      if (pw !== pw2) { renderResetCodeScreen(email, 'The two passwords do not match.'); return; }
+      const btn = document.getElementById('rc-submit');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      try {
+        const sess = await verifyRecoveryCode(email, code);
+        saveSession(sess);
+        markActive();
+        await updatePassword(pw);
+        init();
+      } catch (err) {
+        renderResetCodeScreen(email, err.message);
       }
     });
   }
