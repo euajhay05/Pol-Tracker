@@ -1397,7 +1397,9 @@ function computeReports(opts) {
   if (metric === 'pending') total = shoots.filter(s => s.status !== 'tentative').reduce((a, s) => a + Math.max((Number(s.package) || 0) - (Number(s.paid) || 0), 0), 0);
   else total = valOf(metric, periodStart, periodEnd);
   const prevTotal = valOf(metric, prevStart, prevEnd);
-  const deltaPct = prevTotal > 0 ? Math.round((total - prevTotal) / prevTotal * 100) : null;
+  const prevMeaningful = prevTotal > 0 && prevTotal >= Math.abs(total) * 0.05;
+  let deltaPct = prevMeaningful ? Math.round((total - prevTotal) / prevTotal * 100) : null;
+  if (deltaPct !== null && Math.abs(deltaPct) > 999) deltaPct = deltaPct > 0 ? 999 : -999;
   const downIsGood = (metric === 'expenses' || metric === 'pending');
   const deltaGood = deltaPct === null ? true : (downIsGood ? deltaPct <= 0 : deltaPct >= 0);
 
