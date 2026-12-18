@@ -994,6 +994,7 @@
       editingDocId: null,
       insightsChartYear: TODAY.getFullYear(),
       insightsChartSelectedMonth: THIS_MONTH_KEY,
+      reportsMetric: 'income', reportsRange: 'year',
       chipModal: null,
       shootsSearch: '', clientsSearch: '', expensesSearch: '', loansSearch: '', goalsSearch: '',
     };
@@ -1314,6 +1315,214 @@
     // (paidDate) if the user set one; otherwise fall back to the shoot date's month.
     return (((s.paidDate || s.date) || '').slice(0, 7) === monthKey) ? (Number(s.paid) || 0) : 0;
   }
+
+  /* ---------------- reports block (monochrome) ---------------- */
+/* Pol Tracker — Reports block (monochrome "how your month turns into profit").
+   Self contained so it can be unit tested, then spliced into app.js inside the IIFE.
+   Depends only on values already in scope there: state arrays + shootPaymentsOf + fmtMoney + esc + TODAY. */
+
+// ---- compute ----
+function computeReports(opts) {
+  const { shoots, expenses, fullTimeIncome, otherIncome, shootPaymentsOf, today, metric, range } = opts;
+  const pad = n => String(n).padStart(2, '0');
+  const lastDay = (y, m /*1-12*/) => new Date(y, m, 0).getDate();
+  const inR = (d, s, e) => !!d && d >= s && d <= e;
+
+  const ftIn = (s, e) => fullTimeIncome.filter(f => inR(f.date, s, e)).reduce((a, f) => a + (Number(f.amount) || 0), 0);
+  const otIn = (s, e) => (otherIncome || []).filter(o => inR(o.date, s, e)).reduce((a, o) => a + (Number(o.amount) || 0), 0);
+  const shootCollectedBetween = (sh, s, e) => {
+    const ps = shootPaymentsOf(sh);
+    if (ps.length) return ps.reduce((sum, p) => sum + (inR(p.date, s, e) ? (Number(p.amount) || 0) : 0), 0);
+    const d = (sh.paidDate || sh.date) || '';
+    return inR(d, s, e) ? (Number(sh.paid) || 0) : 0;
+  };
+  const collectedIn = (s, e) => shoots.reduce((a, sh) => a + shootCollectedBetween(sh, s, e), 0);
+  const incomeIn = (s, e) => ftIn(s, e) + otIn(s, e) + collectedIn(s, e);
+  const expIn = (s, e) => expenses.filter(x => inR(x.date, s, e)).reduce((a, x) => a + (Number(x.amount) || 0), 0);
+  const pendingIn = (s, e) => shoots
+    .filter(sh => inR(sh.date, s, e) && sh.status !== 'tentative')
+    .reduce((a, sh) => a + Math.max((Number(sh.package) || 0) - (Number(sh.paid) || 0), 0), 0);
+  const shootsCountIn = (s, e) => shoots.filter(sh => inR(sh.date, s, e) && sh.status !== 'tentative').length;
+
+  const valOf = (m, s, e) => m === 'income' ? incomeIn(s, e)
+    : m === 'expenses' ? expIn(s, e)
+    : m === 'net' ? incomeIn(s, e) - expIn(s, e)
+    : pendingIn(s, e);
+
+  // buckets for the active range
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const Y = today.getFullYear();
+  let buckets = [], periodStart, periodEnd, prevStart, prevEnd, rangeWord, periodWord, unit;
+
+  if (range === 'month') {
+    const m = today.getMonth() + 1, ld = lastDay(Y, m);
+    const weeks = [[1, 7], [8, 14], [15, 21], [22, ld]];
+    buckets = weeks.map((w, i) => ({ label: 'Wk' + (i + 1), s: `${Y}-${pad(m)}-${pad(w[0])}`, e: `${Y}-${pad(m)}-${pad(w[1])}` }));
+    periodStart = `${Y}-${pad(m)}-01`; periodEnd = `${Y}-${pad(m)}-${pad(ld)}`;
+    const pm = m === 1 ? 12 : m - 1, py = m === 1 ? Y - 1 : Y;
+    prevStart = `${py}-${pad(pm)}-01`; prevEnd = `${py}-${pad(pm)}-${pad(lastDay(py, pm))}`;
+    rangeWord = 'this month'; periodWord = 'month'; unit = 'week';
+  } else if (range === 'all') {
+    const years = [];
+    const allDates = [].concat(
+      shoots.map(s => s.date), expenses.map(e => e.date), fullTimeIncome.map(f => f.date), (otherIncome || []).map(o => o.date)
+    ).filter(Boolean).sort();
+    const firstY = allDates.length ? Number(allDates[0].slice(0, 4)) : Y;
+    for (let y = firstY; y <= Y; y++) years.push(y);
+    const show = years.slice(-6);
+    buckets = show.map(y => ({ label: String(y), s: `${y}-01-01`, e: `${y}-12-31` }));
+    periodStart = `${Y}-01-01`; periodEnd = `${Y}-12-31`;
+    prevStart = `${Y - 1}-01-01`; prevEnd = `${Y - 1}-12-31`;
+    rangeWord = 'all time'; periodWord = 'year'; unit = 'year';
+  } else { // year (default)
+    buckets = MON.map((l, i) => ({ label: l, s: `${Y}-${pad(i + 1)}-01`, e: `${Y}-${pad(i + 1)}-${pad(lastDay(Y, i + 1))}` }));
+    periodStart = `${Y}-01-01`; periodEnd = `${Y}-12-31`;
+    prevStart = `${Y - 1}-01-01`; prevEnd = `${Y - 1}-12-31`;
+    rangeWord = 'this year'; periodWord = 'year'; unit = 'month';
+  }
+
+  const labels = buckets.map(b => b.label);
+  const solid = buckets.map(b => valOf(metric, b.s, b.e));
+
+  // secondary (dashed) series + labels
+  let dashed, solidLab, dashedLab;
+  if (metric === 'income') { dashed = buckets.map(b => expIn(b.s, b.e)); solidLab = 'Income'; dashedLab = 'Expenses'; }
+  else if (metric === 'expenses') { dashed = buckets.map(b => incomeIn(b.s, b.e)); solidLab = 'Expenses'; dashedLab = 'Income'; }
+  else if (metric === 'net') { dashed = buckets.map(() => 0); solidLab = 'Net profit'; dashedLab = 'Break even'; }
+  else { dashed = buckets.map(b => collectedIn(b.s, b.e)); solidLab = 'Pending'; dashedLab = 'Collected'; }
+
+  // cards
+  const titleOf = { income: 'Income', expenses: 'Expenses', net: 'Net profit', pending: 'Pending' }[metric];
+  let total;
+  if (metric === 'pending') total = shoots.filter(s => s.status !== 'tentative').reduce((a, s) => a + Math.max((Number(s.package) || 0) - (Number(s.paid) || 0), 0), 0);
+  else total = valOf(metric, periodStart, periodEnd);
+  const prevTotal = valOf(metric, prevStart, prevEnd);
+  const deltaPct = prevTotal > 0 ? Math.round((total - prevTotal) / prevTotal * 100) : null;
+  const downIsGood = (metric === 'expenses' || metric === 'pending');
+  const deltaGood = deltaPct === null ? true : (downIsGood ? deltaPct <= 0 : deltaPct >= 0);
+
+  let bestIdx = 0; solid.forEach((v, i) => { if (v > solid[bestIdx]) bestIdx = i; });
+  let latestIdx = solid.length - 1; for (let i = solid.length - 1; i >= 0; i--) { if (solid[i] > 0) { latestIdx = i; break; } }
+
+  const cnt = shootsCountIn(periodStart, periodEnd);
+  let third;
+  if (metric === 'pending') third = { label: 'Collected', value: collectedIn(periodStart, periodEnd), caption: rangeWord };
+  else third = { label: 'Per shoot', value: cnt > 0 ? total / cnt : 0, caption: 'On average' };
+
+  const notes = {
+    income: 'Keep the dashed expense line under the solid income line. The gap is your profit.',
+    expenses: 'When the solid spend line pushes above the dashed income line, that period is bleeding.',
+    net: 'Above the dashed break even line is a green period. Below it you lost money.',
+    pending: 'Solid is money still owed to you, dashed is what you already collected. Chase the gap before it ages.',
+  };
+
+  return {
+    metric, range, rangeWord, periodWord, unit,
+    titleOf, solidLab, dashedLab,
+    labels, solid, dashed,
+    cards: {
+      totalLabel: titleOf + ' ' + rangeWord, total, deltaPct, deltaGood,
+      best: { value: solid[bestIdx], label: labels[bestIdx] },
+      latest: { value: solid[latestIdx], label: labels[latestIdx] },
+      third,
+    },
+    note: notes[metric],
+  };
+}
+
+// ---- render (returns an HTML string; fmtMoney + esc passed in) ----
+function renderReportsBlock(r, fmtMoney, esc) {
+  const metricTab = (m, label) => `<button type="button" data-action="reports-metric" data-metric="${m}" style="all:unset;cursor:pointer;font-weight:600;font-size:12.5px;padding:7px 14px;border-radius:999px;${r.metric === m ? 'background:var(--card,#fff);color:oklch(0.2 0 0);box-shadow:0 1px 2px oklch(0 0 0/0.08)' : 'color:oklch(0.5 0.015 150)'}">${label}</button>`;
+  const rangeTab = (rg, label) => `<button type="button" data-action="reports-range" data-range="${rg}" style="all:unset;cursor:pointer;font-weight:600;font-size:12px;padding:6px 12px;border-radius:999px;${r.range === rg ? 'background:var(--card,#fff);color:oklch(0.2 0 0);box-shadow:0 1px 2px oklch(0 0 0/0.08)' : 'color:oklch(0.5 0.015 150)'}">${label}</button>`;
+
+  const delta = r.cards.deltaPct === null ? ''
+    : `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:oklch(1 0 0/0.14);color:${r.cards.deltaGood ? 'oklch(0.85 0.14 155)' : 'oklch(0.78 0.13 25)'}">${r.cards.deltaPct >= 0 ? '↑' : '↓'} ${Math.abs(r.cards.deltaPct)}%</span>`;
+
+  const statCard = (lab, big, foot, hl) => `
+    <div style="border-radius:16px;padding:16px 16px 18px;${hl ? 'background:oklch(0.2 0 0);color:oklch(0.98 0 0)' : 'background:var(--card2,oklch(0.985 0.004 150));border:1px solid oklch(0 0 0/0.06)'}">
+      <div style="font-size:11px;font-weight:500;color:${hl ? 'oklch(0.78 0 0)' : 'oklch(0.55 0.015 150)'}">${esc(lab)}</div>
+      <div class="sg" style="font-size:26px;font-weight:700;margin:9px 0 7px;letter-spacing:-0.01em">${big}</div>
+      <div style="font-size:11.5px;color:${hl ? 'oklch(0.8 0 0)' : 'oklch(0.5 0.015 150)'}">${foot}</div>
+    </div>`;
+
+  const cards = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px">
+      ${statCard(r.cards.totalLabel, fmtMoney(r.cards.total), (delta ? delta + ' &nbsp;vs last ' + r.periodWord : r.rangeWord), true)}
+      ${statCard('Best ' + r.unit, fmtMoney(r.cards.best.value), esc(r.cards.best.label), false)}
+      ${statCard('Latest ' + r.unit, fmtMoney(r.cards.latest.value), esc(r.cards.latest.label), false)}
+      ${statCard(r.cards.third.label, fmtMoney(r.cards.third.value), esc(r.cards.third.caption), false)}
+    </div>`;
+
+  return `
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <div>
+        <div class="card-title" style="margin-bottom:2px">Reports</div>
+        <div style="font-size:12px;color:oklch(0.5 0.015 150)">How your ${r.unit} turns into profit</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <div style="display:flex;gap:3px;background:var(--card2,oklch(0.96 0.004 150));padding:4px;border-radius:999px">
+        ${metricTab('income', 'Income')}${metricTab('expenses', 'Expenses')}${metricTab('net', 'Net profit')}${metricTab('pending', 'Pending')}
+      </div>
+      <div style="display:flex;gap:3px;background:var(--card2,oklch(0.96 0.004 150));padding:4px;border-radius:999px">
+        ${rangeTab('month', 'This month')}${rangeTab('year', 'This year')}${rangeTab('all', 'All time')}
+      </div>
+    </div>
+    ${cards}
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:14px" class="reports-charts">
+      <div style="border:1px solid oklch(0 0 0/0.06);border-radius:16px;padding:16px">
+        <div style="font-size:13.5px;font-weight:700">${esc(r.titleOf)} logged</div>
+        <div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:2px">Solid: ${esc(r.solidLab)}. Dashed: ${esc(r.dashedLab)}.</div>
+        ${lineSVG(r)}
+      </div>
+      <div style="border:1px solid oklch(0 0 0/0.06);border-radius:16px;padding:16px">
+        <div style="font-size:13.5px;font-weight:700">By ${r.unit}</div>
+        <div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:2px">Tallest bar is the best ${r.unit}.</div>
+        ${barsSVG(r)}
+      </div>
+    </div>
+    <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:14px;line-height:1.5">${esc(r.note)}</div>
+  </div>`;
+}
+
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p) * p; }
+function kLabel(v) { if (v >= 1000000) return '\u20b1' + (v / 1000000).toFixed(v % 1000000 ? 1 : 0) + 'M'; if (v >= 1000) return '\u20b1' + Math.round(v / 1000) + 'k'; return '\u20b1' + Math.round(v); }
+
+function lineSVG(r) {
+  const W = 560, H = 260, pl = 58, pr = 14, pt = 14, pb = 26, iw = W - pl - pr, ih = H - pt - pb;
+  const max = niceMax(Math.max(1, ...r.solid, ...r.dashed)), n = r.solid.length;
+  const x = i => pl + (n === 1 ? iw / 2 : iw * i / (n - 1));
+  const y = v => pt + ih - (v / max) * ih;
+  const path = a => a.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+  const area = r.solid.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ') + ` L${x(n - 1).toFixed(1)} ${pt + ih} L${x(0).toFixed(1)} ${pt + ih} Z`;
+  let g = '';
+  for (let i = 0; i < 4; i++) { const gy = pt + ih * i / 3; g += `<line x1="${pl}" y1="${gy}" x2="${W - pr}" y2="${gy}" stroke="oklch(0 0 0/0.07)"/>`; g += `<text x="${pl - 8}" y="${gy + 3}" text-anchor="end" font-size="9.5" fill="oklch(0.6 0.01 150)">${kLabel(max * (3 - i) / 3)}</text>`; }
+  let xl = ''; r.labels.forEach((l, i) => { if (n <= 12 || i % 2 === 0) xl += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="oklch(0.6 0.01 150)">${l}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:auto;margin-top:8px;font-family:'Space Grotesk',sans-serif">
+    ${g}
+    <path d="${area}" fill="oklch(0.2 0 0)" opacity="0.05"/>
+    <path d="${path(r.dashed)}" fill="none" stroke="oklch(0.78 0.01 150)" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/>
+    <path d="${path(r.solid)}" fill="none" stroke="oklch(0.2 0 0)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${r.solid.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.6" fill="oklch(0.2 0 0)"/>`).join('')}
+    ${xl}
+  </svg>`;
+}
+
+function barsSVG(r) {
+  const W = 360, H = 260, pl = 46, pr = 8, pt = 14, pb = 26, iw = W - pl - pr, ih = H - pt - pb;
+  const max = niceMax(Math.max(1, ...r.solid)), n = r.solid.length, step = iw / n, bw = Math.min(30, step * 0.6);
+  const best = Math.max(...r.solid);
+  let g = ''; for (let i = 0; i < 4; i++) { const gy = pt + ih * i / 3; g += `<line x1="${pl}" y1="${gy}" x2="${W - pr}" y2="${gy}" stroke="oklch(0 0 0/0.07)"/>`; }
+  let bars = '';
+  r.solid.forEach((v, i) => {
+    const h = (v / max) * ih, bx = pl + step * i + (step - bw) / 2, by = pt + ih - h;
+    bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="4" fill="${v === best && v > 0 ? 'oklch(0.2 0 0)' : 'oklch(0.82 0.01 150)'}"><title>${r.labels[i]}</title></rect>`;
+    if (n <= 12 || i % 2 === 0) bars += `<text x="${(bx + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="oklch(0.6 0.01 150)">${r.labels[i]}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px;font-family:'Space Grotesk',sans-serif">${g}${bars}</svg>`;
+}
+
 
   /* ---------------- backup reminder + PWA install ---------------- */
   // Remember the last time a backup was downloaded (device-local) so we can nudge
@@ -2002,8 +2211,9 @@
       gear: { pct: siGearPct, reached: !!gearRoiReached, remainingLabel: fmtMoney(gearRoiRemaining), payLabel: siPayDate ? siPayDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : null },
     };
 
+    const reports = computeReports({ shoots, expenses, fullTimeIncome, otherIncome, shootPaymentsOf, today: TODAY, metric: state.reportsMetric || 'income', range: state.reportsRange || 'year' });
     return {
-      view, shoots, navColor, goalCards, completed, outstanding,
+      view, shoots, navColor, reports, goalCards, completed, outstanding,
       upcomingList, nextUpList, noNextUp, columns, totalPackage, totalPaid, loanCards,
       loansDueSoon, showBackupReminder, backupReminderLabel, snapshots: state.snapshots || [], smartInsights,
       gearItems, gearTotalCost, gearSoldProceeds, gearNetInvestment, gearRoiIncome, gearRoiShoots, gearRoiOther, gearRoiRemaining, gearRoiPercent, gearRoiReached, gearOwnedCount, gearSoldCount, gearRows,
@@ -3220,6 +3430,7 @@
         <button type="button" class="btn-telegram" data-action="backup-restore" title="Restore all data from a backup file — replaces your current data">⬆ Restore</button>
       </div>
     </div>
+    ${renderReportsBlock(ctx.reports, fmtMoney, esc)}
     ${ctx.smartInsights.hasData ? `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px">
       <div class="card" style="padding:16px">
@@ -5148,6 +5359,8 @@
       case 'insights-chart-year-prev': setState(s => ({ insightsChartYear: (s.insightsChartYear || TODAY.getFullYear()) - 1 })); break;
       case 'insights-chart-year-next': setState(s => ({ insightsChartYear: (s.insightsChartYear || TODAY.getFullYear()) + 1 })); break;
       case 'insights-chart-month-select': setState({ insightsChartSelectedMonth: el.dataset.month }); break;
+      case 'reports-metric': setState({ reportsMetric: el.dataset.metric }); break;
+      case 'reports-range': setState({ reportsRange: el.dataset.range }); break;
 
       case 'modal-close':
         if (el.dataset.which === 'shoot') { setState({ shootConfirmCloseOpen: true }); break; }
