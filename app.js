@@ -6,18 +6,18 @@
   /* ---------------- constants & sample data ---------------- */
 
   const STATUS_META = [
-    { value: 'tentative', label: 'Tentative',  color: 'oklch(0.6 0.02 150)',   progress: 5 },
-    { value: 'idea',      label: 'Booked',     color: 'oklch(0.48 0.015 150)', progress: 15 },
+    { value: 'tentative', label: 'Tentative',  color: 'oklch(0.6 0 0)',   progress: 5 },
+    { value: 'idea',      label: 'Booked',     color: 'oklch(0.48 0 0)', progress: 15 },
     { value: 'resched',   label: 'Resched',    color: 'oklch(0.62 0.17 45)',   progress: 15 },
-    { value: 'shot',      label: 'Editing',    color: 'oklch(0.55 0.12 175)',  progress: 55 },
+    { value: 'shot',      label: 'Editing',    color: 'oklch(0.55 0 0)',  progress: 55 },
     { value: 'approval',  label: 'For Approval', color: 'oklch(0.62 0.16 70)', progress: 80 },
-    { value: 'posted',    label: 'Completed',  color: 'oklch(0.45 0.14 150)',  progress: 100 },
+    { value: 'posted',    label: 'Completed',  color: 'oklch(0.45 0 0)',  progress: 100 },
   ];
   const SCRIPT_STATUS_META = {
-    'Not Started': { color: 'oklch(0.48 0.015 150)', bg: 'oklch(0.48 0.015 150 / 0.14)' },
+    'Not Started': { color: 'oklch(0.48 0 0)', bg: 'oklch(0.48 0 0 / 0.14)' },
     'Drafting':    { color: 'oklch(0.5 0.16 240)',   bg: 'oklch(0.55 0.15 240 / 0.16)' },
     'In Review':   { color: 'oklch(0.58 0.16 80)',   bg: 'oklch(0.62 0.15 80 / 0.16)' },
-    'Final':       { color: 'oklch(0.55 0.14 150)',  bg: 'oklch(0.55 0.14 150 / 0.16)' },
+    'Final':       { color: 'oklch(0.55 0 0)',  bg: 'oklch(0.55 0 0 / 0.16)' },
   };
   const PACKAGE_TIERS = [
     { value: 'basic',    label: 'Package 1 - Basic (₱8,000)',     price: 8000 },
@@ -68,10 +68,10 @@
   const LEAD_STATUS_META = {
     'New Lead':      { color: 'oklch(0.5 0.16 235)',  bg: 'oklch(0.55 0.15 235 / 0.16)' },
     'Contacted':     { color: 'oklch(0.58 0.16 80)',  bg: 'oklch(0.62 0.15 80 / 0.16)' },
-    'Proposal Sent': { color: 'oklch(0.55 0.12 175)', bg: 'oklch(0.55 0.12 175 / 0.16)' },
-    'Booked':        { color: 'oklch(0.55 0.14 150)', bg: 'oklch(0.55 0.14 150 / 0.16)' },
-    'Client':        { color: 'oklch(0.45 0.14 150)', bg: 'oklch(0.5 0.13 150 / 0.14)' },
-    'Lost':          { color: 'oklch(0.48 0.015 150)', bg: 'oklch(0.48 0.015 150 / 0.16)' },
+    'Proposal Sent': { color: 'oklch(0.55 0 0)', bg: 'oklch(0.55 0 0 / 0.16)' },
+    'Booked':        { color: 'oklch(0.55 0 0)', bg: 'oklch(0.55 0 0 / 0.16)' },
+    'Client':        { color: 'oklch(0.45 0 0)', bg: 'oklch(0.5 0 0 / 0.14)' },
+    'Lost':          { color: 'oklch(0.48 0 0)', bg: 'oklch(0.48 0 0 / 0.16)' },
   };
 
   const DOC_TYPE_META = {
@@ -237,12 +237,12 @@
     return Math.round((d - TODAY) / 86400000);
   }
   function daysLeftLabelAndColor(days) {
-    if (days === null) return { label: 'No date', color: 'oklch(0.55 0.015 150)' };
+    if (days === null) return { label: 'No date', color: 'oklch(0.55 0 0)' };
     if (days < 0) return { label: `${Math.abs(days)}d overdue`, color: 'oklch(0.58 0.19 25)' };
     if (days === 0) return { label: 'Today', color: 'oklch(0.58 0.19 25)' };
     if (days <= 3) return { label: `${days}d left`, color: 'oklch(0.58 0.19 25)' };
     if (days <= 7) return { label: `${days}d left`, color: 'oklch(0.58 0.16 80)' };
-    return { label: `${days}d left`, color: 'oklch(0.48 0.015 150)' };
+    return { label: `${days}d left`, color: 'oklch(0.48 0 0)' };
   }
   function ordinal(n) {
     n = Number(n);
@@ -321,9 +321,9 @@
       const isFuture = disableFuture && dateStr > TODAY_STR;
       cells.push({
         dayNum: d, dateStr, disabled: isFuture,
-        bg: isSelected ? 'oklch(0.55 0.14 150 / 0.22)' : (isToday ? 'oklch(0 0 0 / 0.06)' : 'oklch(0.97 0.006 150)'),
-        border: isSelected ? 'oklch(0.55 0.14 150 / 0.6)' : 'oklch(0 0 0 / 0.05)',
-        textColor: isFuture ? 'oklch(0.75 0.01 150)' : (isToday ? 'oklch(0.6 0.15 150)' : 'oklch(0.35 0.015 150)'),
+        bg: isSelected ? 'oklch(0.55 0 0 / 0.22)' : (isToday ? 'oklch(0 0 0 / 0.06)' : 'oklch(0.97 0 0)'),
+        border: isSelected ? 'oklch(0.55 0 0 / 0.6)' : 'oklch(0 0 0 / 0.05)',
+        textColor: isFuture ? 'oklch(0.75 0 0)' : (isToday ? 'oklch(0.6 0 0)' : 'oklch(0.35 0 0)'),
         // Two representations of the same day's shoots: `dots` (small colored dots) is still
         // used by the compact date-picker popover inside the Shoot modal, where there's no room
         // for text. `shootItems`/`extraShootCount` (client name + location) is used by the big
@@ -335,9 +335,9 @@
             id: s.id,
             client: s.client || 'Untitled',
             location: s.location || '',
-            color: isEdit ? '#33503c' : 'oklch(0.42 0.13 150)',
-            bg: isEdit ? '#e6ece8' : 'oklch(0.945 0.05 150)',
-            border: isEdit ? '#9fbaa9' : 'oklch(0.82 0.09 150)',
+            color: isEdit ? '#33503c' : 'oklch(0.42 0 0)',
+            bg: isEdit ? '#e6ece8' : 'oklch(0.945 0 0)',
+            border: isEdit ? '#9fbaa9' : 'oklch(0.82 0 0)',
           };
         }),
         extraShootCount: Math.max(0, dayShoots.length - 2),
@@ -362,7 +362,7 @@
     const monLabel = new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     const cells = buildCalendarCells(y, m, [], value, disableFuture);
     return `<div class="field" style="position:relative"><label>${label}</label>
-      <button type="button" data-action="dp-toggle" data-bind="${bind}" data-value="${esc(value || '')}" style="all:unset;cursor:pointer;width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--border3);border-radius:9px;padding:10px 12px;color:${value ? 'inherit' : 'oklch(0.6 0.01 150)'};font-size:14px;font-family:inherit;display:flex;align-items:center;justify-content:space-between"><span>${dispLabel}</span><span style="font-size:13px;opacity:0.5">\u{1F4C5}</span></button>
+      <button type="button" data-action="dp-toggle" data-bind="${bind}" data-value="${esc(value || '')}" style="all:unset;cursor:pointer;width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--border3);border-radius:9px;padding:10px 12px;color:${value ? 'inherit' : 'oklch(0.6 0 0)'};font-size:14px;font-family:inherit;display:flex;align-items:center;justify-content:space-between"><span>${dispLabel}</span><span style="font-size:13px;opacity:0.5">\u{1F4C5}</span></button>
       ${open ? `
       <div data-picker-popover style="position:absolute;${align};top:calc(100% + 6px);background:var(--panel);border:1px solid var(--border3);border-radius:14px;padding:16px;box-shadow:0 12px 28px oklch(0 0 0 / 0.14);z-index:80;min-width:260px;max-width:min(300px,86vw)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -373,7 +373,7 @@
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">
-          ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0.015 150)">${w}</div>`).join('')}
+          ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0 0)">${w}</div>`).join('')}
         </div>
         <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
           ${cells.map(c => c.blank ? `<div></div>` : (c.disabled
@@ -400,9 +400,9 @@
       const isSelected = dateStr === selectedDate;
       cells.push({
         dayNum: d, dateStr,
-        bg: isSelected ? 'oklch(0.55 0.14 150 / 0.22)' : (isToday ? 'oklch(0 0 0 / 0.06)' : 'oklch(0.97 0.006 150)'),
-        border: isSelected ? 'oklch(0.55 0.14 150 / 0.6)' : 'oklch(0 0 0 / 0.05)',
-        textColor: isToday ? 'oklch(0.6 0.15 150)' : 'oklch(0.35 0.015 150)',
+        bg: isSelected ? 'oklch(0.55 0 0 / 0.22)' : (isToday ? 'oklch(0 0 0 / 0.06)' : 'oklch(0.97 0 0)'),
+        border: isSelected ? 'oklch(0.55 0 0 / 0.6)' : 'oklch(0 0 0 / 0.05)',
+        textColor: isToday ? 'oklch(0.6 0 0)' : 'oklch(0.35 0 0)',
         hasExpense: dayExpenses.length > 0,
         dayTotalLabel: dayExpenses.length > 0 ? fmtMoney(dayTotal) : '',
       });
@@ -425,8 +425,8 @@
       const disabled = dateStr > TODAY_STR;
       cells.push({
         dayNum: d, dateStr, disabled,
-        bg: disabled ? 'transparent' : (isEndpoint ? 'oklch(0.45 0.14 150)' : (inRange ? 'oklch(0.55 0.14 150 / 0.18)' : 'transparent')),
-        color: disabled ? 'oklch(0.8 0.01 150)' : (isEndpoint ? 'oklch(1 0 0)' : 'oklch(0.3 0.015 150)'),
+        bg: disabled ? 'transparent' : (isEndpoint ? 'oklch(0.45 0 0)' : (inRange ? 'oklch(0.55 0 0 / 0.18)' : 'transparent')),
+        color: disabled ? 'oklch(0.8 0 0)' : (isEndpoint ? 'oklch(1 0 0)' : 'oklch(0.3 0 0)'),
       });
     }
     return cells;
@@ -1125,10 +1125,10 @@
     if (saveIndicatorTimer) { clearTimeout(saveIndicatorTimer); saveIndicatorTimer = null; }
     el.style.display = 'flex';
     if (kind === 'saving') {
-      el.style.background = 'oklch(0.95 0.015 150)'; el.style.color = 'oklch(0.42 0.02 150)';
+      el.style.background = 'oklch(0.95 0 0)'; el.style.color = 'oklch(0.42 0 0)';
       el.textContent = 'Saving…';
     } else if (kind === 'saved') {
-      el.style.background = 'oklch(0.92 0.08 150)'; el.style.color = 'oklch(0.36 0.13 150)';
+      el.style.background = 'oklch(0.92 0 0)'; el.style.color = 'oklch(0.36 0 0)';
       el.textContent = '✓ Saved';
       saveIndicatorTimer = setTimeout(() => { el.style.display = 'none'; }, 1600);
     } else if (kind === 'error') {
@@ -1267,8 +1267,8 @@
     const pkg = Number(sh.package) || 0;
     const paidAmt = Number(sh.paid) || 0;
     const dl = (status === 'posted' || status === 'approval')
-      ? (paidAmt < pkg ? { label: 'Delivered, unpaid', color: 'oklch(0.62 0.17 45)' } : { label: 'Delivered', color: 'oklch(0.45 0.14 150)' })
-      : status === 'tentative' ? { label: 'Not confirmed', color: 'oklch(0.5 0.015 150)' }
+      ? (paidAmt < pkg ? { label: 'Delivered, unpaid', color: 'oklch(0.62 0.17 45)' } : { label: 'Delivered', color: 'oklch(0.45 0 0)' })
+      : status === 'tentative' ? { label: 'Not confirmed', color: 'oklch(0.5 0 0)' }
       : daysLeftLabelAndColor(days);
     const balance = pkg - paidAmt;
     const dpAmt = pkg * 0.2;
@@ -1293,7 +1293,7 @@
       daysLeftLabel: dl.label, daysLeftColor: dl.color,
       packageLabel: fmtMoney(sh.package), paidLabel: fmtMoney(sh.paid),
       balanceLabel: balance > 0 ? fmtMoney(balance) : 'Paid up',
-      balanceColor: balance > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0.15 150)',
+      balanceColor: balance > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)',
     };
   }
 
@@ -1434,17 +1434,17 @@ function computeReports(opts) {
 
 // ---- render (returns an HTML string; fmtMoney + esc passed in) ----
 function renderReportsBlock(r, fmtMoney, esc) {
-  const metricTab = (m, label) => `<button type="button" data-action="reports-metric" data-metric="${m}" style="all:unset;cursor:pointer;font-weight:600;font-size:12.5px;padding:7px 14px;border-radius:999px;${r.metric === m ? 'background:var(--card,#fff);color:oklch(0.2 0 0);box-shadow:0 1px 2px oklch(0 0 0/0.08)' : 'color:oklch(0.5 0.015 150)'}">${label}</button>`;
-  const rangeTab = (rg, label) => `<button type="button" data-action="reports-range" data-range="${rg}" style="all:unset;cursor:pointer;font-weight:600;font-size:12px;padding:6px 12px;border-radius:999px;${r.range === rg ? 'background:var(--card,#fff);color:oklch(0.2 0 0);box-shadow:0 1px 2px oklch(0 0 0/0.08)' : 'color:oklch(0.5 0.015 150)'}">${label}</button>`;
+  const metricTab = (m, label) => `<button type="button" data-action="reports-metric" data-metric="${m}" style="all:unset;cursor:pointer;font-weight:600;font-size:12.5px;padding:7px 14px;border-radius:999px;${r.metric === m ? 'background:var(--card,#fff);color:oklch(0.2 0 0);box-shadow:0 1px 2px oklch(0 0 0/0.08)' : 'color:oklch(0.5 0 0)'}">${label}</button>`;
+  const rangeTab = (rg, label) => `<button type="button" data-action="reports-range" data-range="${rg}" style="all:unset;cursor:pointer;font-weight:600;font-size:12px;padding:6px 12px;border-radius:999px;${r.range === rg ? 'background:var(--card,#fff);color:oklch(0.2 0 0);box-shadow:0 1px 2px oklch(0 0 0/0.08)' : 'color:oklch(0.5 0 0)'}">${label}</button>`;
 
   const delta = r.cards.deltaPct === null ? ''
-    : `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:oklch(1 0 0/0.14);color:${r.cards.deltaGood ? 'oklch(0.85 0.14 155)' : 'oklch(0.78 0.13 25)'}">${r.cards.deltaPct >= 0 ? '↑' : '↓'} ${Math.abs(r.cards.deltaPct)}%</span>`;
+    : `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:oklch(1 0 0/0.14);color:${r.cards.deltaGood ? 'oklch(0.85 0 0)' : 'oklch(0.78 0.13 25)'}">${r.cards.deltaPct >= 0 ? '↑' : '↓'} ${Math.abs(r.cards.deltaPct)}%</span>`;
 
   const statCard = (lab, big, foot, hl) => `
-    <div style="border-radius:16px;padding:16px 16px 18px;${hl ? 'background:oklch(0.2 0 0);color:oklch(0.98 0 0)' : 'background:var(--card2,oklch(0.985 0.004 150));border:1px solid oklch(0 0 0/0.06)'}">
-      <div style="font-size:11px;font-weight:500;color:${hl ? 'oklch(0.78 0 0)' : 'oklch(0.55 0.015 150)'}">${esc(lab)}</div>
+    <div style="border-radius:16px;padding:16px 16px 18px;${hl ? 'background:oklch(0.2 0 0);color:oklch(0.98 0 0)' : 'background:var(--card2,oklch(0.985 0 0));border:1px solid oklch(0 0 0/0.06)'}">
+      <div style="font-size:11px;font-weight:500;color:${hl ? 'oklch(0.78 0 0)' : 'oklch(0.55 0 0)'}">${esc(lab)}</div>
       <div class="sg" style="font-size:26px;font-weight:700;margin:9px 0 7px;letter-spacing:-0.01em">${big}</div>
-      <div style="font-size:11.5px;color:${hl ? 'oklch(0.8 0 0)' : 'oklch(0.5 0.015 150)'}">${foot}</div>
+      <div style="font-size:11.5px;color:${hl ? 'oklch(0.8 0 0)' : 'oklch(0.5 0 0)'}">${foot}</div>
     </div>`;
 
   const cards = `
@@ -1460,14 +1460,14 @@ function renderReportsBlock(r, fmtMoney, esc) {
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px">
       <div>
         <div class="card-title" style="margin-bottom:2px">Reports</div>
-        <div style="font-size:12px;color:oklch(0.5 0.015 150)">How your ${r.unit} turns into profit</div>
+        <div style="font-size:12px;color:oklch(0.5 0 0)">How your ${r.unit} turns into profit</div>
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-      <div style="display:flex;gap:3px;background:var(--card2,oklch(0.96 0.004 150));padding:4px;border-radius:999px">
+      <div style="display:flex;gap:3px;background:var(--card2,oklch(0.96 0 0));padding:4px;border-radius:999px">
         ${metricTab('income', 'Income')}${metricTab('expenses', 'Expenses')}${metricTab('net', 'Net profit')}${metricTab('pending', 'Pending')}
       </div>
-      <div style="display:flex;gap:3px;background:var(--card2,oklch(0.96 0.004 150));padding:4px;border-radius:999px">
+      <div style="display:flex;gap:3px;background:var(--card2,oklch(0.96 0 0));padding:4px;border-radius:999px">
         ${rangeTab('month', 'This month')}${rangeTab('year', 'This year')}${rangeTab('all', 'All time')}
       </div>
     </div>
@@ -1475,16 +1475,16 @@ function renderReportsBlock(r, fmtMoney, esc) {
     <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:14px" class="reports-charts">
       <div style="border:1px solid oklch(0 0 0/0.06);border-radius:16px;padding:16px">
         <div style="font-size:13.5px;font-weight:700">${esc(r.titleOf)} logged</div>
-        <div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:2px">Solid: ${esc(r.solidLab)}. Dashed: ${esc(r.dashedLab)}.</div>
+        <div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:2px">Solid: ${esc(r.solidLab)}. Dashed: ${esc(r.dashedLab)}.</div>
         ${lineSVG(r)}
       </div>
       <div style="border:1px solid oklch(0 0 0/0.06);border-radius:16px;padding:16px">
         <div style="font-size:13.5px;font-weight:700">By ${r.unit}</div>
-        <div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:2px">Tallest bar is the best ${r.unit}.</div>
+        <div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:2px">Tallest bar is the best ${r.unit}.</div>
         ${barsSVG(r)}
       </div>
     </div>
-    <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:14px;line-height:1.5">${esc(r.note)}</div>
+    <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:14px;line-height:1.5">${esc(r.note)}</div>
   </div>`;
 }
 
@@ -1499,12 +1499,12 @@ function lineSVG(r) {
   const path = a => a.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
   const area = r.solid.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ') + ` L${x(n - 1).toFixed(1)} ${pt + ih} L${x(0).toFixed(1)} ${pt + ih} Z`;
   let g = '';
-  for (let i = 0; i < 4; i++) { const gy = pt + ih * i / 3; g += `<line x1="${pl}" y1="${gy}" x2="${W - pr}" y2="${gy}" stroke="oklch(0 0 0/0.07)"/>`; g += `<text x="${pl - 8}" y="${gy + 3}" text-anchor="end" font-size="9.5" fill="oklch(0.6 0.01 150)">${kLabel(max * (3 - i) / 3)}</text>`; }
-  let xl = ''; r.labels.forEach((l, i) => { if (n <= 12 || i % 2 === 0) xl += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="oklch(0.6 0.01 150)">${l}</text>`; });
+  for (let i = 0; i < 4; i++) { const gy = pt + ih * i / 3; g += `<line x1="${pl}" y1="${gy}" x2="${W - pr}" y2="${gy}" stroke="oklch(0 0 0/0.07)"/>`; g += `<text x="${pl - 8}" y="${gy + 3}" text-anchor="end" font-size="9.5" fill="oklch(0.6 0 0)">${kLabel(max * (3 - i) / 3)}</text>`; }
+  let xl = ''; r.labels.forEach((l, i) => { if (n <= 12 || i % 2 === 0) xl += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="oklch(0.6 0 0)">${l}</text>`; });
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:auto;margin-top:8px;font-family:'Space Grotesk',sans-serif">
     ${g}
     <path d="${area}" fill="oklch(0.2 0 0)" opacity="0.05"/>
-    <path d="${path(r.dashed)}" fill="none" stroke="oklch(0.78 0.01 150)" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/>
+    <path d="${path(r.dashed)}" fill="none" stroke="oklch(0.78 0 0)" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round"/>
     <path d="${path(r.solid)}" fill="none" stroke="oklch(0.2 0 0)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${r.solid.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.6" fill="oklch(0.2 0 0)"/>`).join('')}
     ${xl}
@@ -1519,8 +1519,8 @@ function barsSVG(r) {
   let bars = '';
   r.solid.forEach((v, i) => {
     const h = (v / max) * ih, bx = pl + step * i + (step - bw) / 2, by = pt + ih - h;
-    bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="4" fill="${v === best && v > 0 ? 'oklch(0.2 0 0)' : 'oklch(0.82 0.01 150)'}"><title>${r.labels[i]}</title></rect>`;
-    if (n <= 12 || i % 2 === 0) bars += `<text x="${(bx + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="oklch(0.6 0.01 150)">${r.labels[i]}</text>`;
+    bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="4" fill="${v === best && v > 0 ? 'oklch(0.2 0 0)' : 'oklch(0.82 0 0)'}"><title>${r.labels[i]}</title></rect>`;
+    if (n <= 12 || i % 2 === 0) bars += `<text x="${(bx + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="oklch(0.6 0 0)">${r.labels[i]}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px;font-family:'Space Grotesk',sans-serif">${g}${bars}</svg>`;
 }
@@ -1613,8 +1613,8 @@ function barsSVG(r) {
     const shoots = state.shoots.map(decorate);
 
     const navColor = (name) => view === name
-      ? { color: 'oklch(0.4 0.13 150)', bg: 'oklch(0.92 0.06 150)' }
-      : { color: 'oklch(0.45 0.015 150)', bg: 'transparent' };
+      ? { color: 'oklch(0.4 0 0)', bg: 'oklch(0.92 0 0)' }
+      : { color: 'oklch(0.45 0 0)', bg: 'transparent' };
 
     const goalCards = state.goals.map(g => {
       const currency = g.currency || 'PHP';
@@ -1739,11 +1739,11 @@ function barsSVG(r) {
         startBadgeLabel: startLabel ? `Starts ${startLabel}` : 'Not started yet',
         monthPayShowDue: !paidThisMonth && nearDue,
         monthPayLabel: paidThisMonth ? 'Paid this month ✓' : (nearDue ? 'Not paid yet' : (dueDays !== null ? `Due in ${dueDays}d` : 'Not paid yet this month')),
-        monthPayColor: paidThisMonth ? 'oklch(0.42 0.14 150)' : (nearDue ? 'oklch(0.5 0.17 55)' : 'oklch(0.45 0.015 150)'),
-        monthPayBg: paidThisMonth ? 'oklch(0.75 0.15 160 / 0.16)' : (nearDue ? 'oklch(0.82 0.15 65 / 0.18)' : 'oklch(0.9 0.02 150)'),
-        statusLabel: isPaid ? 'Paid Off' : (isUpcoming ? 'Upcoming' : 'Ongoing'), owedTag: l.owedToMe ? '<div style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:oklch(0.42 0.13 150);background:oklch(0.9 0.07 150);border-radius:999px;padding:3px 9px;margin-bottom:8px">\u2193 Utang sakin</div>' : '',
-        statusColor: isPaid ? 'oklch(0.5 0.15 150)' : (isUpcoming ? 'oklch(0.48 0.14 245)' : 'oklch(0.58 0.16 80)'),
-        statusBg: isPaid ? 'oklch(0.75 0.15 160 / 0.16)' : (isUpcoming ? 'oklch(0.68 0.11 245 / 0.16)' : 'oklch(0.78 0.14 80 / 0.16)'),
+        monthPayColor: paidThisMonth ? 'oklch(0.42 0 0)' : (nearDue ? 'oklch(0.5 0.17 55)' : 'oklch(0.45 0 0)'),
+        monthPayBg: paidThisMonth ? 'oklch(0.75 0 0 / 0.16)' : (nearDue ? 'oklch(0.82 0.15 65 / 0.18)' : 'oklch(0.9 0 0)'),
+        statusLabel: isPaid ? 'Paid Off' : (isUpcoming ? 'Upcoming' : 'Ongoing'), owedTag: l.owedToMe ? '<div style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:oklch(0.42 0 0);background:oklch(0.9 0 0);border-radius:999px;padding:3px 9px;margin-bottom:8px">\u2193 Utang sakin</div>' : '',
+        statusColor: isPaid ? 'oklch(0.5 0 0)' : (isUpcoming ? 'oklch(0.48 0.14 245)' : 'oklch(0.58 0.16 80)'),
+        statusBg: isPaid ? 'oklch(0.75 0 0 / 0.16)' : (isUpcoming ? 'oklch(0.68 0.11 245 / 0.16)' : 'oklch(0.78 0.14 80 / 0.16)'),
         amountLabel: fmtMoney(l.amount), remainingLabel: fmtMoney(l.remainingBalance), monthlyDueLabel: fmtMoney(l.monthlyDue),
         dueLabel: dueDay ? `Due every ${ordinal(dueDay)} of the month` : 'No active due date',
         showDueBadge: !!dueBadge, dueBadgeLabel: dueBadge ? dueBadge.label : '', dueBadgeColor: dueBadge ? dueBadge.color : '',
@@ -1774,10 +1774,10 @@ function barsSVG(r) {
       analysisColor = 'oklch(0.62 0.17 45)';
     } else if (todayTotal > 0 && todayTotal < avgDaily * 0.7) {
       analysisText = `You're spending less today — only ${fmtMoney(todayTotal)} compared to your average of ${fmtMoney(Math.round(avgDaily))}/day.`;
-      analysisColor = 'oklch(0.5 0.15 150)';
+      analysisColor = 'oklch(0.5 0 0)';
     } else {
       analysisText = `Your spending today is in the normal range (${fmtMoney(todayTotal)} vs ${fmtMoney(Math.round(avgDaily))}/day average).`;
-      analysisColor = 'oklch(0.45 0.015 150)';
+      analysisColor = 'oklch(0.45 0 0)';
     }
     const decorateExpense = (e) => ({ ...e, dateLabel: fmtDate(e.date), amountLabel: fmtMoney(e.amount) });
     const recentExpenses = expenses.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map(decorateExpense);
@@ -1910,7 +1910,7 @@ function barsSVG(r) {
     const ewCatsRaw = ewMains.slice();
     if (ewOtherTotal > 0) ewCatsRaw.push({ name: 'Other', amount: ewOtherTotal, count: ewOtherCount, items: ewOtherItems });
     const ewTotal = ewCatsRaw.reduce((s, x) => s + x.amount, 0);
-    const EW_RAMP = ['oklch(0.42 0.14 150)', 'oklch(0.5 0.14 152)', 'oklch(0.57 0.13 156)', 'oklch(0.64 0.12 160)', 'oklch(0.72 0.1 165)', 'oklch(0.8 0.065 162)'];
+    const EW_RAMP = ['oklch(0.42 0 0)', 'oklch(0.5 0 0)', 'oklch(0.57 0 0)', 'oklch(0.64 0 0)', 'oklch(0.72 0 0)', 'oklch(0.8 0 0)'];
     const ewC = 2 * Math.PI * 82, ewGap = 5;
     let ewAcc = 0;
     const ewSeg = ewCatsRaw.map((c, i) => {
@@ -1960,7 +1960,7 @@ function barsSVG(r) {
       heightPx: m.total > 0 ? Math.max(6, Math.round((m.total / maxExpensesReportMonth) * 130)) : 4,
       fill: m.isSelected
         ? 'linear-gradient(180deg, oklch(0.65 0.18 30), oklch(0.5 0.18 25))'
-        : (m.total > 0 ? 'oklch(0.88 0.05 25)' : 'oklch(0.93 0.01 150)'),
+        : (m.total > 0 ? 'oklch(0.88 0.05 25)' : 'oklch(0.93 0 0)'),
     }));
     const expensesReportYearTotal = expensesReportMonths.reduce((s, m) => s + m.total, 0);
 
@@ -2071,8 +2071,8 @@ function barsSVG(r) {
           client: s.client || 'Untitled',
           sub: isEditItem ? 'Edit / delivery due' : ((s.location || '').trim() || 'Shoot day'),
           kindLabel: isEditItem ? 'Edit' : 'Shoot',
-          kindColor: isEditItem ? 'oklch(0.42 0.05 150)' : 'oklch(0.99 0.01 150)',
-          kindBg: isEditItem ? 'oklch(0.9 0.03 150)' : 'oklch(0.5 0.14 150)',
+          kindColor: isEditItem ? 'oklch(0.42 0 0)' : 'oklch(0.99 0 0)',
+          kindBg: isEditItem ? 'oklch(0.9 0 0)' : 'oklch(0.5 0 0)',
           isToday: dt === todayISO,
         };
       })
@@ -2139,8 +2139,8 @@ function barsSVG(r) {
       isSelected: m.isSelected,
       heightPx: m.total > 0 ? Math.max(6, Math.round((m.total / maxEarningsMonth) * 130)) : 4,
       fill: m.isSelected
-        ? 'linear-gradient(180deg, oklch(0.6 0.15 150), oklch(0.4 0.13 150))'
-        : (m.total > 0 ? 'oklch(0.86 0.05 150)' : 'oklch(0.93 0.01 150)'),
+        ? 'linear-gradient(180deg, oklch(0.6 0 0), oklch(0.4 0 0))'
+        : (m.total > 0 ? 'oklch(0.86 0 0)' : 'oklch(0.93 0 0)'),
     }));
 
     // "Revenue vs Expenses" card on Insights follows whichever month is currently
@@ -2245,7 +2245,7 @@ function barsSVG(r) {
     return `<span class="badge" style="background:${bg};color:${color}">${esc(label)}</span>`;
   }
   function progressBar(percent, gradient) {
-    const bg = gradient || 'linear-gradient(90deg, oklch(0.55 0.14 150), oklch(0.55 0.12 175))';
+    const bg = gradient || 'linear-gradient(90deg, oklch(0.55 0 0), oklch(0.55 0 0))';
     return `<div class="progress"><div style="width:${percent}%;background:${bg}"></div></div>`;
   }
 
@@ -2303,12 +2303,12 @@ function barsSVG(r) {
     return `
     <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px">
       <div>
-        <div class="sg" style="font-size:30px;font-weight:700;letter-spacing:-0.01em">${isPersonal() ? 'Hi, ' : 'Welcome Back, '}<span style="color:oklch(0.4 0.13 150)">${esc(ctx.userFirstName)}</span></div>
+        <div class="sg" style="font-size:30px;font-weight:700;letter-spacing:-0.01em">${isPersonal() ? 'Hi, ' : 'Welcome Back, '}<span style="color:oklch(0.4 0 0)">${esc(ctx.userFirstName)}</span></div>
         <div class="page-sub">${isPersonal() ? 'Your money at a glance' : 'Your production priorities at a glance'}</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
         ${installReady ? `<button type="button" data-action="install-app" class="btn-primary" style="padding:10px 16px">⬇ Install app</button>` : ''}
-        <div style="display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;color:oklch(0.4 0.02 150)">🕒 ${esc(ctx.liveDateTimeLabel)}</div>
+        <div style="display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:600;color:oklch(0.4 0 0)">🕒 ${esc(ctx.liveDateTimeLabel)}</div>
       </div>
     </div>
 
@@ -2332,7 +2332,7 @@ function barsSVG(r) {
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;background:var(--card);border-radius:10px">
             <div>
               <div style="font-weight:700;font-size:14px">${esc(l.lender)}</div>
-              <div style="font-size:12px;color:oklch(0.5 0.015 150)">${esc(l.dueLabel)} · Monthly due ${l.monthlyDueLabel}</div>
+              <div style="font-size:12px;color:oklch(0.5 0 0)">${esc(l.dueLabel)} · Monthly due ${l.monthlyDueLabel}</div>
             </div>
             <div style="font-size:12.5px;font-weight:700;color:${l.dueBadgeColor}">${l.dueBadgeLabel}</div>
           </div>`).join('')}
@@ -2340,9 +2340,9 @@ function barsSVG(r) {
     </div>` : ''}
 
     <div class="dash-hero-grid" style="display:grid;grid-template-columns:${isPersonal() ? '1fr' : '1.1fr 1fr'};gap:16px;margin-bottom:16px;align-items:stretch">
-      <div style="background:linear-gradient(160deg, oklch(0.42 0.14 150), oklch(0.28 0.1 155));border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;color:oklch(1 0 0);min-height:150px">
+      <div style="background:linear-gradient(160deg, oklch(0.42 0 0), oklch(0.28 0 0));border-radius:18px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;color:oklch(1 0 0);min-height:150px">
         <div style="display:flex;justify-content:space-between;align-items:flex-start">
-          <div style="font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:oklch(0.9 0.05 150)">${ctx.dashMonthKey === THIS_MONTH_KEY ? 'This Month' : 'Viewing Month'}</div>
+          <div style="font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:oklch(0.9 0 0)">${ctx.dashMonthKey === THIS_MONTH_KEY ? 'This Month' : 'Viewing Month'}</div>
           <div style="display:flex;align-items:center;gap:6px">
             <button type="button" data-action="dash-month-prev" style="all:unset;cursor:pointer;width:22px;height:22px;border-radius:7px;background:oklch(1 0 0 / 0.18);display:flex;align-items:center;justify-content:center;font-size:12px;color:oklch(1 0 0)">‹</button>
             <div style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:oklch(1 0 0 / 0.18);min-width:70px;text-align:center">${ctx.dashMonthLabel}</div>
@@ -2352,83 +2352,83 @@ function barsSVG(r) {
         </div>
         <div style="display:flex;gap:36px;margin-top:8px;flex-wrap:wrap">
           <div>
-            <div style="font-size:11.5px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Income</div>
+            <div style="font-size:11.5px;color:oklch(0.85 0 0);text-transform:uppercase;letter-spacing:0.04em">Income</div>
             <div class="sg" data-count-up="${Math.round(ctx.dashMonthlyRevenue)}" data-count-prefix="₱" style="font-size:36px;font-weight:700;margin-top:4px">₱0</div>
           </div>
           <div>
-            <div style="font-size:11.5px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Expenses</div>
+            <div style="font-size:11.5px;color:oklch(0.85 0 0);text-transform:uppercase;letter-spacing:0.04em">Expenses</div>
             <div class="sg" data-count-up="${Math.round(ctx.dashMonthExpenses)}" data-count-prefix="₱" style="font-size:36px;font-weight:700;margin-top:4px">₱0</div>
           </div>
         </div>
         <div style="display:flex;gap:26px;margin-top:14px;flex-wrap:wrap">
-          <div><div style="font-size:11px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Net Profit</div><div data-count-up="${Math.round(ctx.dashNetProfit)}" data-count-prefix="₱" style="font-size:16px;font-weight:700;margin-top:2px">₱0</div></div>
-          ${isPersonal() ? '' : `<div><div style="font-size:11px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Pending</div><div data-count-up="${Math.round(ctx.outstanding)}" data-count-prefix="₱" style="font-size:16px;font-weight:700;margin-top:2px">₱0</div></div>`}
+          <div><div style="font-size:11px;color:oklch(0.85 0 0);text-transform:uppercase;letter-spacing:0.04em">Net Profit</div><div data-count-up="${Math.round(ctx.dashNetProfit)}" data-count-prefix="₱" style="font-size:16px;font-weight:700;margin-top:2px">₱0</div></div>
+          ${isPersonal() ? '' : `<div><div style="font-size:11px;color:oklch(0.85 0 0);text-transform:uppercase;letter-spacing:0.04em">Pending</div><div data-count-up="${Math.round(ctx.outstanding)}" data-count-prefix="₱" style="font-size:16px;font-weight:700;margin-top:2px">₱0</div></div>`}
         </div>
       </div>
       ${isPersonal() ? '' : `
       <div class="card" style="display:flex;flex-direction:column">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
           <div class="card-title" style="margin-bottom:0">This Week</div>
-          <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">${esc(ctx.weekRangeLabel)}</div>
+          <div style="font-size:11.5px;color:oklch(0.5 0 0)">${esc(ctx.weekRangeLabel)}</div>
         </div>
         ${ctx.weekAgenda.length === 0
-          ? `<div style="flex:1;display:flex;align-items:center;justify-content:center;color:oklch(0.55 0.015 150);font-size:12.5px;min-height:120px">Nothing scheduled this week.</div>`
+          ? `<div style="flex:1;display:flex;align-items:center;justify-content:center;color:oklch(0.55 0 0);font-size:12.5px;min-height:120px">Nothing scheduled this week.</div>`
           : `<div style="display:flex;flex-direction:column;gap:10px">
           ${ctx.weekAgenda.map((it, i) => `
             ${i > 0 ? `<div style="height:1px;background:oklch(0 0 0 / 0.05)"></div>` : ''}
             <div style="display:flex;align-items:center;gap:12px">
               <div style="width:42px;text-align:center;flex:none">
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:${it.isToday ? 'oklch(0.45 0.14 150)' : 'oklch(0.5 0.015 150)'}">${it.dayLabel}</div>
-                <div style="font-size:18px;font-weight:700;line-height:1;color:${it.isToday ? 'oklch(0.4 0.13 150)' : 'inherit'}">${it.dayNum}</div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:${it.isToday ? 'oklch(0.45 0 0)' : 'oklch(0.5 0 0)'}">${it.dayLabel}</div>
+                <div style="font-size:18px;font-weight:700;line-height:1;color:${it.isToday ? 'oklch(0.4 0 0)' : 'inherit'}">${it.dayNum}</div>
               </div>
               <div style="flex:1;min-width:0">
                 <div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.client)}</div>
-                <div style="font-size:11.5px;color:oklch(0.5 0.015 150);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.sub)}</div>
+                <div style="font-size:11.5px;color:oklch(0.5 0 0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(it.sub)}</div>
               </div>
               <span style="flex:none;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:${it.kindBg};color:${it.kindColor}">${it.kindLabel}</span>
             </div>`).join('')}
-          ${ctx.weekAgendaMore > 0 ? `<div style="font-size:11px;color:oklch(0.5 0.015 150);text-align:center;margin-top:2px">+ ${ctx.weekAgendaMore} more this week</div>` : ''}
+          ${ctx.weekAgendaMore > 0 ? `<div style="font-size:11px;color:oklch(0.5 0 0);text-align:center;margin-top:2px">+ ${ctx.weekAgendaMore} more this week</div>` : ''}
         </div>`}
       </div>`}
     </div>
 
     ${isPersonal() ? '' : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
       ${ctx.statCards.map(sc => sc.split ? `
-        <button type="button" data-action="chip-open" data-key="${sc.key}" style="all:unset;cursor:pointer;min-width:0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg, oklch(0.4 0.13 150), oklch(0.3 0.1 150));color:oklch(1 0 0)">
+        <button type="button" data-action="chip-open" data-key="${sc.key}" style="all:unset;cursor:pointer;min-width:0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg, oklch(0.4 0 0), oklch(0.3 0 0));color:oklch(1 0 0)">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="font-size:13px;font-weight:600;color:oklch(0.95 0.03 150)">${esc(sc.label)}</div>
+            <div style="font-size:13px;font-weight:600;color:oklch(0.95 0 0)">${esc(sc.label)}</div>
             <div style="width:26px;height:26px;border-radius:50%;background:oklch(1 0 0 / 0.15);display:flex;align-items:center;justify-content:center;font-size:12px;color:oklch(1 0 0);flex:none">↗</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:9px">
             <div style="display:flex;align-items:center;justify-content:space-between">
-              <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:oklch(0.9 0.04 150)"><span style="width:9px;height:9px;border-radius:3px;background:oklch(0.72 0.13 150)"></span>Shoots</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:oklch(0.9 0 0)"><span style="width:9px;height:9px;border-radius:3px;background:oklch(0.72 0 0)"></span>Shoots</div>
               <div class="sg" data-count-up="${sc.shootsCount}" style="font-size:24px;font-weight:700;line-height:1">0</div>
             </div>
             <div style="height:1px;background:oklch(1 0 0 / 0.12)"></div>
             <div style="display:flex;align-items:center;justify-content:space-between">
-              <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:oklch(0.9 0.04 150)"><span style="width:9px;height:9px;border-radius:3px;background:oklch(0.82 0.06 150)"></span>Edits</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:oklch(0.9 0 0)"><span style="width:9px;height:9px;border-radius:3px;background:oklch(0.82 0 0)"></span>Edits</div>
               <div class="sg" data-count-up="${sc.editsCount}" style="font-size:24px;font-weight:700;line-height:1">0</div>
             </div>
           </div>
         </button>` : `
         <button type="button" data-action="chip-open" data-key="${sc.key}" style="all:unset;cursor:pointer;min-width:0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;${sc.hero
-          ? 'background:linear-gradient(160deg, oklch(0.4 0.13 150), oklch(0.3 0.1 150));color:oklch(1 0 0)'
+          ? 'background:linear-gradient(160deg, oklch(0.4 0 0), oklch(0.3 0 0));color:oklch(1 0 0)'
           : 'background:var(--panel);border:1px solid var(--border);color:var(--text)'}">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div style="font-size:13px;font-weight:600;color:${sc.hero ? 'oklch(0.95 0.03 150)' : 'oklch(0.4 0.02 150)'}">${esc(sc.label)}</div>
-            <div style="width:26px;height:26px;border-radius:50%;background:${sc.hero ? 'oklch(1 0 0 / 0.15)' : 'oklch(0.92 0.06 150)'};display:flex;align-items:center;justify-content:center;font-size:12px;color:${sc.hero ? 'oklch(1 0 0)' : 'oklch(0.4 0.13 150)'};flex:none">↗</div>
+            <div style="font-size:13px;font-weight:600;color:${sc.hero ? 'oklch(0.95 0 0)' : 'oklch(0.4 0 0)'}">${esc(sc.label)}</div>
+            <div style="width:26px;height:26px;border-radius:50%;background:${sc.hero ? 'oklch(1 0 0 / 0.15)' : 'oklch(0.92 0 0)'};display:flex;align-items:center;justify-content:center;font-size:12px;color:${sc.hero ? 'oklch(1 0 0)' : 'oklch(0.4 0 0)'};flex:none">↗</div>
           </div>
           <div class="sg" data-count-up="${Number(sc.value) || 0}" style="font-size:30px;font-weight:700">0</div>
-          <div style="font-size:11.5px;color:${sc.hero ? 'oklch(0.85 0.06 150)' : 'oklch(0.5 0.015 150)'}">${esc(sc.sub)}</div>
+          <div style="font-size:11.5px;color:${sc.hero ? 'oklch(0.85 0 0)' : 'oklch(0.5 0 0)'}">${esc(sc.sub)}</div>
         </button>`).join('')}
     </div>
 
     <div class="card" style="padding:18px 22px;margin-bottom:20px">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
         <div class="sg" style="font-weight:700;font-size:13.5px">Yearly Progress</div>
-        <div style="font-size:12px;color:oklch(0.48 0.015 150)">${fmtMoney(ctx.combinedTotal)} / ${fmtMoney(ctx.yearlyGoalIncome)}</div>
+        <div style="font-size:12px;color:oklch(0.48 0 0)">${fmtMoney(ctx.combinedTotal)} / ${fmtMoney(ctx.yearlyGoalIncome)}</div>
       </div>
-      ${progressBar(ctx.yearlyProgressPercent, 'linear-gradient(90deg, oklch(0.55 0.14 150), oklch(0.55 0.12 175))')}
+      ${progressBar(ctx.yearlyProgressPercent, 'linear-gradient(90deg, oklch(0.55 0 0), oklch(0.55 0 0))')}
     </div>
 
     <div class="card" style="margin-bottom:20px">
@@ -2436,14 +2436,14 @@ function barsSVG(r) {
       <div style="display:flex;flex-direction:column;gap:10px">
         ${ctx.nextUpList.map(n => `
           <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card2);border-radius:11px;cursor:pointer" data-action="shoot-edit" data-id="${esc(n.id)}">
-            <div style="width:38px;height:38px;border-radius:10px;background:oklch(0.92 0.06 150);color:oklch(0.4 0.13 150);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none">${esc(n.dayNum)}</div>
+            <div style="width:38px;height:38px;border-radius:10px;background:oklch(0.92 0 0);color:oklch(0.4 0 0);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none">${esc(n.dayNum)}</div>
             <div style="flex:1;min-width:0">
               <div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n.client)}</div>
-              <div style="color:oklch(0.5 0.015 150);font-size:11.5px;margin-top:1px">${n.dateLabel} · ${esc(n.location)}</div>
+              <div style="color:oklch(0.5 0 0);font-size:11.5px;margin-top:1px">${n.dateLabel} · ${esc(n.location)}</div>
             </div>
             <div style="font-size:11px;font-weight:700;color:${n.daysLeftColor};flex:none">${n.daysLeftLabel}</div>
           </div>`).join('')}
-        ${ctx.noNextUp ? `<div style="color:oklch(0.55 0.015 150);font-size:13.5px;padding:8px 4px">No shoots scheduled yet.</div>` : ''}
+        ${ctx.noNextUp ? `<div style="color:oklch(0.55 0 0);font-size:13.5px;padding:8px 4px">No shoots scheduled yet.</div>` : ''}
       </div>
     </div>
 
@@ -2455,14 +2455,14 @@ function barsSVG(r) {
           <div class="card" style="padding:14px">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
               <div style="font-weight:700;font-size:12.5px;letter-spacing:-0.005em">${g.icon} ${esc(g.name)}</div>
-              <div style="font-size:11px;font-weight:700;color:oklch(0.45 0.14 150)">${g.percent}%</div>
+              <div style="font-size:11px;font-weight:700;color:oklch(0.45 0 0)">${g.percent}%</div>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 6px">
               ${g.isUSD
-                ? `<span style="font-size:12px;font-weight:700">${g.usdCurrentLabel}</span><span style="font-size:10.5px;color:oklch(0.5 0.015 150)">/ ${g.usdTargetLabel}</span>`
-                : `<span style="font-size:12px;font-weight:700">${g.currentLabel}</span><span style="font-size:10.5px;color:oklch(0.5 0.015 150)">/ ${g.targetLabel}</span>`}
+                ? `<span style="font-size:12px;font-weight:700">${g.usdCurrentLabel}</span><span style="font-size:10.5px;color:oklch(0.5 0 0)">/ ${g.usdTargetLabel}</span>`
+                : `<span style="font-size:12px;font-weight:700">${g.currentLabel}</span><span style="font-size:10.5px;color:oklch(0.5 0 0)">/ ${g.targetLabel}</span>`}
             </div>
-            ${progressBar(g.percent, 'linear-gradient(90deg, oklch(0.5 0.13 165), oklch(0.42 0.12 155))')}
+            ${progressBar(g.percent, 'linear-gradient(90deg, oklch(0.5 0 0), oklch(0.42 0 0))')}
           </div>`).join('')}
       </div>
     </div>
@@ -2476,8 +2476,8 @@ function barsSVG(r) {
               <div style="font-weight:700;font-size:13.5px">${esc(l.lender)}</div>
               ${badge(l.statusLabel, l.statusColor, l.statusBg)}
             </div>
-            ${progressBar(l.paidPercent, 'oklch(0.55 0.12 175)')}
-            <div style="font-size:12px;color:oklch(0.48 0.015 150);margin-top:8px">${l.remainingLabel} left of ${l.amountLabel}</div>
+            ${progressBar(l.paidPercent, 'oklch(0.55 0 0)')}
+            <div style="font-size:12px;color:oklch(0.48 0 0);margin-top:8px">${l.remainingLabel} left of ${l.amountLabel}</div>
           </div>`).join('')}
       </div>
     </div>`;
@@ -2491,17 +2491,17 @@ function barsSVG(r) {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
         <div style="font-weight:600;font-size:14px;line-height:1.3">${esc(s.client)}</div>
       </div>
-      <div style="color:oklch(0.45 0.015 150);font-size:12.5px;margin-bottom:3px">${esc(s.location)} · ${esc(s.shootType)}</div>
-      <div style="color:oklch(0.48 0.015 150);font-size:12px;margin-bottom:8px">${s.dateLabel} · ${s.timeLabel}</div>
+      <div style="color:oklch(0.45 0 0);font-size:12.5px;margin-bottom:3px">${esc(s.location)} · ${esc(s.shootType)}</div>
+      <div style="color:oklch(0.48 0 0);font-size:12px;margin-bottom:8px">${s.dateLabel} · ${s.timeLabel}</div>
       ${s.showScriptBadge ? `<div style="margin-bottom:10px">${badge('Script: ' + s.scriptStatusLabel, s.scriptStatusColor, s.scriptStatusBg)}</div>` : ''}
-      ${s.showClientScriptBadge ? `<div style="margin-bottom:10px">${badge('Client Script', 'oklch(0.4 0.13 150)', 'oklch(0.92 0.06 150)')}</div>` : ''}
-      ${progressBar(s.progressPercent, 'oklch(0.55 0.12 175)')}
-      ${s.showDpBadge ? `<div style="margin-top:8px">${badge(s.dpBadgeLabel, 'oklch(0.4 0.13 150)', 'oklch(0.92 0.06 150)')}</div>` : ''}
+      ${s.showClientScriptBadge ? `<div style="margin-bottom:10px">${badge('Client Script', 'oklch(0.4 0 0)', 'oklch(0.92 0 0)')}</div>` : ''}
+      ${progressBar(s.progressPercent, 'oklch(0.55 0 0)')}
+      ${s.showDpBadge ? `<div style="margin-top:8px">${badge(s.dpBadgeLabel, 'oklch(0.4 0 0)', 'oklch(0.92 0 0)')}</div>` : ''}
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
         <div style="font-size:11.5px;font-weight:700;color:${s.daysLeftColor}">${s.daysLeftLabel}</div>
-        <div style="font-size:11.5px;color:oklch(0.48 0.015 150)">${s.balanceLabel}</div>
+        <div style="font-size:11.5px;color:oklch(0.48 0 0)">${s.balanceLabel}</div>
       </div>
-      <button type="button" data-action="shoot-status-open" data-id="${esc(s.id)}" style="all:unset;cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;margin-top:10px;padding:7px;border-radius:8px;background:oklch(0.94 0.02 150);color:oklch(0.4 0.13 150);font-size:11.5px;font-weight:700">⇄ Move stage</button>
+      <button type="button" data-action="shoot-status-open" data-id="${esc(s.id)}" style="all:unset;cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;margin-top:10px;padding:7px;border-radius:8px;background:oklch(0.94 0 0);color:oklch(0.4 0 0);font-size:11.5px;font-weight:700">⇄ Move stage</button>
     </div>`;
   }
 
@@ -2519,9 +2519,9 @@ function barsSVG(r) {
     <div class="modal-backdrop chip" data-action="modal-backdrop-close" data-which="shootstatus">
       <form class="modal-box" style="width:330px" data-stop>
         <div class="modal-head"><div class="modal-title">Move stage</div><button type="button" class="modal-close" data-action="modal-close" data-which="shootstatus">✕</button></div>
-        <div style="font-size:12.5px;color:oklch(0.45 0.015 150);margin-bottom:12px">${esc(s.client || 'Shoot')}${s.location ? ` · ${esc(s.location)}` : ''}</div>
+        <div style="font-size:12.5px;color:oklch(0.45 0 0);margin-bottom:12px">${esc(s.client || 'Shoot')}${s.location ? ` · ${esc(s.location)}` : ''}</div>
         <div style="display:flex;flex-direction:column;gap:6px">
-          ${opts.map(o => { const on = o.value === cur; return `<button type="button" data-action="shoot-status-set" data-id="${esc(s.id)}" data-status="${o.value}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:${on ? '700' : '500'};background:${on ? 'oklch(0.92 0.05 150)' : 'var(--card2)'};color:${on ? 'oklch(0.4 0.13 150)' : 'oklch(0.3 0.02 150)'};border:1px solid ${on ? 'oklch(0.45 0.14 150)' : 'transparent'}"><span style="width:8px;height:8px;border-radius:50%;background:${o.color};flex:none"></span>${esc(o.label)}${on ? ' ✓' : ''}</button>`; }).join('')}
+          ${opts.map(o => { const on = o.value === cur; return `<button type="button" data-action="shoot-status-set" data-id="${esc(s.id)}" data-status="${o.value}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:${on ? '700' : '500'};background:${on ? 'oklch(0.92 0 0)' : 'var(--card2)'};color:${on ? 'oklch(0.4 0 0)' : 'oklch(0.3 0 0)'};border:1px solid ${on ? 'oklch(0.45 0 0)' : 'transparent'}"><span style="width:8px;height:8px;border-radius:50%;background:${o.color};flex:none"></span>${esc(o.label)}${on ? ' ✓' : ''}</button>`; }).join('')}
         </div>
       </form>
     </div>`;
@@ -2536,7 +2536,7 @@ function barsSVG(r) {
             <div class="kanban-col-head">
               <div style="width:7px;height:7px;border-radius:50%;background:${col.color}"></div>
               <div style="font-weight:700;font-size:13.5px">${col.label}</div>
-              <div style="color:oklch(0.5 0.015 150);font-size:12px;margin-left:auto">${col.shoots.length}</div>
+              <div style="color:oklch(0.5 0 0);font-size:12px;margin-left:auto">${col.shoots.length}</div>
             </div>
             <div style="display:flex;flex-direction:column;gap:10px;min-height:40px">
               ${col.shoots.map(shootCard).join('')}
@@ -2552,12 +2552,12 @@ function barsSVG(r) {
             <div class="sg" style="font-weight:700;font-size:15px">${ctx.monthLabel}</div>
             <button type="button" class="btn-ghost" style="padding:6px 10px;border-radius:8px;font-size:15px" data-action="cal-next">›</button>
           </div>
-          <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;font-size:11.5px;font-weight:600;color:oklch(0.5 0.015 150)">
-            <div style="display:flex;align-items:center;gap:5px"><span style="width:11px;height:11px;border-radius:4px;background:oklch(0.82 0.09 150)"></span>Shoot</div>
+          <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;font-size:11.5px;font-weight:600;color:oklch(0.5 0 0)">
+            <div style="display:flex;align-items:center;gap:5px"><span style="width:11px;height:11px;border-radius:4px;background:oklch(0.82 0 0)"></span>Shoot</div>
             <div style="display:flex;align-items:center;gap:5px"><span style="width:11px;height:11px;border-radius:4px;background:#41644A"></span>Edit</div>
           </div>
           <div class="cal-grid" style="margin-bottom:8px">
-            ${WEEKDAY_LABELS.map(wd => `<div style="text-align:center;font-size:11px;color:oklch(0.55 0.015 150);font-weight:700;padding-bottom:4px">${wd}</div>`).join('')}
+            ${WEEKDAY_LABELS.map(wd => `<div style="text-align:center;font-size:11px;color:oklch(0.55 0 0);font-weight:700;padding-bottom:4px">${wd}</div>`).join('')}
           </div>
           <div class="cal-grid">
             ${ctx.calendarCells.map(c => c.blank
@@ -2568,9 +2568,9 @@ function barsSVG(r) {
                     ${c.shootItems.map(si => `
                       <div draggable="true" data-id="${esc(si.id)}" title="Drag to another date to reschedule" style="background:${si.bg};border:1px solid ${si.border};border-radius:5px;padding:2px 5px;font-size:9px;line-height:1.25;overflow:hidden;cursor:grab">
                         <div style="font-weight:700;color:${si.color};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(si.client)}</div>
-                        ${si.location ? `<div style="color:oklch(0.5 0.015 150);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(si.location)}</div>` : ''}
+                        ${si.location ? `<div style="color:oklch(0.5 0 0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(si.location)}</div>` : ''}
                       </div>`).join('')}
-                    ${c.extraShootCount > 0 ? `<div style="font-size:9px;font-weight:700;color:oklch(0.5 0.015 150)">+${c.extraShootCount} more</div>` : ''}
+                    ${c.extraShootCount > 0 ? `<div style="font-size:9px;font-weight:700;color:oklch(0.5 0 0)">+${c.extraShootCount} more</div>` : ''}
                   </div>
                 </div>`).join('')}
           </div>
@@ -2583,9 +2583,9 @@ function barsSVG(r) {
             ${ctx.selectedDateShoots.map(s => `
               <div style="background:var(--card2);border-radius:10px;padding:11px;cursor:pointer" data-action="shoot-edit" data-id="${esc(s.id)}">
                 <div style="font-weight:600;font-size:13.5px;margin-bottom:3px">${esc(s.client)}</div>
-                <div style="color:oklch(0.48 0.015 150);font-size:12px">${s.timeLabel} · ${esc(s.location)}</div>
+                <div style="color:oklch(0.48 0 0);font-size:12px">${s.timeLabel} · ${esc(s.location)}</div>
               </div>`).join('')}
-            ${ctx.selectedDateShoots.length === 0 ? `<div style="color:oklch(0.55 0.015 150);font-size:13px">No shoots this day.</div>` : ''}
+            ${ctx.selectedDateShoots.length === 0 ? `<div style="color:oklch(0.55 0 0);font-size:13px">No shoots this day.</div>` : ''}
           </div>
           ${state.selectedDate ? `<button type="button" class="btn-primary" style="width:100%;box-sizing:border-box;text-align:center" data-action="shoot-add-open-for-date">+ New Shoot on ${fmtDate(state.selectedDate)}</button>` : ''}
         </div>
@@ -2599,8 +2599,8 @@ function barsSVG(r) {
       </div>
       <div style="display:flex;gap:12px;align-items:center">
         <div class="tabbar">
-          <button type="button" class="tab-btn" style="color:${state.shootsMode === 'board' ? 'oklch(0.22 0.02 150)' : 'oklch(0.48 0.015 150)'};background:${state.shootsMode === 'board' ? 'oklch(0.92 0.06 150)' : 'transparent'}" data-action="shoots-mode" data-mode="board">Board</button>
-          <button type="button" class="tab-btn" style="color:${state.shootsMode === 'calendar' ? 'oklch(0.22 0.02 150)' : 'oklch(0.48 0.015 150)'};background:${state.shootsMode === 'calendar' ? 'oklch(0.92 0.06 150)' : 'transparent'}" data-action="shoots-mode" data-mode="calendar">Calendar</button>
+          <button type="button" class="tab-btn" style="color:${state.shootsMode === 'board' ? 'oklch(0.22 0 0)' : 'oklch(0.48 0 0)'};background:${state.shootsMode === 'board' ? 'oklch(0.92 0 0)' : 'transparent'}" data-action="shoots-mode" data-mode="board">Board</button>
+          <button type="button" class="tab-btn" style="color:${state.shootsMode === 'calendar' ? 'oklch(0.22 0 0)' : 'oklch(0.48 0 0)'};background:${state.shootsMode === 'calendar' ? 'oklch(0.92 0 0)' : 'transparent'}" data-action="shoots-mode" data-mode="calendar">Calendar</button>
         </div>
         <button type="button" class="btn-primary" data-action="shoot-add-open">+ New Shoot</button>
       </div>
@@ -2615,13 +2615,13 @@ function barsSVG(r) {
   /* ---------------- finances ---------------- */
 
   function viewFinances(ctx) {
-    const tab = (key, label) => `<button type="button" class="tab-btn" style="color:${state.financeTab === key ? 'oklch(0.22 0.02 150)' : 'oklch(0.48 0.015 150)'};background:${state.financeTab === key ? 'oklch(0.92 0.06 150)' : 'transparent'}" data-action="finance-tab" data-tab="${key}">${label}</button>`;
+    const tab = (key, label) => `<button type="button" class="tab-btn" style="color:${state.financeTab === key ? 'oklch(0.22 0 0)' : 'oklch(0.48 0 0)'};background:${state.financeTab === key ? 'oklch(0.92 0 0)' : 'transparent'}" data-action="finance-tab" data-tab="${key}">${label}</button>`;
 
     const sideHustle = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px">
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="sidehustle" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Collected ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.5 0.15 150)">${fmtMoney(ctx.monthSideHustleCollected)}</div></div>
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.monthOutstanding)}</div></div>
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="package" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Total Package Value ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.monthTotalPackage)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="sidehustle" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Collected ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.5 0 0)">${fmtMoney(ctx.monthSideHustleCollected)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.monthOutstanding)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="package" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Total Package Value ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.monthTotalPackage)}</div></div>
       </div>
       <div class="table-wrap">
         <div class="t-head" style="grid-template-columns:1.5fr 2.3fr 1fr 1.1fr"><div>Client / Project</div><div>Payments (by date)</div><div>Package</div><div>Remaining</div></div>
@@ -2636,28 +2636,28 @@ function barsSVG(r) {
           if (ps.length) {
             chips = ps.map(p => {
               const here = (p.date || '').slice(0, 7) === mk;
-              const c = here ? 'oklch(0.42 0.12 155)' : 'oklch(0.6 0.02 150)';
-              const dot = here ? 'oklch(0.5 0.15 150)' : 'oklch(0.75 0.02 150)';
-              const tagbg = here ? 'oklch(0.9 0.06 150)' : 'oklch(0.94 0.008 150)';
-              return `<div style="display:flex;align-items:center;gap:7px;font-size:11.5px;${here ? '' : 'opacity:.65'}"><span style="width:6px;height:6px;border-radius:50%;background:${dot};flex:none"></span><span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 6px;border-radius:5px;background:${tagbg};color:${c}">${esc(p.label || 'Payment')}</span><span style="font-weight:700;color:${c}">${fmtMoney(p.amount)}</span><span style="color:oklch(0.55 0.015 150)">· ${shortDate(p.date)}</span></div>`;
+              const c = here ? 'oklch(0.42 0 0)' : 'oklch(0.6 0 0)';
+              const dot = here ? 'oklch(0.5 0 0)' : 'oklch(0.75 0 0)';
+              const tagbg = here ? 'oklch(0.9 0 0)' : 'oklch(0.94 0 0)';
+              return `<div style="display:flex;align-items:center;gap:7px;font-size:11.5px;${here ? '' : 'opacity:.65'}"><span style="width:6px;height:6px;border-radius:50%;background:${dot};flex:none"></span><span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 6px;border-radius:5px;background:${tagbg};color:${c}">${esc(p.label || 'Payment')}</span><span style="font-weight:700;color:${c}">${fmtMoney(p.amount)}</span><span style="color:oklch(0.55 0 0)">· ${shortDate(p.date)}</span></div>`;
             }).join('');
           } else if (paidT > 0) {
             const here = (s.date || '').slice(0, 7) === mk;
-            chips = `<div style="display:flex;align-items:center;gap:7px;font-size:11.5px;${here ? '' : 'opacity:.65'}"><span style="width:6px;height:6px;border-radius:50%;background:${here ? 'oklch(0.5 0.15 150)' : 'oklch(0.75 0.02 150)'};flex:none"></span><span style="font-weight:700;color:${here ? 'oklch(0.42 0.12 155)' : 'oklch(0.6 0.02 150)'}">${fmtMoney(paidT)}</span><span style="color:oklch(0.55 0.015 150)">· ${shortDate(s.date)}</span></div>`;
+            chips = `<div style="display:flex;align-items:center;gap:7px;font-size:11.5px;${here ? '' : 'opacity:.65'}"><span style="width:6px;height:6px;border-radius:50%;background:${here ? 'oklch(0.5 0 0)' : 'oklch(0.75 0 0)'};flex:none"></span><span style="font-weight:700;color:${here ? 'oklch(0.42 0 0)' : 'oklch(0.6 0 0)'}">${fmtMoney(paidT)}</span><span style="color:oklch(0.55 0 0)">· ${shortDate(s.date)}</span></div>`;
           } else {
-            chips = `<div style="font-size:11.5px;color:oklch(0.6 0.015 150)">No payments yet</div>`;
+            chips = `<div style="font-size:11.5px;color:oklch(0.6 0 0)">No payments yet</div>`;
           }
           return `
           <div class="t-row" style="grid-template-columns:1.5fr 2.3fr 1fr 1.1fr;align-items:center">
-            <div style="cursor:pointer" data-action="shoot-edit" data-id="${esc(s.id)}"><div style="font-weight:600;font-size:14px">${esc(s.client)}</div><div style="color:oklch(0.48 0.015 150);font-size:11.5px;margin-top:2px">${esc(s.location) || s.statusLabel}</div></div>
+            <div style="cursor:pointer" data-action="shoot-edit" data-id="${esc(s.id)}"><div style="font-weight:600;font-size:14px">${esc(s.client)}</div><div style="color:oklch(0.48 0 0);font-size:11.5px;margin-top:2px">${esc(s.location) || s.statusLabel}</div></div>
             <div style="display:flex;flex-direction:column;gap:5px">${chips}
-              <button type="button" data-action="shoot-payment-open" data-id="${esc(s.id)}" style="all:unset;cursor:pointer;font-size:10.5px;font-weight:700;color:oklch(0.45 0.14 150);margin-top:2px;width:fit-content">+ Log payment</button>
+              <button type="button" data-action="shoot-payment-open" data-id="${esc(s.id)}" style="all:unset;cursor:pointer;font-size:10.5px;font-weight:700;color:oklch(0.45 0 0);margin-top:2px;width:fit-content">+ Log payment</button>
             </div>
-            <div style="cursor:pointer" data-action="shoot-edit" data-id="${esc(s.id)}"><div style="font-size:13.5px;font-weight:600">${fmtMoney(pkg)}</div><div style="color:oklch(0.5 0.015 150);font-size:11px;margin-top:2px">${s.packageTierLabel}</div></div>
-            <div style="font-size:13.5px;font-weight:700;color:${bal > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0.15 150)'}">${bal > 0 ? fmtMoney(bal) : 'Paid up'}</div>
+            <div style="cursor:pointer" data-action="shoot-edit" data-id="${esc(s.id)}"><div style="font-size:13.5px;font-weight:600">${fmtMoney(pkg)}</div><div style="color:oklch(0.5 0 0);font-size:11px;margin-top:2px">${s.packageTierLabel}</div></div>
+            <div style="font-size:13.5px;font-weight:700;color:${bal > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)'}">${bal > 0 ? fmtMoney(bal) : 'Paid up'}</div>
           </div>`;
         }).join('')}
-        ${ctx.monthShoots.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0.015 150);font-size:13px">No shoots or payments in ${esc(ctx.financeMonthLabel)}.</div>` : ''}
+        ${ctx.monthShoots.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0 0);font-size:13px">No shoots or payments in ${esc(ctx.financeMonthLabel)}.</div>` : ''}
       </div>`;
 
     const financeMonthPicker = `
@@ -2665,7 +2665,7 @@ function barsSVG(r) {
         <button type="button" data-action="ft-month-prev" style="all:unset;cursor:pointer;width:24px;height:24px;border-radius:7px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px">‹</button>
         <div class="sg" style="font-weight:700;font-size:13.5px;min-width:120px;text-align:center">${ctx.financeMonthLabel}</div>
         <button type="button" data-action="ft-month-next" style="all:unset;cursor:pointer;width:24px;height:24px;border-radius:7px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px">›</button>
-        ${ctx.financeMonthKey !== THIS_MONTH_KEY ? `<button type="button" data-action="ft-month-today" style="all:unset;cursor:pointer;margin-left:6px;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0.02 150)">This Month</button>` : ''}
+        ${ctx.financeMonthKey !== THIS_MONTH_KEY ? `<button type="button" data-action="ft-month-today" style="all:unset;cursor:pointer;margin-left:6px;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0 0)">This Month</button>` : ''}
       </div>`;
 
     const ftDraftDateLabel = state.ftDraft.date ? fmtDate(state.ftDraft.date) : 'Select date';
@@ -2687,7 +2687,7 @@ function barsSVG(r) {
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">
-            ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0.015 150)">${w}</div>`).join('')}
+            ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0 0)">${w}</div>`).join('')}
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
             ${ftDraftDateCells.map(c => c.blank ? `<div></div>` : `
@@ -2698,8 +2698,8 @@ function barsSVG(r) {
 
     const fullTime = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px">
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="fulltime" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Earned This Month ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.ftMonthTotal)}</div><div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:3px">${esc(ctx.financeMonthLabel)}</div></div>
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="fulltime-all" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Total — All Time ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.totalFullTime)}</div><div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:3px">All full-time income ever logged</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="fulltime" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Earned This Month ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.ftMonthTotal)}</div><div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:3px">${esc(ctx.financeMonthLabel)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="fulltime-all" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Total — All Time ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.totalFullTime)}</div><div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:3px">All full-time income ever logged</div></div>
       </div>
       <div class="card" style="margin-bottom:24px">
         <div class="card-title">Add Income</div>
@@ -2722,11 +2722,11 @@ function barsSVG(r) {
         ${ctx.ftMonthRows.map(f => `
           <div class="t-row" style="grid-template-columns:2fr 1fr 1fr 32px">
             <div style="font-weight:600;font-size:14px">${esc(f.source)}</div>
-            <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">${f.dateLabel}</div>
-            <div style="font-size:13.5px;font-weight:600;color:oklch(0.5 0.15 150)">${f.amountLabel}</div>
-            <button type="button" style="all:unset;cursor:pointer;color:oklch(0.48 0.015 150);font-size:14px;text-align:right" data-action="fulltime-delete" data-id="${esc(f.id)}" title="Delete">✕</button>
+            <div style="font-size:12.5px;color:oklch(0.45 0 0)">${f.dateLabel}</div>
+            <div style="font-size:13.5px;font-weight:600;color:oklch(0.5 0 0)">${f.amountLabel}</div>
+            <button type="button" style="all:unset;cursor:pointer;color:oklch(0.48 0 0);font-size:14px;text-align:right" data-action="fulltime-delete" data-id="${esc(f.id)}" title="Delete">✕</button>
           </div>`).join('')}
-        ${ctx.ftMonthRows.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0.015 150);font-size:13px">No income entries for ${esc(ctx.financeMonthLabel)}.</div>` : ''}
+        ${ctx.ftMonthRows.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0 0);font-size:13px">No income entries for ${esc(ctx.financeMonthLabel)}.</div>` : ''}
       </div>`;
 
     const combinedRows = [
@@ -2742,43 +2742,43 @@ function barsSVG(r) {
 
     const combined = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px">
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="fulltime" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Full-Time ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px">${fmtMoney(ctx.ftMonthTotal)}</div></div>
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="sidehustle" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Side Hustle Collected ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px">${fmtMoney(ctx.monthSideHustleCollected)}</div></div>
-        ${ctx.totalOther > 0 ? `<div class="card" style="padding:20px"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Other Income</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.otherMonthTotal)}</div></div>` : ''}
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="combined" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Combined Income ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.55 0.12 175)">${fmtMoney(ctx.monthCombinedTotal)}</div></div>
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.monthOutstanding)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="fulltime" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Full-Time ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px">${fmtMoney(ctx.ftMonthTotal)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="sidehustle" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Side Hustle Collected ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px">${fmtMoney(ctx.monthSideHustleCollected)}</div></div>
+        ${ctx.totalOther > 0 ? `<div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Other Income</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.otherMonthTotal)}</div></div>` : ''}
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="combined" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Combined Income ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.55 0 0)">${fmtMoney(ctx.monthCombinedTotal)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.monthOutstanding)}</div></div>
       </div>
       <div class="card" style="margin-bottom:24px">
         <div class="card-title">Income Split</div>
-        <div style="height:14px;border-radius:8px;overflow:hidden;display:flex;background:oklch(0.91 0.012 150)">
-          <div style="width:${ctx.monthFullTimeSharePercent}%;background:oklch(0.55 0.12 175)"></div>
-          <div style="width:${ctx.monthSideHustleSharePercent}%;background:oklch(0.55 0.14 150)"></div>
+        <div style="height:14px;border-radius:8px;overflow:hidden;display:flex;background:oklch(0.91 0 0)">
+          <div style="width:${ctx.monthFullTimeSharePercent}%;background:oklch(0.55 0 0)"></div>
+          <div style="width:${ctx.monthSideHustleSharePercent}%;background:oklch(0.55 0 0)"></div>
         </div>
         <div style="display:flex;gap:20px;margin-top:12px;font-size:12.5px">
-          <div style="display:flex;align-items:center;gap:6px;color:oklch(0.42 0.015 150)"><span style="width:9px;height:9px;border-radius:50%;background:oklch(0.55 0.12 175)"></span>Full-Time (${ctx.monthFullTimeSharePercent}%)</div>
-          <div style="display:flex;align-items:center;gap:6px;color:oklch(0.42 0.015 150)"><span style="width:9px;height:9px;border-radius:50%;background:oklch(0.55 0.14 150)"></span>Side Hustle (${ctx.monthSideHustleSharePercent}%)</div>
+          <div style="display:flex;align-items:center;gap:6px;color:oklch(0.42 0 0)"><span style="width:9px;height:9px;border-radius:50%;background:oklch(0.55 0 0)"></span>Full-Time (${ctx.monthFullTimeSharePercent}%)</div>
+          <div style="display:flex;align-items:center;gap:6px;color:oklch(0.42 0 0)"><span style="width:9px;height:9px;border-radius:50%;background:oklch(0.55 0 0)"></span>Side Hustle (${ctx.monthSideHustleSharePercent}%)</div>
         </div>
       </div>
       <div class="table-wrap">
         <div class="t-head" style="grid-template-columns:1fr 1.4fr 2fr 1fr"><div>Date</div><div>Source</div><div>Details</div><div>Amount</div></div>
         ${combinedRows.map(r => `
           <div class="t-row" style="grid-template-columns:1fr 1.4fr 2fr 1fr">
-            <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">${r.dateLabel}</div>
-            <div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;padding:3px 9px;border-radius:20px;background:${r.source === 'Full-Time' ? 'oklch(0.92 0.05 175)' : r.source === 'Other' ? 'oklch(0.92 0.06 70)' : 'oklch(0.92 0.06 150)'};color:${r.source === 'Full-Time' ? 'oklch(0.4 0.1 175)' : r.source === 'Other' ? 'oklch(0.45 0.13 70)' : 'oklch(0.4 0.13 150)'}">${r.source}</span></div>
+            <div style="font-size:12.5px;color:oklch(0.45 0 0)">${r.dateLabel}</div>
+            <div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;padding:3px 9px;border-radius:20px;background:${r.source === 'Full-Time' ? 'oklch(0.92 0 0)' : r.source === 'Other' ? 'oklch(0.92 0.06 70)' : 'oklch(0.92 0 0)'};color:${r.source === 'Full-Time' ? 'oklch(0.4 0 0)' : r.source === 'Other' ? 'oklch(0.45 0.13 70)' : 'oklch(0.4 0 0)'}">${r.source}</span></div>
             <div style="font-size:13.5px;font-weight:600">${esc(r.label)}</div>
             <div style="font-size:13.5px;font-weight:600">${r.amountLabel}</div>
           </div>`).join('')}
-        ${combinedRows.length === 0 ? `<div style="padding:24px 20px;color:oklch(0.55 0.015 150);font-size:13.5px">No income recorded in ${esc(ctx.financeMonthLabel)}.</div>` : ''}
+        ${combinedRows.length === 0 ? `<div style="padding:24px 20px;color:oklch(0.55 0 0);font-size:13.5px">No income recorded in ${esc(ctx.financeMonthLabel)}.</div>` : ''}
       </div>`;
 
     const other = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px">
-        <div class="card" style="padding:20px"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">This Month</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.otherMonthTotal)}</div><div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:3px">${esc(ctx.financeMonthLabel)}</div></div>
-        <div class="card" style="padding:20px"><div style="color:oklch(0.45 0.015 150);font-size:12.5px;font-weight:600;text-transform:uppercase">Total — All Time</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.totalOther)}</div><div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:3px">All other income ever logged</div></div>
+        <div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">This Month</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.otherMonthTotal)}</div><div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:3px">${esc(ctx.financeMonthLabel)}</div></div>
+        <div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Total — All Time</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.totalOther)}</div><div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:3px">All other income ever logged</div></div>
       </div>
       <div class="card" style="margin-bottom:24px">
         <div class="card-title">Add Other Income</div>
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin:-6px 0 12px">For non-shoot income like gear rentals. Tip: in Telegram, just send <b>+5000 gear rental</b> and it lands here automatically.</div>
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin:-6px 0 12px">For non-shoot income like gear rentals. Tip: in Telegram, just send <b>+5000 gear rental</b> and it lands here automatically.</div>
         <form data-action="save-other" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
           <div class="field" style="flex:1.6;min-width:160px"><label>Source</label><input type="text" value="${esc(state.otherDraft.source)}" data-bind="otherDraft.source" placeholder="e.g. gear rental, DK Gears" required/></div>
           <div class="field" style="flex:1;min-width:110px"><label>Amount (₱)</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(state.otherDraft.amount))}" data-bind="otherDraft.amount" data-fmt="money" placeholder="0" required/></div>
@@ -2791,11 +2791,11 @@ function barsSVG(r) {
         ${ctx.otherMonthRows.map(o => `
           <div class="t-row" style="grid-template-columns:2fr 1fr 1fr 32px">
             <div style="font-weight:600;font-size:14px">${esc(o.source || 'Other Income')}${o.via === 'telegram' ? ` <span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 6px;border-radius:5px;background:oklch(0.92 0.04 235);color:oklch(0.45 0.13 235);vertical-align:middle">Telegram</span>` : ''}</div>
-            <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">${o.dateLabel}</div>
+            <div style="font-size:12.5px;color:oklch(0.45 0 0)">${o.dateLabel}</div>
             <div style="font-size:13.5px;font-weight:600;color:oklch(0.55 0.14 70)">${o.amountLabel}</div>
-            <button type="button" style="all:unset;cursor:pointer;color:oklch(0.48 0.015 150);font-size:14px;text-align:right" data-action="other-delete" data-id="${esc(o.id)}" title="Delete">✕</button>
+            <button type="button" style="all:unset;cursor:pointer;color:oklch(0.48 0 0);font-size:14px;text-align:right" data-action="other-delete" data-id="${esc(o.id)}" title="Delete">✕</button>
           </div>`).join('')}
-        ${ctx.otherMonthRows.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0.015 150);font-size:13px">No other income for ${esc(ctx.financeMonthLabel)}.</div>` : ''}
+        ${ctx.otherMonthRows.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0 0);font-size:13px">No other income for ${esc(ctx.financeMonthLabel)}.</div>` : ''}
       </div>`;
 
     return `
@@ -2819,7 +2819,7 @@ function barsSVG(r) {
     const ebTab = state.expensesTab === 'breakdown' ? 'breakdown' : 'log';
     const expensesTabBar = `
       <div class="tabbar" style="margin-bottom:20px">
-        ${[{ v: 'log', l: 'Log' }, { v: 'breakdown', l: 'Breakdown' }].map(t => { const on = ebTab === t.v; return `<button type="button" data-action="expenses-tab" data-tab="${t.v}" style="all:unset;cursor:pointer;padding:7px 15px;border-radius:8px;font-size:12px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:${on ? 'oklch(0.3 0.02 150)' : 'oklch(0.5 0.015 150)'};background:${on ? 'var(--panel)' : 'transparent'};box-shadow:${on ? '0 1px 2px oklch(0 0 0 / 0.08)' : 'none'}">${t.l}</button>`; }).join('')}
+        ${[{ v: 'log', l: 'Log' }, { v: 'breakdown', l: 'Breakdown' }].map(t => { const on = ebTab === t.v; return `<button type="button" data-action="expenses-tab" data-tab="${t.v}" style="all:unset;cursor:pointer;padding:7px 15px;border-radius:8px;font-size:12px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:${on ? 'oklch(0.3 0 0)' : 'oklch(0.5 0 0)'};background:${on ? 'var(--panel)' : 'transparent'};box-shadow:${on ? '0 1px 2px oklch(0 0 0 / 0.08)' : 'none'}">${t.l}</button>`; }).join('')}
       </div>`;
 
     const expensesMonthPicker = `
@@ -2827,7 +2827,7 @@ function barsSVG(r) {
         <button type="button" data-action="expenses-month-prev" style="all:unset;cursor:pointer;width:24px;height:24px;border-radius:7px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px">‹</button>
         <div class="sg" style="font-weight:700;font-size:13.5px;min-width:120px;text-align:center">${ctx.expensesMonthLabel}</div>
         <button type="button" data-action="expenses-month-next" style="all:unset;cursor:pointer;width:24px;height:24px;border-radius:7px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px">›</button>
-        ${ctx.expensesMonthKey !== THIS_MONTH_KEY ? `<button type="button" data-action="expenses-month-today" style="all:unset;cursor:pointer;margin-left:6px;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0.02 150)">This Month</button>` : ''}
+        ${ctx.expensesMonthKey !== THIS_MONTH_KEY ? `<button type="button" data-action="expenses-month-today" style="all:unset;cursor:pointer;margin-left:6px;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0 0)">This Month</button>` : ''}
       </div>`;
 
     // Instead of a popover date-picker, a permanent calendar (like the Shoots calendar view)
@@ -2842,7 +2842,7 @@ function barsSVG(r) {
             <button type="button" class="btn-ghost" style="padding:6px 10px;border-radius:8px;font-size:15px" data-action="expenses-day-cal-next">›</button>
           </div>
           <div class="cal-grid" style="margin-bottom:8px">
-            ${WEEKDAY_LABELS.map(wd => `<div style="text-align:center;font-size:11px;color:oklch(0.55 0.015 150);font-weight:700;padding-bottom:4px">${wd}</div>`).join('')}
+            ${WEEKDAY_LABELS.map(wd => `<div style="text-align:center;font-size:11px;color:oklch(0.55 0 0);font-weight:700;padding-bottom:4px">${wd}</div>`).join('')}
           </div>
           <div class="cal-grid">
             ${ctx.expensesCalCells.map(c => c.blank
@@ -2856,16 +2856,16 @@ function barsSVG(r) {
         <div style="width:280px;flex:none" class="card">
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
             <div class="card-title" style="margin-bottom:0">${esc(ctx.expensesSelectedDayLabel)}</div>
-            ${ctx.expensesSelectedDate !== TODAY_STR ? `<button type="button" data-action="expenses-day-today" style="all:unset;cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.45 0.14 150)">Today</button>` : ''}
+            ${ctx.expensesSelectedDate !== TODAY_STR ? `<button type="button" data-action="expenses-day-today" style="all:unset;cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.45 0 0)">Today</button>` : ''}
           </div>
           <div class="sg" style="font-size:22px;font-weight:700;margin-bottom:14px">${fmtMoney(ctx.expensesSelectedDayTotal)}</div>
           <div style="display:flex;flex-direction:column;gap:10px">
             ${ctx.expensesSelectedDayRows.map(ex => `
               <div style="background:var(--card2);border-radius:10px;padding:11px">
                 <div style="font-weight:600;font-size:13.5px;margin-bottom:3px">${esc(ex.description)}</div>
-                <div style="color:oklch(0.48 0.015 150);font-size:12px">${ex.amountLabel}</div>
+                <div style="color:oklch(0.48 0 0);font-size:12px">${ex.amountLabel}</div>
               </div>`).join('')}
-            ${ctx.expensesSelectedDayRows.length === 0 ? `<div style="color:oklch(0.55 0.015 150);font-size:13px">No expenses this day.</div>` : ''}
+            ${ctx.expensesSelectedDayRows.length === 0 ? `<div style="color:oklch(0.55 0 0);font-size:13px">No expenses this day.</div>` : ''}
           </div>
         </div>
       </div>`;
@@ -2875,7 +2875,7 @@ function barsSVG(r) {
       <div><div class="page-title sg">Expenses</div><div class="page-sub">Everything you've spent, logged via Telegram or manually</div></div>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
         ${expensesMonthPicker}
-        <button type="button" class="btn-ghost" style="padding:9px 14px;border-radius:9px;background:var(--card2);font-size:13px;font-weight:600;color:oklch(0.35 0.02 150)" data-action="expense-export-open" title="Export your expenses as CSV or PDF for a date range">⬇ Export</button>
+        <button type="button" class="btn-ghost" style="padding:9px 14px;border-radius:9px;background:var(--card2);font-size:13px;font-weight:600;color:oklch(0.35 0 0)" data-action="expense-export-open" title="Export your expenses as CSV or PDF for a date range">⬇ Export</button>
         <button type="button" class="btn-telegram" data-action="telegram-open">+ Add Expense</button>
       </div>
     </div>
@@ -2884,44 +2884,44 @@ function barsSVG(r) {
     ${ebTab === 'breakdown' ? (ctx.expenseBreakdown.anyData ? (() => { const eb = ctx.expenseBreakdown; return `
     <div class="card" style="margin-top:24px">
       <div class="card-title" style="margin-bottom:4px;font-size:15px">Expense Breakdown — ${esc(ctx.expensesMonthLabel)}</div>
-      <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-bottom:16px">Auto-sorted from your descriptions — spending trend and where it went.</div>
+      <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-bottom:16px">Auto-sorted from your descriptions — spending trend and where it went.</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px">
-        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0.015 150);margin-bottom:4px">Total spent</div><div class="sg" style="font-size:16px;font-weight:700">${eb.stat.totalLabel}</div><div style="font-size:10.5px;color:oklch(0.55 0.015 150);margin-top:2px">${eb.stat.perDayLabel} / day</div></div>
-        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0.015 150);margin-bottom:4px">Debt & cards</div><div class="sg" style="font-size:16px;font-weight:700;color:oklch(0.4 0.13 150)">${eb.stat.debtLabel}</div><div style="font-size:10.5px;color:oklch(0.55 0.015 150);margin-top:2px">${eb.stat.debtPct}% of month</div></div>
-        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0.015 150);margin-bottom:4px">Living spend</div><div class="sg" style="font-size:16px;font-weight:700;color:oklch(0.55 0.14 150)">${eb.stat.livingLabel}</div><div style="font-size:10.5px;color:oklch(0.55 0.015 150);margin-top:2px">${eb.stat.livingPerDayLabel} / day</div></div>
-        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0.015 150);margin-bottom:4px">Entries</div><div class="sg" style="font-size:16px;font-weight:700">${eb.stat.entries}</div></div>
+        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0 0);margin-bottom:4px">Total spent</div><div class="sg" style="font-size:16px;font-weight:700">${eb.stat.totalLabel}</div><div style="font-size:10.5px;color:oklch(0.55 0 0);margin-top:2px">${eb.stat.perDayLabel} / day</div></div>
+        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0 0);margin-bottom:4px">Debt & cards</div><div class="sg" style="font-size:16px;font-weight:700;color:oklch(0.4 0 0)">${eb.stat.debtLabel}</div><div style="font-size:10.5px;color:oklch(0.55 0 0);margin-top:2px">${eb.stat.debtPct}% of month</div></div>
+        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0 0);margin-bottom:4px">Living spend</div><div class="sg" style="font-size:16px;font-weight:700;color:oklch(0.55 0 0)">${eb.stat.livingLabel}</div><div style="font-size:10.5px;color:oklch(0.55 0 0);margin-top:2px">${eb.stat.livingPerDayLabel} / day</div></div>
+        <div style="background:var(--card2);border-radius:12px;padding:12px 14px"><div style="font-size:10.5px;font-weight:600;color:oklch(0.48 0 0);margin-bottom:4px">Entries</div><div class="sg" style="font-size:16px;font-weight:700">${eb.stat.entries}</div></div>
       </div>
       <div class="sg" style="font-weight:700;font-size:12.5px;margin-bottom:7px">Where the month went</div>
       <div style="display:flex;height:38px;border-radius:9px;overflow:hidden;gap:2px;margin-bottom:4px">
-        <div style="flex:${Math.max(eb.stat.debtPct, 7)};background:oklch(0.4 0.13 150);display:flex;flex-direction:column;align-items:center;justify-content:center;color:oklch(1 0 0);min-width:0"><span style="font-weight:700;font-size:11px">Debt · ${eb.stat.debtPct}%</span><span style="font-size:9.5px;opacity:0.9">${eb.stat.debtLabel}</span></div>
-        <div style="flex:${Math.max(100 - eb.stat.debtPct, 7)};background:oklch(0.62 0.13 150);display:flex;flex-direction:column;align-items:center;justify-content:center;color:oklch(1 0 0);min-width:0"><span style="font-weight:700;font-size:11px">Living · ${100 - eb.stat.debtPct}%</span><span style="font-size:9.5px;opacity:0.9">${eb.stat.livingLabel}</span></div>
+        <div style="flex:${Math.max(eb.stat.debtPct, 7)};background:oklch(0.4 0 0);display:flex;flex-direction:column;align-items:center;justify-content:center;color:oklch(1 0 0);min-width:0"><span style="font-weight:700;font-size:11px">Debt · ${eb.stat.debtPct}%</span><span style="font-size:9.5px;opacity:0.9">${eb.stat.debtLabel}</span></div>
+        <div style="flex:${Math.max(100 - eb.stat.debtPct, 7)};background:oklch(0.62 0 0);display:flex;flex-direction:column;align-items:center;justify-content:center;color:oklch(1 0 0);min-width:0"><span style="font-weight:700;font-size:11px">Living · ${100 - eb.stat.debtPct}%</span><span style="font-size:9.5px;opacity:0.9">${eb.stat.livingLabel}</span></div>
       </div>
       <div class="sg" style="font-weight:700;font-size:12.5px;margin:20px 0 5px">Daily Spending Trend</div>
-      <div style="font-size:11px;color:oklch(0.55 0.015 150);margin-bottom:6px">Tap any day to see exactly what you spent.</div>
+      <div style="font-size:11px;color:oklch(0.55 0 0);margin-bottom:6px">Tap any day to see exactly what you spent.</div>
       <svg viewBox="0 0 ${eb.W} ${eb.H}" style="width:100%;height:auto;overflow:visible;font-family:'Inter',sans-serif">
-        <defs><linearGradient id="ebGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="oklch(0.55 0.14 150)" stop-opacity="0.28"/><stop offset="100%" stop-color="oklch(0.55 0.14 150)" stop-opacity="0"/></linearGradient></defs>
-        ${eb.grid.map(g => `<line x1="${eb.L}" y1="${g.y.toFixed(1)}" x2="${eb.W - eb.R}" y2="${g.y.toFixed(1)}" stroke="oklch(0 0 0 / 0.06)" stroke-width="1"/><text x="${eb.L - 8}" y="${(g.y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="oklch(0.55 0.015 150)">${g.label}</text>`).join('')}
+        <defs><linearGradient id="ebGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="oklch(0.55 0 0)" stop-opacity="0.28"/><stop offset="100%" stop-color="oklch(0.55 0 0)" stop-opacity="0"/></linearGradient></defs>
+        ${eb.grid.map(g => `<line x1="${eb.L}" y1="${g.y.toFixed(1)}" x2="${eb.W - eb.R}" y2="${g.y.toFixed(1)}" stroke="oklch(0 0 0 / 0.06)" stroke-width="1"/><text x="${eb.L - 8}" y="${(g.y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="oklch(0.55 0 0)">${g.label}</text>`).join('')}
         ${eb.areaPath ? `<path d="${eb.areaPath}" fill="url(#ebGrad)"/>` : ''}
-        ${eb.linePath ? `<path d="${eb.linePath}" fill="none" stroke="oklch(0.5 0.14 150)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
-        ${eb.markers.filter(m => m.sel).map(m => `<line x1="${m.x.toFixed(1)}" y1="16" x2="${m.x.toFixed(1)}" y2="220" stroke="oklch(0.5 0.14 150)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.5"/>`).join('')}
-        ${eb.markers.map(m => `${(m.day % 2 === 1 || m.day === eb.markers.length) ? `<text x="${m.x.toFixed(1)}" y="${eb.H - 9}" text-anchor="middle" font-size="9" fill="${m.sel ? 'oklch(0.42 0.13 150)' : 'oklch(0.55 0.015 150)'}" font-weight="${m.sel ? '700' : '400'}">${m.day}</text>` : ''}<circle cx="${m.x.toFixed(1)}" cy="${m.y.toFixed(1)}" r="${m.sel ? 5 : (m.isSpike ? 4 : 2.4)}" fill="${m.sel ? 'oklch(0.5 0.14 150)' : 'oklch(1 0 0)'}" stroke="oklch(0.5 0.14 150)" stroke-width="${m.sel ? 2.5 : (m.isSpike ? 2.4 : 1.6)}"/>${m.isSpike ? `<rect x="${(m.x - 32).toFixed(1)}" y="${m.annotRectY.toFixed(1)}" width="64" height="15" rx="5" fill="oklch(1 0 0)" stroke="oklch(0.45 0.14 150)" stroke-opacity="0.4"/><text x="${m.x.toFixed(1)}" y="${(m.annotTextY - 0.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="oklch(0.42 0.13 150)">${esc(m.annot)}</text>` : ''}`).join('')}
+        ${eb.linePath ? `<path d="${eb.linePath}" fill="none" stroke="oklch(0.5 0 0)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+        ${eb.markers.filter(m => m.sel).map(m => `<line x1="${m.x.toFixed(1)}" y1="16" x2="${m.x.toFixed(1)}" y2="220" stroke="oklch(0.5 0 0)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.5"/>`).join('')}
+        ${eb.markers.map(m => `${(m.day % 2 === 1 || m.day === eb.markers.length) ? `<text x="${m.x.toFixed(1)}" y="${eb.H - 9}" text-anchor="middle" font-size="9" fill="${m.sel ? 'oklch(0.42 0 0)' : 'oklch(0.55 0 0)'}" font-weight="${m.sel ? '700' : '400'}">${m.day}</text>` : ''}<circle cx="${m.x.toFixed(1)}" cy="${m.y.toFixed(1)}" r="${m.sel ? 5 : (m.isSpike ? 4 : 2.4)}" fill="${m.sel ? 'oklch(0.5 0 0)' : 'oklch(1 0 0)'}" stroke="oklch(0.5 0 0)" stroke-width="${m.sel ? 2.5 : (m.isSpike ? 2.4 : 1.6)}"/>${m.isSpike ? `<rect x="${(m.x - 32).toFixed(1)}" y="${m.annotRectY.toFixed(1)}" width="64" height="15" rx="5" fill="oklch(1 0 0)" stroke="oklch(0.45 0 0)" stroke-opacity="0.4"/><text x="${m.x.toFixed(1)}" y="${(m.annotTextY - 0.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="oklch(0.42 0 0)">${esc(m.annot)}</text>` : ''}`).join('')}
         ${eb.markers.map(m => `<rect data-action="exp-day-select" data-day="${m.day}" x="${(m.x - (eb.W - eb.L - eb.R) / eb.markers.length / 2).toFixed(1)}" y="16" width="${((eb.W - eb.L - eb.R) / eb.markers.length).toFixed(1)}" height="204" fill="transparent" style="cursor:pointer"><title>${esc(m.tip)}</title></rect>`).join('')}
       </svg>
       ${eb.selDetail ? `
       <div style="background:var(--card2);border:1px solid var(--border3);border-radius:12px;padding:12px 14px;margin-top:10px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:${eb.selDetail.hasItems ? '8' : '0'}px">
           <div class="sg" style="font-weight:700;font-size:13px">${esc(eb.selDetail.label)}</div>
-          <div class="sg" style="font-weight:700;font-size:15px;color:oklch(0.4 0.13 150)">${esc(eb.selDetail.amountLabel)}</div>
+          <div class="sg" style="font-weight:700;font-size:15px;color:oklch(0.4 0 0)">${esc(eb.selDetail.amountLabel)}</div>
         </div>
-        ${eb.selDetail.hasItems ? eb.selDetail.items.map(it => `<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px"><span style="color:oklch(0.35 0.02 150);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.desc)}</span><span style="font-weight:600;flex:none">${esc(it.amountLabel)}</span></div>`).join('') : `<div style="font-size:12px;color:oklch(0.55 0.015 150)">No spending logged this day.</div>`}
-      </div>` : `<div style="font-size:11.5px;color:oklch(0.55 0.015 150);margin-top:8px;text-align:center;padding:8px">👆 Tap a point on the chart above to see that day's expenses.</div>`}
+        ${eb.selDetail.hasItems ? eb.selDetail.items.map(it => `<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12px"><span style="color:oklch(0.35 0 0);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.desc)}</span><span style="font-weight:600;flex:none">${esc(it.amountLabel)}</span></div>`).join('') : `<div style="font-size:12px;color:oklch(0.55 0 0)">No spending logged this day.</div>`}
+      </div>` : `<div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:8px;text-align:center;padding:8px">👆 Tap a point on the chart above to see that day's expenses.</div>`}
       <div class="sg" style="font-weight:700;font-size:12.5px;margin:22px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <span>Where it goes</span>
         <span style="display:inline-flex;gap:2px;background:var(--card2);border-radius:10px;padding:3px">
-          ${[{ k: 'month', l: 'This month' }, { k: 'year', l: 'This year' }, { k: 'all', l: 'All time' }].map(o => { const on = eb.where.range === o.k; return `<button type="button" data-action="exp-where-range" data-range="${o.k}" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:700;color:${on ? 'oklch(0.3 0.02 150)' : 'oklch(0.5 0.015 150)'};background:${on ? 'var(--panel)' : 'transparent'};box-shadow:${on ? '0 1px 2px oklch(0 0 0 / 0.08)' : 'none'};padding:5px 10px;border-radius:8px">${o.l}</button>`; }).join('')}
+          ${[{ k: 'month', l: 'This month' }, { k: 'year', l: 'This year' }, { k: 'all', l: 'All time' }].map(o => { const on = eb.where.range === o.k; return `<button type="button" data-action="exp-where-range" data-range="${o.k}" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:700;color:${on ? 'oklch(0.3 0 0)' : 'oklch(0.5 0 0)'};background:${on ? 'var(--panel)' : 'transparent'};box-shadow:${on ? '0 1px 2px oklch(0 0 0 / 0.08)' : 'none'};padding:5px 10px;border-radius:8px">${o.l}</button>`; }).join('')}
         </span>
       </div>
-      <div style="font-size:10.5px;color:oklch(0.55 0.015 150);margin-bottom:10px">Share of your spending per category.</div>
+      <div style="font-size:10.5px;color:oklch(0.55 0 0);margin-bottom:10px">Share of your spending per category.</div>
       ${eb.where.hasData ? `
       <div style="display:flex;justify-content:center;margin:6px 0 2px">
         <div style="position:relative;width:208px;height:208px">
@@ -2930,46 +2930,46 @@ function barsSVG(r) {
             ${eb.where.seg.map(s => `<circle cx="104" cy="104" r="82" fill="none" stroke="${s.color}" stroke-width="19" stroke-dasharray="${s.dash} ${s.rest}" stroke-dashoffset="${s.offset}" transform="rotate(-90 104 104)"/>`).join('')}
           </svg>
           <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none">
-            <div class="sg" style="font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:oklch(0.5 0.015 150)">Total out</div>
+            <div class="sg" style="font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:oklch(0.5 0 0)">Total out</div>
             <div class="sg" style="font-size:24px;font-weight:700;margin-top:3px">${eb.where.totalLabel}</div>
           </div>
         </div>
       </div>
-      <div style="font-size:10.5px;color:oklch(0.55 0.015 150);margin:12px 0 2px;text-align:center">Tap a category to see its items, tap Move to fix a wrong one.</div>
+      <div style="font-size:10.5px;color:oklch(0.55 0 0);margin:12px 0 2px;text-align:center">Tap a category to see its items, tap Move to fix a wrong one.</div>
       <div style="margin:4px 0 2px">
         ${eb.where.cats.map((c, i) => `
         <div style="${i > 0 ? 'border-top:1px solid var(--border2);' : ''}">
           <div data-action="exp-cat-toggle" data-cat="${esc(c.name)}" style="cursor:pointer;display:flex;align-items:center;gap:11px;padding:11px 8px">
-            <span style="color:oklch(0.5 0.015 150);font-size:11px;width:12px;flex:none">${c.open ? '▾' : '▸'}</span>
+            <span style="color:oklch(0.5 0 0);font-size:11px;width:12px;flex:none">${c.open ? '▾' : '▸'}</span>
             <span style="width:12px;height:12px;border-radius:4px;flex:none;background:${c.color}"></span>
             <span style="font-size:13.5px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span>
-            <span class="sg" style="font-size:12px;color:oklch(0.5 0.015 150);font-weight:600;width:44px;text-align:right">${c.pct}%</span>
+            <span class="sg" style="font-size:12px;color:oklch(0.5 0 0);font-weight:600;width:44px;text-align:right">${c.pct}%</span>
             <span class="sg" style="font-size:13px;font-weight:700;width:84px;text-align:right">${esc(c.amountLabel)}</span>
           </div>
           ${c.open ? `<div style="margin:0 0 10px 23px;padding:8px 12px;background:var(--card2);border-radius:11px">
-            <div style="font-size:10.5px;color:oklch(0.55 0.015 150);margin-bottom:4px">${c.count} ${c.count === 1 ? 'entry' : 'entries'}</div>
+            <div style="font-size:10.5px;color:oklch(0.55 0 0);margin-bottom:4px">${c.count} ${c.count === 1 ? 'entry' : 'entries'}</div>
             ${c.items.map(it => `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:11.5px;border-bottom:1px solid var(--border2)">
-              <span style="width:46px;flex:none;color:oklch(0.55 0.015 150)">${esc(it.dateLabel)}</span>
+              <span style="width:46px;flex:none;color:oklch(0.55 0 0)">${esc(it.dateLabel)}</span>
               <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.desc)}</span>
               <span style="font-weight:600;flex:none">${esc(it.amountLabel)}</span>
-              <button type="button" data-action="exp-item-reassign" data-id="${esc(it.id)}" style="all:unset;cursor:pointer;flex:none;font-size:10px;font-weight:700;color:oklch(0.45 0.14 150);padding:3px 8px;border-radius:6px;background:oklch(0.92 0.05 150)">Move</button>
+              <button type="button" data-action="exp-item-reassign" data-id="${esc(it.id)}" style="all:unset;cursor:pointer;flex:none;font-size:10px;font-weight:700;color:oklch(0.45 0 0);padding:3px 8px;border-radius:6px;background:oklch(0.92 0 0)">Move</button>
             </div>`).join('')}
           </div>` : ''}
         </div>`).join('')}
-      </div>` : `<div style="font-size:11.5px;color:oklch(0.55 0.015 150);text-align:center;padding:16px">No spending to show for this range yet.</div>`}
+      </div>` : `<div style="font-size:11.5px;color:oklch(0.55 0 0);text-align:center;padding:16px">No spending to show for this range yet.</div>`}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px">
       <div class="card">
         <div class="card-title" style="margin-bottom:10px;font-size:15px">Biggest Expenses — ${esc(ctx.expensesMonthLabel)}</div>
-        ${eb.top.map(t => `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border2)"><div style="font-size:10.5px;color:oklch(0.55 0.015 150);width:44px;flex:none">${esc(t.dateLabel)}</div><div style="flex:1;min-width:0;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.desc)}${t.isDebt ? ` <span style="font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:oklch(0.92 0.05 150);color:oklch(0.4 0.13 150)">debt</span>` : ''}</div><div style="font-size:12px;font-weight:700;flex:none">${esc(t.amountLabel)}</div></div>`).join('')}
+        ${eb.top.map(t => `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border2)"><div style="font-size:10.5px;color:oklch(0.55 0 0);width:44px;flex:none">${esc(t.dateLabel)}</div><div style="flex:1;min-width:0;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.desc)}${t.isDebt ? ` <span style="font-size:8.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:oklch(0.92 0 0);color:oklch(0.4 0 0)">debt</span>` : ''}</div><div style="font-size:12px;font-weight:700;flex:none">${esc(t.amountLabel)}</div></div>`).join('')}
       </div>
       <div class="card">
         <div class="card-title" style="margin-bottom:5px;font-size:15px">Quiet Leaks</div>
-        <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-bottom:4px">Small, repeated spends worth watching.</div>
-        <div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:32px;height:32px;border-radius:10px;background:oklch(0.95 0.05 150);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">☕</div><div><div class="sg" style="font-size:14px;font-weight:700">${eb.coffee.sumLabel}</div><div style="font-size:11px;color:oklch(0.5 0.015 150)">Coffee · ${eb.coffee.n} ${eb.coffee.n === 1 ? 'time' : 'times'}</div></div></div>
-        <div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:32px;height:32px;border-radius:10px;background:oklch(0.95 0.05 150);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">🅿️</div><div><div class="sg" style="font-size:14px;font-weight:700">${eb.parking.sumLabel}</div><div style="font-size:11px;color:oklch(0.5 0.015 150)">Parking · ${eb.parking.n} ${eb.parking.n === 1 ? 'time' : 'times'}</div></div></div>
+        <div style="font-size:11px;color:oklch(0.5 0 0);margin-bottom:4px">Small, repeated spends worth watching.</div>
+        <div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:32px;height:32px;border-radius:10px;background:oklch(0.95 0 0);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">☕</div><div><div class="sg" style="font-size:14px;font-weight:700">${eb.coffee.sumLabel}</div><div style="font-size:11px;color:oklch(0.5 0 0)">Coffee · ${eb.coffee.n} ${eb.coffee.n === 1 ? 'time' : 'times'}</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:7px 0"><div style="width:32px;height:32px;border-radius:10px;background:oklch(0.95 0 0);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">🅿️</div><div><div class="sg" style="font-size:14px;font-weight:700">${eb.parking.sumLabel}</div><div style="font-size:11px;color:oklch(0.5 0 0)">Parking · ${eb.parking.n} ${eb.parking.n === 1 ? 'time' : 'times'}</div></div></div>
       </div>
-    </div>` })() : `<div class="card" style="margin-top:24px"><div style="text-align:center;padding:34px 20px;color:oklch(0.55 0.015 150);font-size:12.5px">No expenses logged for ${esc(ctx.expensesMonthLabel)} yet.</div></div>`) : ''}
+    </div>` })() : `<div class="card" style="margin-top:24px"><div style="text-align:center;padding:34px 20px;color:oklch(0.55 0 0);font-size:12.5px">No expenses logged for ${esc(ctx.expensesMonthLabel)} yet.</div></div>`) : ''}
     ${ebTab === 'log' ? `
     <div class="card" style="margin-top:24px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
@@ -2985,17 +2985,17 @@ function barsSVG(r) {
           <button type="button" data-action="expenses-report-month-pick" data-month="${m.monthKey}" title="${esc(m.monthLabel)} ${ctx.expensesReportYear}: ${m.totalLabel}" style="all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;height:100%;justify-content:flex-end;position:relative;cursor:pointer">
             ${m.isSelected ? `<div style="position:absolute;top:-4px;transform:translateY(-100%);background:oklch(0.5 0.18 25);color:oklch(1 0 0);font-size:10px;font-weight:700;padding:3px 7px;border-radius:20px;white-space:nowrap">${m.totalLabel}</div>` : ''}
             <div style="width:60%;height:${m.heightPx}px;border-radius:6px 6px 0 0;background:${m.fill};flex:none"></div>
-            <div style="font-size:11px;font-weight:600;color:${m.isSelected ? 'oklch(0.5 0.18 25)' : (m.isCurrentMonth ? 'oklch(0.4 0.13 150)' : 'oklch(0.5 0.015 150)')}">${m.shortLabel}</div>
+            <div style="font-size:11px;font-weight:600;color:${m.isSelected ? 'oklch(0.5 0.18 25)' : (m.isCurrentMonth ? 'oklch(0.4 0 0)' : 'oklch(0.5 0 0)')}">${m.shortLabel}</div>
           </button>`).join('')}
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border2)">
-        <div style="font-size:13px;font-weight:700;color:oklch(0.35 0.02 150)">Total for ${ctx.expensesReportYear}</div>
+        <div style="font-size:13px;font-weight:700;color:oklch(0.35 0 0)">Total for ${ctx.expensesReportYear}</div>
         <div class="sg" style="font-size:15px;font-weight:700">${fmtMoney(ctx.expensesReportYearTotal)}</div>
       </div>
     </div>
     <button type="button" data-action="expenses-list-toggle" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;background:var(--panel2);border-radius:12px;padding:12px 16px;margin-top:24px;margin-bottom:${state.expensesListOpen ? '16' : '0'}px">
-      <span style="font-size:13px;font-weight:700;color:oklch(0.3 0.02 150)">${state.expensesListOpen ? '▾' : '▸'} Full list — ${esc(ctx.expensesMonthLabel)} (${ctx.filteredExpenseRows.length})</span>
-      <span style="font-size:13px;font-weight:700;color:oklch(0.4 0.02 150)">${fmtMoney(ctx.monthExpensesTotal)}</span>
+      <span style="font-size:13px;font-weight:700;color:oklch(0.3 0 0)">${state.expensesListOpen ? '▾' : '▸'} Full list — ${esc(ctx.expensesMonthLabel)} (${ctx.filteredExpenseRows.length})</span>
+      <span style="font-size:13px;font-weight:700;color:oklch(0.4 0 0)">${fmtMoney(ctx.monthExpensesTotal)}</span>
     </button>
     ${state.expensesListOpen ? `
     <div class="search-wrap">
@@ -3007,11 +3007,11 @@ function barsSVG(r) {
       ${ctx.filteredExpenseRows.map(ex => `
         <div class="t-row" style="grid-template-columns:2fr 1fr 1fr 32px">
           <div style="font-weight:600;font-size:14px">${esc(ex.description)}</div>
-          <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">${ex.dateLabel}</div>
+          <div style="font-size:12.5px;color:oklch(0.45 0 0)">${ex.dateLabel}</div>
           <div style="font-size:13.5px;font-weight:600">${ex.amountLabel}</div>
-          <button type="button" style="all:unset;cursor:pointer;color:oklch(0.48 0.015 150);font-size:14px;text-align:right" data-action="expense-delete" data-id="${esc(ex.id)}" title="Delete">✕</button>
+          <button type="button" style="all:unset;cursor:pointer;color:oklch(0.48 0 0);font-size:14px;text-align:right" data-action="expense-delete" data-id="${esc(ex.id)}" title="Delete">✕</button>
         </div>`).join('')}
-      ${ctx.filteredExpenseRows.length === 0 ? `<div style="padding:24px 20px;color:oklch(0.55 0.015 150);font-size:13.5px">No expenses in ${esc(ctx.expensesMonthLabel)}.</div>` : ''}
+      ${ctx.filteredExpenseRows.length === 0 ? `<div style="padding:24px 20px;color:oklch(0.55 0 0);font-size:13.5px">No expenses in ${esc(ctx.expensesMonthLabel)}.</div>` : ''}
     </div>` : ''}` : ''}`;
   }
 
@@ -3036,21 +3036,21 @@ function barsSVG(r) {
             <div style="font-weight:800;font-size:17px;letter-spacing:-0.01em">${esc(l.lender)}</div>
             <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;padding:5px 12px;border-radius:20px;background:${l.statusBg};color:${l.statusColor};flex:none">${l.statusLabel}</div>
           </div>
-          ${l.owedTag}<div style="color:oklch(0.5 0.015 150);font-size:13.5px;margin-bottom:18px">${esc(l.dueLabel)}</div>
+          ${l.owedTag}<div style="color:oklch(0.5 0 0);font-size:13.5px;margin-bottom:18px">${esc(l.dueLabel)}</div>
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
-            <span style="font-size:15px;font-weight:700">${l.remainingLabel} <span style="font-weight:500;color:oklch(0.5 0.015 150);font-size:12.5px">left</span></span>
-            <span style="font-size:13px;color:oklch(0.5 0.015 150)">${l.amountLabel} total</span>
+            <span style="font-size:15px;font-weight:700">${l.remainingLabel} <span style="font-weight:500;color:oklch(0.5 0 0);font-size:12.5px">left</span></span>
+            <span style="font-size:13px;color:oklch(0.5 0 0)">${l.amountLabel} total</span>
           </div>
-          <div style="height:8px;background:oklch(0.91 0.012 150);border-radius:5px;overflow:hidden;margin-bottom:8px">
-            <div style="height:100%;width:${l.paidPercent}%;background:linear-gradient(90deg, oklch(0.5 0.13 165), oklch(0.42 0.12 155));border-radius:5px"></div>
+          <div style="height:8px;background:oklch(0.91 0 0);border-radius:5px;overflow:hidden;margin-bottom:8px">
+            <div style="height:100%;width:${l.paidPercent}%;background:linear-gradient(90deg, oklch(0.5 0 0), oklch(0.42 0 0));border-radius:5px"></div>
           </div>
-          ${l.monthsLeftLabel ? `<div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-bottom:${l.showMonthPay ? '10px' : '18px'}">${l.monthsLeftLabel}</div>` : `<div style="margin-bottom:${l.showMonthPay ? '4px' : '18px'}"></div>`}
+          ${l.monthsLeftLabel ? `<div style="font-size:11.5px;color:oklch(0.5 0 0);margin-bottom:${l.showMonthPay ? '10px' : '18px'}">${l.monthsLeftLabel}</div>` : `<div style="margin-bottom:${l.showMonthPay ? '4px' : '18px'}"></div>`}
           ${l.isUpcoming ? `<div style="margin-bottom:16px"><span style="display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:oklch(0.68 0.11 245 / 0.16);color:oklch(0.45 0.14 245)">${esc(l.startBadgeLabel)}</span></div>` : (l.showMonthPay ? `<div style="margin-bottom:16px"><span style="display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:${l.monthPayBg};color:${l.monthPayColor}">${l.monthPayLabel}${l.monthPayShowDue && l.showDueBadge ? ` · ${l.dueBadgeLabel}` : ''}</span></div>` : '')}
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <div style="font-size:13.5px;color:oklch(0.45 0.015 150)">Monthly due: <span style="color:oklch(0.2 0.02 150);font-weight:700">${l.monthlyDueLabel}</span></div>
+            <div style="font-size:13.5px;color:oklch(0.45 0 0)">Monthly due: <span style="color:oklch(0.2 0 0);font-weight:700">${l.monthlyDueLabel}</span></div>
             ${l.showDueBadge ? `<div style="font-size:12px;font-weight:700;color:${l.dueBadgeColor}">${l.dueBadgeLabel}</div>` : ''}
           </div>
-          ${l.isUpcoming ? `<div style="text-align:center;margin-top:14px;padding:8px;border-radius:8px;background:oklch(0.95 0.01 150);color:oklch(0.5 0.015 150);font-size:12.5px;font-weight:600">Not started yet</div>` : (l.remainingBalance > 0 ? `<button type="button" data-action="loan-payment-open" data-id="${esc(l.id)}" style="all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:14px;padding:8px;border-radius:8px;background:oklch(0.92 0.06 150);color:oklch(0.45 0.14 150);font-size:12.5px;font-weight:700">Log Payment</button>` : '')}
+          ${l.isUpcoming ? `<div style="text-align:center;margin-top:14px;padding:8px;border-radius:8px;background:oklch(0.95 0 0);color:oklch(0.5 0 0);font-size:12.5px;font-weight:600">Not started yet</div>` : (l.remainingBalance > 0 ? `<button type="button" data-action="loan-payment-open" data-id="${esc(l.id)}" style="all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:14px;padding:8px;border-radius:8px;background:oklch(0.92 0 0);color:oklch(0.45 0 0);font-size:12.5px;font-weight:700">Log Payment</button>` : '')}
         </div>`).join('')}
     </div>`;
   }
@@ -3074,12 +3074,12 @@ function barsSVG(r) {
         <div class="t-row" style="grid-template-columns:1.8fr 1.4fr 1fr;cursor:pointer" data-action="client-edit" data-id="${esc(c.id)}">
           <div style="font-weight:600;font-size:14px">${esc(c.name)}</div>
           <div>
-            <div style="font-size:12.5px;color:oklch(0.4 0.015 150)">${esc(c.phone)}</div>
-            <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:1px">${esc(c.email)}</div>
+            <div style="font-size:12.5px;color:oklch(0.4 0 0)">${esc(c.phone)}</div>
+            <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:1px">${esc(c.email)}</div>
           </div>
           <div>${badge(leadStatusLabel(c.leadStatus), c.statusColor, c.statusBg)}</div>
         </div>`).join('')}
-      ${ctx.clientRows.length === 0 ? `<div style="padding:24px 20px;color:oklch(0.55 0.015 150);font-size:13.5px">No clients match your search.</div>` : ''}
+      ${ctx.clientRows.length === 0 ? `<div style="padding:24px 20px;color:oklch(0.55 0 0);font-size:13.5px">No clients match your search.</div>` : ''}
     </div>`;
   }
 
@@ -3098,15 +3098,15 @@ function barsSVG(r) {
     const docTitle = isInvoice ? (isInv ? 'Invoice' : 'Statement of Account') : meta.title;
     const docRefLabel = isInvoice ? (isInv ? 'Invoice No.' : 'SOA No.') : 'Reference No.';
     const docNumberFieldLabel = isInv ? 'Invoice Number' : 'Statement (SOA) Number';
-    const paymentStatusColor = d.paymentStatus === 'Paid' ? 'oklch(0.45 0.13 150)' : d.paymentStatus === 'Partial' ? 'oklch(0.55 0.14 80)' : 'oklch(0.55 0.18 25)';
-    const paymentStatusBg = d.paymentStatus === 'Paid' ? 'oklch(0.92 0.06 150)' : d.paymentStatus === 'Partial' ? 'oklch(0.93 0.07 80)' : 'oklch(0.92 0.08 25)';
+    const paymentStatusColor = d.paymentStatus === 'Paid' ? 'oklch(0.45 0 0)' : d.paymentStatus === 'Partial' ? 'oklch(0.55 0.14 80)' : 'oklch(0.55 0.18 25)';
+    const paymentStatusBg = d.paymentStatus === 'Paid' ? 'oklch(0.92 0 0)' : d.paymentStatus === 'Partial' ? 'oklch(0.93 0.07 80)' : 'oklch(0.92 0.08 25)';
     const packageRateRows = [
       { key: 'basic', label: 'Package 1 - Basic' },
       { key: 'standard', label: 'Package 2 - Standard' },
       { key: 'premium', label: 'Package 3 - Premium' },
       { key: 'ultimate', label: 'Package 4 - Ultimate' },
     ];
-    const tab = (key, label) => `<button type="button" class="tab-btn" style="color:${docType === key ? 'oklch(0.22 0.02 150)' : 'oklch(0.48 0.015 150)'};background:${docType === key ? 'oklch(0.92 0.06 150)' : 'transparent'}" data-action="doc-type" data-doctype="${key}">${label}</button>`;
+    const tab = (key, label) => `<button type="button" class="tab-btn" style="color:${docType === key ? 'oklch(0.22 0 0)' : 'oklch(0.48 0 0)'};background:${docType === key ? 'oklch(0.92 0 0)' : 'transparent'}" data-action="doc-type" data-doctype="${key}">${label}</button>`;
 
     const docDateLabel = d.date ? fmtDate(d.date) : 'Select date';
     const docDateMonthLabel = new Date(state.docDateCalYear, state.docDateCalMonth, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -3127,7 +3127,7 @@ function barsSVG(r) {
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">
-            ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0.015 150)">${w}</div>`).join('')}
+            ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0 0)">${w}</div>`).join('')}
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
             ${docDateCells.map(c => c.blank ? `<div></div>` : `
@@ -3155,13 +3155,13 @@ function barsSVG(r) {
             </div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">
-            ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0.015 150)">${w}</div>`).join('')}
+            ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0 0)">${w}</div>`).join('')}
           </div>
           <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
             ${docDueCells.map(c => c.blank ? `<div></div>` : `
               <div data-action="doc-due-pick" data-date="${c.dateStr}" style="aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12.5px;font-weight:600;background:${c.bg};border:1px solid ${c.border};color:${c.textColor}">${c.dayNum}</div>`).join('')}
           </div>
-          <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:10px">${docType === 'quotation' ? 'Auto set to 30 days after the issue date. Tap a date here to override.' : 'Auto set to 3 days after the invoice date. Tap a date here to override.'}</div>
+          <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:10px">${docType === 'quotation' ? 'Auto set to 30 days after the issue date. Tap a date here to override.' : 'Auto set to 3 days after the invoice date. Tap a date here to override.'}</div>
           ${docType === 'quotation' ? `<button type="button" data-action="doc-due-clear" style="all:unset;cursor:pointer;color:oklch(0.55 0.18 25);font-size:11.5px;font-weight:700;margin-top:8px;display:inline-block">✕ No expiry (clear date)</button>` : ''}
         </div>` : ''}
       </div>`;
@@ -3178,43 +3178,43 @@ function barsSVG(r) {
         <div style="width:46px;height:46px;border-radius:10px;background:oklch(0.15 0 0);display:flex;align-items:center;justify-content:center;flex:none"><span class="sg" style="color:#fff;font-weight:700;font-size:15px;letter-spacing:-0.02em">pol<span style="color:oklch(0.6 0.2 25)">.</span></span></div>
         <div style="text-align:right">
           <div class="sg" style="font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0.04em">Quotation</div>
-          <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:3px">Pol Film Productions</div>
+          <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:3px">Pol Film Productions</div>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid oklch(0 0 0 / 0.08)">
-        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Issue Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.date)}</div></div>
-        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Valid Until</div><div style="font-size:12.5px;font-weight:700;color:oklch(0.4 0.13 150)">${d.dueDate ? fmtDateShortYear(d.dueDate) : 'No expiry'}</div></div>
-        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Project</div><div style="font-size:12.5px;font-weight:700">${esc(d.description) || '—'}</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Issue Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.date)}</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Valid Until</div><div style="font-size:12.5px;font-weight:700;color:oklch(0.4 0 0)">${d.dueDate ? fmtDateShortYear(d.dueDate) : 'No expiry'}</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Project</div><div style="font-size:12.5px;font-weight:700">${esc(d.description) || '—'}</div></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid oklch(0 0 0 / 0.08)">
-        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;margin-bottom:6px">Prepared By</div><div style="font-weight:700;font-size:13.5px;margin-bottom:2px">John Pol Nuestro</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150)">Video Production &amp; Editing Services</div></div>
-        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;margin-bottom:6px">Prepared For</div><div style="font-weight:700;font-size:13.5px;margin-bottom:2px">${esc(d.clientName) || '[Client Name]'}</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150)">${esc(d.clientContact) || 'No contact details provided'}</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;margin-bottom:6px">Prepared By</div><div style="font-weight:700;font-size:13.5px;margin-bottom:2px">John Pol Nuestro</div><div style="font-size:11.5px;color:oklch(0.5 0 0)">Video Production &amp; Editing Services</div></div>
+        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;margin-bottom:6px">Prepared For</div><div style="font-weight:700;font-size:13.5px;margin-bottom:2px">${esc(d.clientName) || '[Client Name]'}</div><div style="font-size:11.5px;color:oklch(0.5 0 0)">${esc(d.clientContact) || 'No contact details provided'}</div></div>
       </div>
-      <div style="font-size:12.5px;line-height:1.7;color:oklch(0.35 0.02 150);margin-bottom:20px">${esc(meta.body(d))}</div>
-      <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px">Inclusions</div>
+      <div style="font-size:12.5px;line-height:1.7;color:oklch(0.35 0 0);margin-bottom:20px">${esc(meta.body(d))}</div>
+      <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px">Inclusions</div>
       <div style="border:1px solid oklch(0 0 0 / 0.06);border-radius:12px;overflow:hidden;margin-bottom:18px">
         ${qItems.map((it, i) => `
         <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;${i > 0 ? 'border-top:1px solid oklch(0 0 0 / 0.06);' : ''}font-size:12.5px">
-          <div style="width:22px;height:22px;border-radius:7px;background:oklch(0.95 0.03 150);color:oklch(0.4 0.13 150);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</div>
+          <div style="width:22px;height:22px;border-radius:7px;background:oklch(0.95 0 0);color:oklch(0.4 0 0);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</div>
           <div style="flex:1;min-width:0;font-weight:600">${esc(it.label)}</div>
           ${it.amount != null ? `<div style="font-weight:700;flex:none">${fmtMoney(it.amount)}</div>` : ''}
         </div>`).join('')}
       </div>
       <div style="display:flex;justify-content:flex-end;margin-bottom:20px">
         <div style="min-width:250px">
-          <div style="background:oklch(0.97 0.015 150);border-radius:12px;padding:14px 18px;margin-top:8px">
-            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:7px">Total Proposed Rate</div>
+          <div style="background:oklch(0.97 0 0);border-radius:12px;padding:14px 18px;margin-top:8px">
+            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:7px">Total Proposed Rate</div>
             <div class="sg" style="font-size:23px;font-weight:700;line-height:1">${fmtMoney(d.amount)}</div>
           </div>
         </div>
       </div>
-      <div style="background:oklch(0.95 0.03 150);border-left:4px solid oklch(0.4 0.13 150);border-radius:10px;padding:13px 16px;margin-bottom:20px">
-        <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px">Next Step</div>
-        <div style="font-size:12px;color:oklch(0.3 0.03 150);line-height:1.6">To confirm your booking, reply to accept this quotation and settle the downpayment. We will then reserve your shoot schedule.</div>
+      <div style="background:oklch(0.95 0 0);border-left:4px solid oklch(0.4 0 0);border-radius:10px;padding:13px 16px;margin-bottom:20px">
+        <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px">Next Step</div>
+        <div style="font-size:12px;color:oklch(0.3 0 0);line-height:1.6">To confirm your booking, reply to accept this quotation and settle the downpayment. We will then reserve your shoot schedule.</div>
       </div>
       <div style="border-top:1px solid oklch(0 0 0 / 0.08);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
-        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Payment Terms</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150);line-height:1.6">50% downpayment to confirm the booking. Balance due upon delivery of the final files.</div></div>
-        ${d.notes ? `<div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Notes</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150);line-height:1.6;white-space:pre-line">${esc(d.notes)}</div></div>` : ''}
+        <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Payment Terms</div><div style="font-size:11.5px;color:oklch(0.5 0 0);line-height:1.6">50% downpayment to confirm the booking. Balance due upon delivery of the final files.</div></div>
+        ${d.notes ? `<div><div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Notes</div><div style="font-size:11.5px;color:oklch(0.5 0 0);line-height:1.6;white-space:pre-line">${esc(d.notes)}</div></div>` : ''}
       </div>
     `;
 
@@ -3222,7 +3222,7 @@ function barsSVG(r) {
     const docsHistorySection = state.docsHistoryOpen ? `
       <div class="card" style="margin-bottom:20px">
         <div class="card-title" style="margin-bottom:4px">History (${sortedDocs.length})</div>
-        ${sortedDocs.length === 0 ? `<div style="color:oklch(0.5 0.015 150);font-size:13px">No documents generated yet.</div>` : `
+        ${sortedDocs.length === 0 ? `<div style="color:oklch(0.5 0 0);font-size:13px">No documents generated yet.</div>` : `
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
           ${sortedDocs.map(r => {
             const rd = r.draft;
@@ -3233,16 +3233,16 @@ function barsSVG(r) {
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--card);border-radius:11px;border:1px solid oklch(0 0 0 / 0.06);flex-wrap:wrap">
             <div style="min-width:0;flex:1">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <span class="badge" style="background:oklch(0.92 0.06 150);color:oklch(0.4 0.13 150)">${esc(rTitle)}</span>
+                <span class="badge" style="background:oklch(0.92 0 0);color:oklch(0.4 0 0)">${esc(rTitle)}</span>
                 <span style="font-weight:700;font-size:13.5px">${esc(rd.clientName || 'Untitled')}</span>
-                ${rIsInvoice ? `<span style="font-size:12px;color:oklch(0.5 0.015 150)">#${esc(rd.invoiceNumber)}</span>` : ''}
+                ${rIsInvoice ? `<span style="font-size:12px;color:oklch(0.5 0 0)">#${esc(rd.invoiceNumber)}</span>` : ''}
               </div>
-              <div style="font-size:12px;color:oklch(0.5 0.015 150);margin-top:3px">${esc(rd.description || '')} · ${fmtDate(rd.date)} · ${fmtMoney(rd.amount)}${rIsInvoice ? ' · ' + esc(rd.paymentStatus) : ''}</div>
+              <div style="font-size:12px;color:oklch(0.5 0 0);margin-top:3px">${esc(rd.description || '')} · ${fmtDate(rd.date)} · ${fmtMoney(rd.amount)}${rIsInvoice ? ' · ' + esc(rd.paymentStatus) : ''}</div>
             </div>
             <div style="display:flex;gap:8px;flex:none">
-              ${r.type === 'quotation' ? `<button type="button" data-action="doc-book-shoot" data-id="${esc(r.id)}" title="Client pushed through — create a booked shoot from this quotation" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.45 0.14 150);color:#fff;font-size:12.5px;font-weight:700">✓ Book</button>` : ''}
+              ${r.type === 'quotation' ? `<button type="button" data-action="doc-book-shoot" data-id="${esc(r.id)}" title="Client pushed through — create a booked shoot from this quotation" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.45 0 0);color:#fff;font-size:12.5px;font-weight:700">✓ Book</button>` : ''}
               <button type="button" data-action="doc-history-edit" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.93 0.03 250);color:oklch(0.45 0.13 260);font-size:12.5px;font-weight:700">Edit</button>
-              <button type="button" data-action="doc-history-download" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.92 0.06 150);color:oklch(0.4 0.13 150);font-size:12.5px;font-weight:700">Download</button>
+              <button type="button" data-action="doc-history-download" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.92 0 0);color:oklch(0.4 0 0);font-size:12.5px;font-weight:700">Download</button>
               <button type="button" data-action="doc-history-delete" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.92 0.08 25);color:oklch(0.5 0.19 25);font-size:12.5px;font-weight:700">Delete</button>
             </div>
           </div>`;
@@ -3277,22 +3277,22 @@ function barsSVG(r) {
         <div style="border-top:1px solid oklch(0 0 0 / 0.07);margin-top:4px;padding-top:14px;display:flex;flex-direction:column;gap:14px">
           <div class="field"><label>Document Type</label>
             <div style="display:flex;gap:8px">
-              <button type="button" data-action="doc-billing-kind" data-kind="soa" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:10px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${!isInv ? 'oklch(0.5 0.13 150)' : 'var(--border3)'};background:${!isInv ? 'oklch(0.94 0.04 150)' : 'transparent'};color:${!isInv ? 'oklch(0.34 0.13 150)' : 'oklch(0.5 0.015 150)'}">Statement of Account</button>
-              <button type="button" data-action="doc-billing-kind" data-kind="invoice" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:10px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${isInv ? 'oklch(0.5 0.13 150)' : 'var(--border3)'};background:${isInv ? 'oklch(0.94 0.04 150)' : 'transparent'};color:${isInv ? 'oklch(0.34 0.13 150)' : 'oklch(0.5 0.015 150)'}">Invoice</button>
+              <button type="button" data-action="doc-billing-kind" data-kind="soa" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:10px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${!isInv ? 'oklch(0.5 0 0)' : 'var(--border3)'};background:${!isInv ? 'oklch(0.94 0 0)' : 'transparent'};color:${!isInv ? 'oklch(0.34 0 0)' : 'oklch(0.5 0 0)'}">Statement of Account</button>
+              <button type="button" data-action="doc-billing-kind" data-kind="invoice" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:10px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${isInv ? 'oklch(0.5 0 0)' : 'var(--border3)'};background:${isInv ? 'oklch(0.94 0 0)' : 'transparent'};color:${isInv ? 'oklch(0.34 0 0)' : 'oklch(0.5 0 0)'}">Invoice</button>
             </div>
-            <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">This becomes the PDF title and file name (${isInv ? 'INVOICE' : 'STATEMENT OF ACCOUNT'}).</div>
+            <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">This becomes the PDF title and file name (${isInv ? 'INVOICE' : 'STATEMENT OF ACCOUNT'}).</div>
           </div>
           <div class="field"><label>Currency</label>
             <div style="display:flex;gap:8px">
-              <button type="button" data-action="doc-currency" data-cur="PHP" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:9px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${d.currency !== 'USD' ? 'oklch(0.5 0.13 150)' : 'var(--border3)'};background:${d.currency !== 'USD' ? 'oklch(0.94 0.04 150)' : 'transparent'};color:${d.currency !== 'USD' ? 'oklch(0.34 0.13 150)' : 'oklch(0.5 0.015 150)'}">₱ PHP <span style="font-weight:500;font-size:11px">— local</span></button>
-              <button type="button" data-action="doc-currency" data-cur="USD" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:9px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${d.currency === 'USD' ? 'oklch(0.5 0.13 150)' : 'var(--border3)'};background:${d.currency === 'USD' ? 'oklch(0.94 0.04 150)' : 'transparent'};color:${d.currency === 'USD' ? 'oklch(0.34 0.13 150)' : 'oklch(0.5 0.015 150)'}">$ USD <span style="font-weight:500;font-size:11px">— foreign</span></button>
+              <button type="button" data-action="doc-currency" data-cur="PHP" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:9px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${d.currency !== 'USD' ? 'oklch(0.5 0 0)' : 'var(--border3)'};background:${d.currency !== 'USD' ? 'oklch(0.94 0 0)' : 'transparent'};color:${d.currency !== 'USD' ? 'oklch(0.34 0 0)' : 'oklch(0.5 0 0)'}">₱ PHP <span style="font-weight:500;font-size:11px">— local</span></button>
+              <button type="button" data-action="doc-currency" data-cur="USD" style="all:unset;cursor:pointer;flex:1;text-align:center;box-sizing:border-box;padding:9px;border-radius:9px;font-size:13px;font-weight:700;border:1.5px solid ${d.currency === 'USD' ? 'oklch(0.5 0 0)' : 'var(--border3)'};background:${d.currency === 'USD' ? 'oklch(0.94 0 0)' : 'transparent'};color:${d.currency === 'USD' ? 'oklch(0.34 0 0)' : 'oklch(0.5 0 0)'}">$ USD <span style="font-weight:500;font-size:11px">— foreign</span></button>
             </div>
           </div>
           <div class="row-2">
-            <div class="field"><label>${docNumberFieldLabel}</label><input type="text" value="${esc(d.invoiceNumber)}" data-bind="docDraft.invoiceNumber" placeholder="${isInv ? 'e.g. INV-2026-014' : 'e.g. SOA-2026-014'}"/><div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">Auto-suggested — increments each time you generate one.</div></div>
+            <div class="field"><label>${docNumberFieldLabel}</label><input type="text" value="${esc(d.invoiceNumber)}" data-bind="docDraft.invoiceNumber" placeholder="${isInv ? 'e.g. INV-2026-014' : 'e.g. SOA-2026-014'}"/><div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">Auto-suggested — increments each time you generate one.</div></div>
             ${docDuePicker}
           </div>
-          <div class="field"><label>Line Items Breakdown</label><textarea rows="3" data-bind="docDraft.lineItems" placeholder="One item per line, e.g.&#10;Package fee - ₱10,000&#10;Transport - ₱1,000">${esc(d.lineItems)}</textarea><div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">Press Enter for a new item — each line becomes its own row in the invoice table.</div></div>
+          <div class="field"><label>Line Items Breakdown</label><textarea rows="3" data-bind="docDraft.lineItems" placeholder="One item per line, e.g.&#10;Package fee - ₱10,000&#10;Transport - ₱1,000">${esc(d.lineItems)}</textarea><div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">Press Enter for a new item — each line becomes its own row in the invoice table.</div></div>
           <div class="field"><label>Payment Details</label><input type="text" value="${esc(d.paymentDetails)}" data-bind="docDraft.paymentDetails" placeholder="e.g. GCash 09XX XXX XXXX - Your Name"/></div>
           <div class="field"><label>Payment Status</label>
             <select data-bind="docDraft.paymentStatus">
@@ -3301,27 +3301,27 @@ function barsSVG(r) {
               <option value="Paid" ${d.paymentStatus === 'Paid' ? 'selected' : ''}>Paid</option>
             </select>
           </div>
-          <div class="field"><label>Payment QR <span style="font-weight:500;color:oklch(0.5 0.015 150)">— e.g. your Wise QR (optional)</span></label>
+          <div class="field"><label>Payment QR <span style="font-weight:500;color:oklch(0.5 0 0)">— e.g. your Wise QR (optional)</span></label>
             ${state.wiseQr ? `
             <div style="display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--border3);border-radius:10px;padding:10px 12px">
               <img src="${state.wiseQr}" alt="Payment QR" style="width:52px;height:52px;object-fit:contain;border-radius:6px;background:#fff;flex:none"/>
               <div style="flex:1;min-width:0">
-                <div style="font-size:12.5px;font-weight:700;color:oklch(0.34 0.13 150)">QR saved on this device</div>
-                <button type="button" data-action="doc-qr-include" style="all:unset;cursor:pointer;font-size:11.5px;color:${d.includeQr !== false ? 'oklch(0.4 0.13 150)' : 'oklch(0.5 0.015 150)'};margin-top:3px">${d.includeQr !== false ? '☑' : '☐'} Show on this invoice's PDF</button>
+                <div style="font-size:12.5px;font-weight:700;color:oklch(0.34 0 0)">QR saved on this device</div>
+                <button type="button" data-action="doc-qr-include" style="all:unset;cursor:pointer;font-size:11.5px;color:${d.includeQr !== false ? 'oklch(0.4 0 0)' : 'oklch(0.5 0 0)'};margin-top:3px">${d.includeQr !== false ? '☑' : '☐'} Show on this invoice's PDF</button>
               </div>
               <div style="display:flex;flex-direction:column;gap:6px;flex:none">
-                <button type="button" data-action="doc-qr-upload" style="all:unset;cursor:pointer;font-size:11.5px;font-weight:700;color:oklch(0.4 0.13 150)">Replace</button>
+                <button type="button" data-action="doc-qr-upload" style="all:unset;cursor:pointer;font-size:11.5px;font-weight:700;color:oklch(0.4 0 0)">Replace</button>
                 <button type="button" data-action="doc-qr-remove" style="all:unset;cursor:pointer;font-size:11.5px;color:oklch(0.5 0.18 25)">Remove</button>
               </div>
             </div>` : `
-            <button type="button" data-action="doc-qr-upload" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:11px;border-radius:10px;border:1.5px dashed var(--border3);background:var(--card2);color:oklch(0.4 0.13 150);font-size:12.5px;font-weight:700">＋ Upload payment QR image</button>
-            <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">Upload once — it's saved on this device and can appear on every invoice you generate here. Client scans it to pay.</div>`}
+            <button type="button" data-action="doc-qr-upload" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:11px;border-radius:10px;border:1.5px dashed var(--border3);background:var(--card2);color:oklch(0.4 0 0);font-size:12.5px;font-weight:700">＋ Upload payment QR image</button>
+            <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">Upload once — it's saved on this device and can appear on every invoice you generate here. Client scans it to pay.</div>`}
           </div>
         </div>` : ''}
         ${docType === 'quotation' ? `
         <div style="border-top:1px solid oklch(0 0 0 / 0.07);margin-top:4px;padding-top:14px;display:flex;flex-direction:column;gap:14px">
           ${docDuePicker}
-          <div class="field"><label>Inclusions</label><textarea rows="4" data-bind="docDraft.lineItems" placeholder="One per line, e.g.&#10;Full-day video shoot - ₱10,000&#10;Drone coverage - ₱3,000&#10;Editing and color grading - ₱2,000">${esc(d.lineItems)}</textarea><div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">One item per line. Add "- ₱amount" at the end to show a price. Each line becomes a numbered inclusion.</div></div>
+          <div class="field"><label>Inclusions</label><textarea rows="4" data-bind="docDraft.lineItems" placeholder="One per line, e.g.&#10;Full-day video shoot - ₱10,000&#10;Drone coverage - ₱3,000&#10;Editing and color grading - ₱2,000">${esc(d.lineItems)}</textarea><div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">One item per line. Add "- ₱amount" at the end to show a price. Each line becomes a numbered inclusion.</div></div>
         </div>` : ''}
         ${state.editingDocId ? `
         <div style="font-size:12px;color:oklch(0.45 0.13 260);background:oklch(0.96 0.03 260);border:1px solid oklch(0.86 0.05 260);padding:8px 11px;border-radius:9px;margin-top:4px">✎ Editing this ${docTitle.toLowerCase()}${isInvoice ? ` (#${esc(d.invoiceNumber)})` : ''} — “Update” saves it back to the same record (no new copy).</div>
@@ -3333,7 +3333,7 @@ function barsSVG(r) {
         <button type="button" class="btn-primary" style="text-align:center;margin-top:4px" data-action="doc-generate">Generate ${docTitle}</button>
         `}
       </div>
-      <div id="doc-preview-panel" style="background:#fff;color:oklch(0.22 0.02 150);border-radius:16px;padding:32px;min-height:360px;border:1px solid oklch(0 0 0 / 0.06)">
+      <div id="doc-preview-panel" style="background:#fff;color:oklch(0.22 0 0);border-radius:16px;padding:32px;min-height:360px;border:1px solid oklch(0 0 0 / 0.06)">
         ${docType === 'quotation' ? quotationPreview : `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px">
           <div style="width:46px;height:46px;border-radius:10px;background:oklch(0.15 0 0);display:flex;align-items:center;justify-content:center;flex:none">
@@ -3341,36 +3341,36 @@ function barsSVG(r) {
           </div>
           <div style="text-align:right">
             <div class="sg" style="font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0.02em">${esc(docTitle)}</div>
-            <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:3px">Pol Film Productions</div>
-            ${isInvoice ? `<div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:2px">${docRefLabel} ${esc(d.invoiceNumber)}</div>` : ''}
+            <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:3px">Pol Film Productions</div>
+            ${isInvoice ? `<div style="font-size:11px;color:oklch(0.5 0 0);margin-top:2px">${docRefLabel} ${esc(d.invoiceNumber)}</div>` : ''}
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid oklch(0 0 0 / 0.08)">
           ${isInvoice ? `
-            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Issue Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.date)}</div></div>
-            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Due Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.dueDate)}</div></div>
-            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Payment Status</div><div style="font-size:12.5px;font-weight:700;color:${paymentStatusColor}">${esc((d.paymentStatus || 'Unpaid').toUpperCase())}</div></div>
+            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Issue Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.date)}</div></div>
+            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Due Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.dueDate)}</div></div>
+            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Payment Status</div><div style="font-size:12.5px;font-weight:700;color:${paymentStatusColor}">${esc((d.paymentStatus || 'Unpaid').toUpperCase())}</div></div>
           ` : `
-            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Issue Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.date)}</div></div>
-            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Project / Service</div><div style="font-size:12.5px;font-weight:700">${esc(d.description) || '—'}</div></div>
-            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:3px">Document Type</div><div style="font-size:12.5px;font-weight:700">${docType === 'quotation' ? 'Quotation' : 'Contract'}</div></div>
+            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Issue Date</div><div style="font-size:12.5px;font-weight:700">${fmtDateShortYear(d.date)}</div></div>
+            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Project / Service</div><div style="font-size:12.5px;font-weight:700">${esc(d.description) || '—'}</div></div>
+            <div><div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:3px">Document Type</div><div style="font-size:12.5px;font-weight:700">${docType === 'quotation' ? 'Quotation' : 'Contract'}</div></div>
           `}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid oklch(0 0 0 / 0.08)">
           <div>
-            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;margin-bottom:6px">Billed By</div>
+            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;margin-bottom:6px">Billed By</div>
             <div style="font-weight:700;font-size:13.5px;margin-bottom:2px">John Pol Nuestro</div>
-            <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">Video Production &amp; Editing Services</div>
+            <div style="font-size:11.5px;color:oklch(0.5 0 0)">Video Production &amp; Editing Services</div>
           </div>
           <div>
-            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;margin-bottom:6px">Billed To</div>
+            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;margin-bottom:6px">Billed To</div>
             <div style="font-weight:700;font-size:13.5px;margin-bottom:2px">${esc(d.clientName) || '[Client Name]'}</div>
-            <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">${esc(d.clientContact) || 'No contact details provided'}</div>
+            <div style="font-size:11.5px;color:oklch(0.5 0 0)">${esc(d.clientContact) || 'No contact details provided'}</div>
           </div>
         </div>
         ${isInvoice ? `
         <div style="margin-bottom:18px;border-radius:8px;overflow:hidden;border:1px solid oklch(0 0 0 / 0.06)">
-          <div style="display:flex;justify-content:space-between;padding:9px 12px;background:oklch(0.97 0.015 150);font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase">
+          <div style="display:flex;justify-content:space-between;padding:9px 12px;background:oklch(0.97 0 0);font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase">
             <span>Item</span><span>Amount</span>
           </div>
           ${(parseLineItems(d.lineItems).length ? parseLineItems(d.lineItems) : [{ label: 'No items listed', amount: null }]).map(it => `
@@ -3378,22 +3378,22 @@ function barsSVG(r) {
             <span>${esc(it.label)}</span><span style="font-weight:600;flex:none">${it.amount != null ? fmtMoneyCur(it.amount, d.currency) : '—'}</span>
           </div>`).join('')}
         </div>` : `
-        <div style="font-size:13px;line-height:1.7;margin-bottom:16px">${esc(meta.body(d))}</div>${docType === 'contract' ? `<div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;letter-spacing:0.04em;margin:2px 0 8px">Terms and Conditions</div><div style="margin-bottom:6px">${CONTRACT_CLAUSES.map((c, ci) => `<div style="padding:9px 0;border-bottom:1px solid oklch(0 0 0 / 0.05)"><div style="font-size:12px;font-weight:700;margin-bottom:2px">${ci + 1}. ${c[0]}</div><div style="font-size:11.5px;color:oklch(0.42 0.02 150);line-height:1.55">${c[1]}</div></div>`).join('')}</div>` : ''}`}
+        <div style="font-size:13px;line-height:1.7;margin-bottom:16px">${esc(meta.body(d))}</div>${docType === 'contract' ? `<div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;letter-spacing:0.04em;margin:2px 0 8px">Terms and Conditions</div><div style="margin-bottom:6px">${CONTRACT_CLAUSES.map((c, ci) => `<div style="padding:9px 0;border-bottom:1px solid oklch(0 0 0 / 0.05)"><div style="font-size:12px;font-weight:700;margin-bottom:2px">${ci + 1}. ${c[0]}</div><div style="font-size:11.5px;color:oklch(0.42 0 0);line-height:1.55">${c[1]}</div></div>`).join('')}</div>` : ''}`}
         ${isInvoice && d.packageTotal ? `
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-bottom:16px">
-          <div style="display:flex;justify-content:space-between;width:230px;font-size:12px;color:oklch(0.5 0.015 150)"><span>Total Package</span><span>${fmtMoneyCur(d.packageTotal, d.currency)}</span></div>
-          ${Number(d.paidToDate) > 0 ? `<div style="display:flex;justify-content:space-between;width:230px;font-size:12px;color:oklch(0.5 0.015 150)"><span>Less: Paid to Date</span><span>− ${fmtMoneyCur(d.paidToDate, d.currency)}</span></div>` : ''}
+          <div style="display:flex;justify-content:space-between;width:230px;font-size:12px;color:oklch(0.5 0 0)"><span>Total Package</span><span>${fmtMoneyCur(d.packageTotal, d.currency)}</span></div>
+          ${Number(d.paidToDate) > 0 ? `<div style="display:flex;justify-content:space-between;width:230px;font-size:12px;color:oklch(0.5 0 0)"><span>Less: Paid to Date</span><span>− ${fmtMoneyCur(d.paidToDate, d.currency)}</span></div>` : ''}
           <div style="width:230px;border-top:1px solid oklch(0 0 0 / 0.1);margin-top:2px"></div>
         </div>` : ''}
         <div style="display:flex;${isInvoice ? 'justify-content:space-between;align-items:flex-start' : 'justify-content:flex-end'};gap:20px;margin-bottom:18px">
           ${isInvoice && d.paymentDetails ? `
           <div style="flex:1;min-width:0">
-            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;margin-bottom:6px">Payment Details</div>
-            <div style="font-size:12px;color:oklch(0.35 0.02 150);white-space:pre-line">${esc(d.paymentDetails)}</div>
+            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;margin-bottom:6px">Payment Details</div>
+            <div style="font-size:12px;color:oklch(0.35 0 0);white-space:pre-line">${esc(d.paymentDetails)}</div>
           </div>` : (isInvoice ? '<div style="flex:1"></div>' : '')}
-          <div style="background:oklch(0.97 0.015 150);border-radius:10px;padding:14px 16px;min-width:190px">
-            <div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:6px">${isInvoice ? 'Total Amount Due' : (docType === 'quotation' ? 'Proposed Rate' : 'Total Contract Value')}</div>
-            ${isInvoice && d.milestoneLabel ? `<div style="font-size:10.5px;color:oklch(0.5 0.015 150);margin-bottom:4px">${esc(d.milestoneLabel)}</div>` : ''}
+          <div style="background:oklch(0.97 0 0);border-radius:10px;padding:14px 16px;min-width:190px">
+            <div style="font-size:9.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:6px">${isInvoice ? 'Total Amount Due' : (docType === 'quotation' ? 'Proposed Rate' : 'Total Contract Value')}</div>
+            ${isInvoice && d.milestoneLabel ? `<div style="font-size:10.5px;color:oklch(0.5 0 0);margin-bottom:4px">${esc(d.milestoneLabel)}</div>` : ''}
             <div class="sg" style="font-size:20px;font-weight:700">${fmtMoneyCur(d.amount, d.currency)}</div>
           </div>
         </div>
@@ -3401,17 +3401,17 @@ function barsSVG(r) {
         <div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid oklch(0 0 0 / 0.08);margin-bottom:4px">
           <img src="${state.wiseQr}" alt="Payment QR" style="width:78px;height:78px;object-fit:contain;background:#fff;border-radius:8px;flex:none"/>
           <div>
-            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;margin-bottom:4px">Scan to Pay</div>
-            <div style="font-size:12px;color:oklch(0.35 0.02 150)">Scan this QR with your banking or Wise app to settle the amount above.</div>
+            <div style="font-size:9.5px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;margin-bottom:4px">Scan to Pay</div>
+            <div style="font-size:12px;color:oklch(0.35 0 0)">Scan this QR with your banking or Wise app to settle the amount above.</div>
           </div>
         </div>` : ''}
-        ${d.notes ? `<div style="padding-top:14px;border-top:1px solid oklch(0 0 0 / 0.08);font-size:12px;color:oklch(0.5 0.015 150);white-space:pre-line"><div style="font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;font-size:9.5px;margin-bottom:6px">Notes</div>${esc(d.notes)}</div>` : ''}
+        ${d.notes ? `<div style="padding-top:14px;border-top:1px solid oklch(0 0 0 / 0.08);font-size:12px;color:oklch(0.5 0 0);white-space:pre-line"><div style="font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;font-size:9.5px;margin-bottom:6px">Notes</div>${esc(d.notes)}</div>` : ''}
         `}
       </div>
     </div>
     <div class="card" style="margin-top:20px">
       <div class="card-title" style="margin-bottom:4px">Package Rates</div>
-      <div style="color:oklch(0.5 0.015 150);font-size:12.5px;margin-bottom:16px">Update your pricing here — changes apply to new shoots only. Shoots already booked keep their locked-in price.</div>
+      <div style="color:oklch(0.5 0 0);font-size:12.5px;margin-bottom:16px">Update your pricing here — changes apply to new shoots only. Shoots already booked keep their locked-in price.</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
         ${packageRateRows.map(pr => `
           <div class="field"><label>${pr.label}</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(state.packageRates[pr.key]))}" data-bind="packageRates.${pr.key}" data-fmt="money" data-special="packageRate" data-key="${pr.key}"/></div>`).join('')}
@@ -3436,28 +3436,28 @@ function barsSVG(r) {
     ${ctx.smartInsights.hasData ? `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px">
       <div class="card" style="padding:16px">
-        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0.015 150)"><span>🔥</span> Pace ngayong buwan</div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0 0)"><span>🔥</span> Pace ngayong buwan</div>
         <div class="sg" style="font-size:22px;font-weight:700;margin-top:8px">${esc(ctx.smartInsights.pace.amountLabel)}</div>
-        ${ctx.smartInsights.pace.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.95 0.06 45)' : 'oklch(0.93 0.06 150)'};color:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0.14 150)'}">${ctx.smartInsights.pace.pct > 0 ? '▲' : '▼'} ${Math.abs(ctx.smartInsights.pace.pct)}% vs last month</span></div>` : ''}
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:9px;line-height:1.5">Same point noong nakaraang buwan: ${esc(ctx.smartInsights.pace.lastLabel)}.</div>
+        ${ctx.smartInsights.pace.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.95 0.06 45)' : 'oklch(0.93 0 0)'};color:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)'}">${ctx.smartInsights.pace.pct > 0 ? '▲' : '▼'} ${Math.abs(ctx.smartInsights.pace.pct)}% vs last month</span></div>` : ''}
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:9px;line-height:1.5">Same point noong nakaraang buwan: ${esc(ctx.smartInsights.pace.lastLabel)}.</div>
       </div>
       <div class="card" style="padding:16px">
-        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0.015 150)"><span>🎯</span> Projected month end</div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0 0)"><span>🎯</span> Projected month end</div>
         <div class="sg" style="font-size:22px;font-weight:700;margin-top:8px">${esc(ctx.smartInsights.projected.amountLabel)}</div>
-        <div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.95 0.06 45)' : 'oklch(0.93 0.06 150)'};color:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0.14 150)'}">${ctx.smartInsights.projected.over > 0 ? esc(ctx.smartInsights.projected.overLabel) + ' over' : esc(ctx.smartInsights.projected.overLabel) + ' under'} last month</span></div>
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:9px;line-height:1.5">Sa run rate mo ngayon, ito ang tatapusin mong gastos sa buwan.</div>
+        <div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.95 0.06 45)' : 'oklch(0.93 0 0)'};color:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)'}">${ctx.smartInsights.projected.over > 0 ? esc(ctx.smartInsights.projected.overLabel) + ' over' : esc(ctx.smartInsights.projected.overLabel) + ' under'} last month</span></div>
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:9px;line-height:1.5">Sa run rate mo ngayon, ito ang tatapusin mong gastos sa buwan.</div>
       </div>
       ${ctx.smartInsights.mover ? `<div class="card" style="padding:16px">
-        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0.015 150)"><span>📈</span> Biggest mover</div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0 0)"><span>📈</span> Biggest mover</div>
         <div class="sg" style="font-size:20px;font-weight:700;margin-top:8px">${esc(ctx.smartInsights.mover.name)} ${esc(ctx.smartInsights.mover.amountLabel)}</div>
         ${ctx.smartInsights.mover.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:oklch(0.95 0.06 45);color:oklch(0.62 0.17 45)">▲ ${ctx.smartInsights.mover.pct}% vs last month</span></div>` : ''}
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:9px;line-height:1.5">Dito pinaka lumaki yung gastos mo. Last month: ${esc(ctx.smartInsights.mover.lastLabel)}.</div>
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:9px;line-height:1.5">Dito pinaka lumaki yung gastos mo. Last month: ${esc(ctx.smartInsights.mover.lastLabel)}.</div>
       </div>` : ''}
       ${isPersonal() ? '' : `      <div class="card" style="padding:16px">
-        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0.015 150)"><span>📷</span> Gear payback</div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0 0)"><span>📷</span> Gear payback</div>
         <div class="sg" style="font-size:22px;font-weight:700;margin-top:8px">${ctx.smartInsights.gear.pct}% bawi</div>
-        <div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:oklch(0.93 0.06 150);color:oklch(0.5 0.14 150)">${ctx.smartInsights.gear.reached ? 'fully recovered' : 'on track'}</span></div>
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:9px;line-height:1.5">${ctx.smartInsights.gear.reached ? 'Bawi na ang gear mo, surplus na ang susunod.' : (ctx.smartInsights.gear.payLabel ? 'Sa pace ng side income mo, fully recovered mga ' + esc(ctx.smartInsights.gear.payLabel) + '.' : esc(ctx.smartInsights.gear.remainingLabel) + ' na lang bago fully bawi.')}</div>
+        <div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:oklch(0.93 0 0);color:oklch(0.5 0 0)">${ctx.smartInsights.gear.reached ? 'fully recovered' : 'on track'}</span></div>
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:9px;line-height:1.5">${ctx.smartInsights.gear.reached ? 'Bawi na ang gear mo, surplus na ang susunod.' : (ctx.smartInsights.gear.payLabel ? 'Sa pace ng side income mo, fully recovered mga ' + esc(ctx.smartInsights.gear.payLabel) + '.' : esc(ctx.smartInsights.gear.remainingLabel) + ' na lang bago fully bawi.')}</div>
       </div>`}
     </div>` : ''}
     <div class="card" style="margin-bottom:16px">
@@ -3472,9 +3472,9 @@ function barsSVG(r) {
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:150px;padding:0 2px">
         ${ctx.overviewBars.map(b => `
           <button type="button" data-action="insights-chart-month-select" data-month="${b.monthKey}" title="${esc(b.label)} ${ctx.overviewYear}: ${b.totalLabel}" style="all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;height:100%;justify-content:flex-end;position:relative;cursor:pointer">
-            ${b.isSelected ? `<div style="position:absolute;top:-4px;transform:translateY(-100%);background:oklch(0.4 0.13 150);color:oklch(1 0 0);font-size:10px;font-weight:700;padding:3px 7px;border-radius:20px;white-space:nowrap">${b.totalLabel}</div>` : ''}
+            ${b.isSelected ? `<div style="position:absolute;top:-4px;transform:translateY(-100%);background:oklch(0.4 0 0);color:oklch(1 0 0);font-size:10px;font-weight:700;padding:3px 7px;border-radius:20px;white-space:nowrap">${b.totalLabel}</div>` : ''}
             <div style="width:60%;height:${b.heightPx}px;border-radius:6px 6px 0 0;background:${b.fill};flex:none"></div>
-            <div style="font-size:11px;font-weight:600;color:${b.isSelected ? 'oklch(0.4 0.13 150)' : 'oklch(0.5 0.015 150)'}">${b.label}</div>
+            <div style="font-size:11px;font-weight:600;color:${b.isSelected ? 'oklch(0.4 0 0)' : 'oklch(0.5 0 0)'}">${b.label}</div>
           </button>`).join('')}
       </div>
     </div>
@@ -3482,31 +3482,31 @@ function barsSVG(r) {
       <div class="card-title" style="margin-bottom:14px">Revenue vs Expenses — ${esc(ctx.selMonthLabel)}</div>
       <div style="display:flex;flex-direction:column;gap:10px">
         <div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:oklch(0.42 0.015 150)">Revenue</span><span style="font-weight:700">${fmtMoney(ctx.selMonthRevenue)}</span></div>
-          <div style="height:10px;background:oklch(0.91 0.012 150);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.round((ctx.selMonthRevenue / ctx.selMonthChartMax) * 100)}%;background:oklch(0.55 0.12 175);border-radius:5px"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:oklch(0.42 0 0)">Revenue</span><span style="font-weight:700">${fmtMoney(ctx.selMonthRevenue)}</span></div>
+          <div style="height:10px;background:oklch(0.91 0 0);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.round((ctx.selMonthRevenue / ctx.selMonthChartMax) * 100)}%;background:oklch(0.55 0 0);border-radius:5px"></div></div>
         </div>
         <div>
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:oklch(0.42 0.015 150)">Expenses</span><span style="font-weight:700">${fmtMoney(ctx.selMonthExpenses)}</span></div>
-          <div style="height:10px;background:oklch(0.91 0.012 150);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.round((ctx.selMonthExpenses / ctx.selMonthChartMax) * 100)}%;background:oklch(0.62 0.17 45);border-radius:5px"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:oklch(0.42 0 0)">Expenses</span><span style="font-weight:700">${fmtMoney(ctx.selMonthExpenses)}</span></div>
+          <div style="height:10px;background:oklch(0.91 0 0);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.round((ctx.selMonthExpenses / ctx.selMonthChartMax) * 100)}%;background:oklch(0.62 0.17 45);border-radius:5px"></div></div>
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid oklch(0 0 0 / 0.06)">
-        <span style="font-size:12.5px;font-weight:600;color:oklch(0.42 0.015 150)">Net Profit</span>
-        <span style="font-size:16px;font-weight:700;color:${ctx.selMonthNetProfit > 0 ? 'oklch(0.45 0.14 150)' : 'oklch(0.58 0.19 25)'}">${fmtMoney(ctx.selMonthNetProfit)}</span>
+        <span style="font-size:12.5px;font-weight:600;color:oklch(0.42 0 0)">Net Profit</span>
+        <span style="font-size:16px;font-weight:700;color:${ctx.selMonthNetProfit > 0 ? 'oklch(0.45 0 0)' : 'oklch(0.58 0.19 25)'}">${fmtMoney(ctx.selMonthNetProfit)}</span>
       </div>
-      ${ctx.selMonthOutstanding > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px"><span style="color:oklch(0.5 0.015 150)">Outstanding (still to collect)</span><span style="font-weight:700;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.selMonthOutstanding)}</span></div>` : ''}
+      ${ctx.selMonthOutstanding > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px"><span style="color:oklch(0.5 0 0)">Outstanding (still to collect)</span><span style="font-weight:700;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.selMonthOutstanding)}</span></div>` : ''}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px">
       <div class="card">
         <div class="card-title" style="margin-bottom:14px">Top Clients — ${esc(ctx.selMonthLabel)}</div>
-        ${ctx.topClients.length === 0 ? `<div style="font-size:13px;color:oklch(0.55 0.015 150)">No payments collected this month.</div>` : `
+        ${ctx.topClients.length === 0 ? `<div style="font-size:13px;color:oklch(0.55 0 0)">No payments collected this month.</div>` : `
         <div style="display:flex;flex-direction:column;gap:12px">
           ${ctx.topClients.map((c, i) => `
             <div style="display:flex;align-items:center;gap:12px">
-              <div style="width:22px;height:22px;border-radius:50%;background:oklch(0.92 0.06 150);color:oklch(0.4 0.13 150);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</div>
+              <div style="width:22px;height:22px;border-radius:50%;background:oklch(0.92 0 0);color:oklch(0.4 0 0);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${i + 1}</div>
               <div style="flex:1;min-width:0">
                 <div style="font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</div>
-                <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">${c.shootsLabel}</div>
+                <div style="font-size:11.5px;color:oklch(0.5 0 0)">${c.shootsLabel}</div>
               </div>
               <div style="font-size:13.5px;font-weight:700;flex:none">${c.totalLabel}</div>
 
@@ -3520,31 +3520,31 @@ function barsSVG(r) {
           <div style="display:flex;flex-direction:column;gap:14px">
             ${ic.bars.map(b => `
               <div>
-                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:oklch(0.42 0.015 150)">${esc(b.label)}</span><span style="font-weight:700">${b.percent}%</span></div>
-                <div style="height:10px;background:oklch(0.91 0.012 150);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.min(100, b.percent)}%;background:oklch(0.55 0.14 150);border-radius:5px"></div></div>
-                <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:4px">${esc(b.sub)}</div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:oklch(0.42 0 0)">${esc(b.label)}</span><span style="font-weight:700">${b.percent}%</span></div>
+                <div style="height:10px;background:oklch(0.91 0 0);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.min(100, b.percent)}%;background:oklch(0.55 0 0);border-radius:5px"></div></div>
+                <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:4px">${esc(b.sub)}</div>
               </div>`).join('')}
-          </div>` : `<div style="font-size:13.5px;line-height:1.6;color:oklch(0.32 0.015 150)">${esc(ic.text)}</div>`;
-        const header = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="color:oklch(0.55 0.14 150)">${ic.icon}</span><div class="sg" style="font-weight:700;font-size:15px">${esc(ic.title)}</div></div>`;
+          </div>` : `<div style="font-size:13.5px;line-height:1.6;color:oklch(0.32 0 0)">${esc(ic.text)}</div>`;
+        const header = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="color:oklch(0.55 0 0)">${ic.icon}</span><div class="sg" style="font-weight:700;font-size:15px">${esc(ic.title)}</div></div>`;
         return ic.clickKey
           ? `<button type="button" data-action="chip-open" data-key="${ic.clickKey}" style="all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px">${header}${inner}</button>`
           : `<div class="card">${header}${inner}</div>`;
       }).join('')}
       ${!isOwner() ? '' : `      <div class="card" style="margin-top:16px">
         <div class="card-title sg" style="font-size:15px;margin-bottom:4px">Auto Backups</div>
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-bottom:14px">Kusang kumukuha ng kopya sa server kada araw at bago mag restore. Hinahawakan ang huling 20, para ligtas kahit ma overwrite ang data.</div>
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-bottom:14px">Kusang kumukuha ng kopya sa server kada araw at bago mag restore. Hinahawakan ang huling 20, para ligtas kahit ma overwrite ang data.</div>
         ${(ctx.snapshots && ctx.snapshots.length) ? ctx.snapshots.map((s, i) => `
         <div style="display:flex;align-items:center;gap:12px;padding:11px 4px;${i > 0 ? 'border-top:1px solid var(--border2);' : ''}">
-          <div style="width:34px;height:34px;border-radius:10px;background:oklch(0.93 0.05 150);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">${s.label === 'before-restore' ? '🛟' : (s.label === 'manual' ? '💾' : '🗓️')}</div>
+          <div style="width:34px;height:34px;border-radius:10px;background:oklch(0.93 0 0);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none">${s.label === 'before-restore' ? '🛟' : (s.label === 'manual' ? '💾' : '🗓️')}</div>
           <div style="flex:1;min-width:0">
             <div style="font-size:13px;font-weight:600">${esc(snapWhen(s.created_at))}</div>
-            <div style="margin-top:3px"><span class="sg" style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;padding:2px 7px;border-radius:6px;background:${s.label === 'before-restore' ? 'oklch(0.93 0.06 150)' : 'oklch(0.95 0.02 150)'};color:${s.label === 'before-restore' ? 'oklch(0.4 0.13 150)' : 'oklch(0.5 0.015 150)'}">${esc(snapLabelText(s.label))}</span></div>
+            <div style="margin-top:3px"><span class="sg" style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;padding:2px 7px;border-radius:6px;background:${s.label === 'before-restore' ? 'oklch(0.93 0 0)' : 'oklch(0.95 0 0)'};color:${s.label === 'before-restore' ? 'oklch(0.4 0 0)' : 'oklch(0.5 0 0)'}">${esc(snapLabelText(s.label))}</span></div>
           </div>
-          <button type="button" data-action="snapshot-restore" data-id="${esc(String(s.id))}" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:oklch(0.45 0.14 150);padding:6px 12px;border-radius:8px;background:oklch(0.93 0.06 150);flex:none">Restore</button>
-        </div>`).join('') : `<div style="font-size:12px;color:oklch(0.55 0.015 150);padding:10px 0;text-align:center">Wala pang auto backup. Kusa itong gagawa kapag binuksan mo ang app o may bagong pagbabago.</div>`}
+          <button type="button" data-action="snapshot-restore" data-id="${esc(String(s.id))}" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:oklch(0.45 0 0);padding:6px 12px;border-radius:8px;background:oklch(0.93 0 0);flex:none">Restore</button>
+        </div>`).join('') : `<div style="font-size:12px;color:oklch(0.55 0 0);padding:10px 0;text-align:center">Wala pang auto backup. Kusa itong gagawa kapag binuksan mo ang app o may bagong pagbabago.</div>`}
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-          <button type="button" data-action="snapshot-now" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:oklch(0.4 0.13 150);background:oklch(0.93 0.06 150);padding:9px 14px;border-radius:10px">Save backup now</button>
-          <button type="button" data-action="snapshot-refresh" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:oklch(0.5 0.015 150);background:var(--card2);padding:9px 14px;border-radius:10px">Refresh</button>
+          <button type="button" data-action="snapshot-now" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:oklch(0.4 0 0);background:oklch(0.93 0 0);padding:9px 14px;border-radius:10px">Save backup now</button>
+          <button type="button" data-action="snapshot-refresh" style="all:unset;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:oklch(0.5 0 0);background:var(--card2);padding:9px 14px;border-radius:10px">Refresh</button>
         </div>
       </div>`}
     </div>`;
@@ -3569,14 +3569,14 @@ function barsSVG(r) {
         <div class="card" style="padding:20px;cursor:pointer" data-action="goal-edit" data-id="${esc(g.id)}">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
             <div style="display:flex;align-items:center;gap:10px">
-              <div style="width:34px;height:34px;border-radius:10px;background:oklch(0.92 0.06 150);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none">${g.icon}</div>
+              <div style="width:34px;height:34px;border-radius:10px;background:oklch(0.92 0 0);display:flex;align-items:center;justify-content:center;font-size:16px;flex:none">${g.icon}</div>
               <div style="font-weight:700;font-size:14.5px">${esc(g.name)}</div>
             </div>
-            <div style="font-size:12px;font-weight:700;color:oklch(0.55 0.12 175)">${g.percent}%</div>
+            <div style="font-size:12px;font-weight:700;color:oklch(0.55 0 0)">${g.percent}%</div>
           </div>
           ${progressBar(g.percent)}
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:oklch(0.45 0.015 150);margin-top:10px"><span>${g.currentLabel} saved</span><span>${g.targetLabel} goal</span></div>
-          <button type="button" data-action="goal-fund-open" data-id="${esc(g.id)}" style="all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:12px;padding:8px;border-radius:8px;background:oklch(0.92 0.06 150);color:oklch(0.45 0.14 150);font-size:12.5px;font-weight:700">+ Add / Withdraw Fund</button>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:oklch(0.45 0 0);margin-top:10px"><span>${g.currentLabel} saved</span><span>${g.targetLabel} goal</span></div>
+          <button type="button" data-action="goal-fund-open" data-id="${esc(g.id)}" style="all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;margin-top:12px;padding:8px;border-radius:8px;background:oklch(0.92 0 0);color:oklch(0.45 0 0);font-size:12.5px;font-weight:700">+ Add / Withdraw Fund</button>
         </div>`).join('')}
     </div>`;
   }
@@ -3622,10 +3622,10 @@ function barsSVG(r) {
       return {
         ...m,
         mark: covered ? '✓' : '',
-        barColor: covered ? 'oklch(0.45 0.14 150)' : 'oklch(0.88 0.012 150)',
-        labelColor: covered ? 'oklch(0.45 0.14 150)' : 'oklch(0.55 0.015 150)',
-        chipBg: covered ? 'oklch(0.92 0.06 150)' : 'oklch(1 0 0)',
-        chipBorder: covered ? 'oklch(0.45 0.14 150 / 0.3)' : 'oklch(0 0 0 / 0.08)',
+        barColor: covered ? 'oklch(0.45 0 0)' : 'oklch(0.88 0 0)',
+        labelColor: covered ? 'oklch(0.45 0 0)' : 'oklch(0.55 0 0)',
+        chipBg: covered ? 'oklch(0.92 0 0)' : 'oklch(1 0 0)',
+        chipBorder: covered ? 'oklch(0.45 0 0 / 0.3)' : 'oklch(0 0 0 / 0.08)',
         amountLabel: fmtMoney(m.portion),
       };
     });
@@ -3635,8 +3635,8 @@ function barsSVG(r) {
       { value: 'General Project', label: 'General Project', icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><rect x="2.5" y="6" width="13.5" height="12" rx="2"/><path d="M16 10l5.5-3v10L16 14z"/></svg>' },
     ].map(tp => {
       const active = d.shootType === tp.value;
-      const accent = tp.value === 'Real Estate' ? { color: 'oklch(0.5 0.16 235)', bg: 'oklch(0.55 0.15 240 / 0.16)' } : { color: 'oklch(0.45 0.14 150)', bg: 'oklch(0.5 0.13 150 / 0.14)' };
-      return { ...tp, bg: active ? accent.bg : 'oklch(0.97 0.006 150)', color: active ? accent.color : 'oklch(0.5 0.015 150)', border: active ? accent.color : 'oklch(0 0 0 / 0.08)' };
+      const accent = tp.value === 'Real Estate' ? { color: 'oklch(0.5 0.16 235)', bg: 'oklch(0.55 0.15 240 / 0.16)' } : { color: 'oklch(0.45 0 0)', bg: 'oklch(0.5 0 0 / 0.14)' };
+      return { ...tp, bg: active ? accent.bg : 'oklch(0.97 0 0)', color: active ? accent.color : 'oklch(0.5 0 0)', border: active ? accent.color : 'oklch(0 0 0 / 0.08)' };
     });
 
     // Edit-only projects start straight at editing; Shoot+Edit projects have a shoot to do
@@ -3668,16 +3668,16 @@ function barsSVG(r) {
           ${shootTypePills.map(tp => `<button type="button" data-action="shoot-type-pick" data-type="${esc(tp.value)}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 8px;border-radius:10px;font-weight:700;font-size:13px;background:${tp.bg};color:${tp.color};border:1px solid ${tp.border}">${tp.icon} ${esc(tp.label)}</button>`).join('')}
         </div>
         <div style="margin-bottom:16px">
-          <div style="font-size:11px;font-weight:700;color:oklch(0.5 0.015 150);margin-bottom:6px;padding-left:2px">Service</div>
+          <div style="font-size:11px;font-weight:700;color:oklch(0.5 0 0);margin-bottom:6px;padding-left:2px">Service</div>
           <div style="display:flex;gap:8px">
-            ${[{v:'shoot',l:'Shoot + Edit'},{v:'edit',l:'Edit only'}].map(sv => { const active=(d.serviceType||'shoot')===sv.v; const ac = sv.v==='edit' ? {c:'#33503c',bg:'#e6ece8',br:'#41644A'} : {c:'oklch(0.45 0.14 150)',bg:'oklch(0.5 0.13 150 / 0.14)',br:'oklch(0.45 0.14 150)'}; return `<button type="button" data-action="shoot-service-pick" data-service="${sv.v}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 8px;border-radius:10px;font-weight:700;font-size:13px;background:${active?ac.bg:'oklch(0.97 0.006 150)'};color:${active?ac.c:'oklch(0.5 0.015 150)'};border:1px solid ${active?ac.br:'oklch(0 0 0 / 0.08)'}">${sv.l}</button>`; }).join('')}
+            ${[{v:'shoot',l:'Shoot + Edit'},{v:'edit',l:'Edit only'}].map(sv => { const active=(d.serviceType||'shoot')===sv.v; const ac = sv.v==='edit' ? {c:'#33503c',bg:'#e6ece8',br:'#41644A'} : {c:'oklch(0.45 0 0)',bg:'oklch(0.5 0 0 / 0.14)',br:'oklch(0.45 0 0)'}; return `<button type="button" data-action="shoot-service-pick" data-service="${sv.v}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 8px;border-radius:10px;font-weight:700;font-size:13px;background:${active?ac.bg:'oklch(0.97 0 0)'};color:${active?ac.c:'oklch(0.5 0 0)'};border:1px solid ${active?ac.br:'oklch(0 0 0 / 0.08)'}">${sv.l}</button>`; }).join('')}
           </div>
         </div>
         ${isGeneral ? `
         <div style="margin-bottom:16px">
-          <div style="font-size:11px;font-weight:700;color:oklch(0.5 0.015 150);margin-bottom:6px;padding-left:2px">Client</div>
+          <div style="font-size:11px;font-weight:700;color:oklch(0.5 0 0);margin-bottom:6px;padding-left:2px">Client</div>
           <div style="display:flex;gap:8px">
-            ${[{v:'PHP',l:'₱ Local'},{v:'USD',l:'$ Foreign'}].map(cu => { const active=(d.currency||'PHP')===cu.v; return `<button type="button" data-action="shoot-currency-pick" data-currency="${cu.v}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 8px;border-radius:10px;font-weight:700;font-size:13px;background:${active?'oklch(0.5 0.13 150 / 0.14)':'oklch(0.97 0.006 150)'};color:${active?'oklch(0.45 0.14 150)':'oklch(0.5 0.015 150)'};border:1px solid ${active?'oklch(0.45 0.14 150)':'oklch(0 0 0 / 0.08)'}">${cu.l}</button>`; }).join('')}
+            ${[{v:'PHP',l:'₱ Local'},{v:'USD',l:'$ Foreign'}].map(cu => { const active=(d.currency||'PHP')===cu.v; return `<button type="button" data-action="shoot-currency-pick" data-currency="${cu.v}" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 8px;border-radius:10px;font-weight:700;font-size:13px;background:${active?'oklch(0.5 0 0 / 0.14)':'oklch(0.97 0 0)'};color:${active?'oklch(0.45 0 0)':'oklch(0.5 0 0)'};border:1px solid ${active?'oklch(0.45 0 0)':'oklch(0 0 0 / 0.08)'}">${cu.l}</button>`; }).join('')}
           </div>
         </div>` : ''}
         <div class="modal-fields">
@@ -3689,17 +3689,17 @@ function barsSVG(r) {
             <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
               <input type="text" value="${esc(p)}" data-proj-idx="${i}" placeholder="e.g. Maui Lane - Real Estate #${i + 1}" style="flex:1"/>
               <button type="button" data-action="shoot-project-remove" data-idx="${i}" style="all:unset;cursor:pointer;flex:none;width:34px;height:34px;border-radius:8px;background:oklch(0.95 0.02 25);color:oklch(0.5 0.18 25);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">✕</button>
-            </div>`).join('') : `<div style="font-size:12px;color:oklch(0.5 0.015 150);margin-bottom:8px">No projects yet — add one below. These become the invoice line items.</div>`}
-            <button type="button" data-action="shoot-project-add" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;border:1.5px dashed oklch(0.5 0.13 150);background:oklch(0.97 0.02 150);color:oklch(0.4 0.13 150);font-size:12.5px;font-weight:700">＋ Add project</button>
-          </div>` : (showLoc ? `<div class="field"><label>Location / Venue</label><input type="text" value="${esc(d.location)}" data-bind="draft.location" placeholder="e.g. BGC Studio"/></div>` : `<div class="field" style="margin-bottom:4px"><span data-action="shoot-loc-toggle" style="cursor:pointer;font-size:12.5px;font-weight:600;color:oklch(0.45 0.14 150);text-decoration:underline">+ Add location</span></div>`)}
-          ${isEditOnly ? `<div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-bottom:2px">Date: <b style="color:oklch(0.32 0.02 150)">${shootDateDisplayLabel}</b> — set to the day you created this (no need to pick).</div>` : ''}
+            </div>`).join('') : `<div style="font-size:12px;color:oklch(0.5 0 0);margin-bottom:8px">No projects yet — add one below. These become the invoice line items.</div>`}
+            <button type="button" data-action="shoot-project-add" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;border:1.5px dashed oklch(0.5 0 0);background:oklch(0.97 0 0);color:oklch(0.4 0 0);font-size:12.5px;font-weight:700">＋ Add project</button>
+          </div>` : (showLoc ? `<div class="field"><label>Location / Venue</label><input type="text" value="${esc(d.location)}" data-bind="draft.location" placeholder="e.g. BGC Studio"/></div>` : `<div class="field" style="margin-bottom:4px"><span data-action="shoot-loc-toggle" style="cursor:pointer;font-size:12.5px;font-weight:600;color:oklch(0.45 0 0);text-decoration:underline">+ Add location</span></div>`)}
+          ${isEditOnly ? `<div style="font-size:11.5px;color:oklch(0.5 0 0);margin-bottom:2px">Date: <b style="color:oklch(0.32 0 0)">${shootDateDisplayLabel}</b> — set to the day you created this (no need to pick).</div>` : ''}
           <div class="row-2"${isEditOnly ? ' style="display:none"' : ''}>
             <div class="field" style="position:relative">
               <label>Date</label>
               ${state.draftDateLocked ? `
-              <div style="width:100%;box-sizing:border-box;background:var(--card2);border:1px solid var(--border2);border-radius:9px;padding:10px 12px;color:oklch(0.4 0.02 150);font-size:14px;display:flex;align-items:center;justify-content:space-between">
+              <div style="width:100%;box-sizing:border-box;background:var(--card2);border:1px solid var(--border2);border-radius:9px;padding:10px 12px;color:oklch(0.4 0 0);font-size:14px;display:flex;align-items:center;justify-content:space-between">
                 <span>${shootDateDisplayLabel}</span>
-                <span data-action="shoot-date-unlock" style="cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.45 0.14 150);text-decoration:underline">Change</span>
+                <span data-action="shoot-date-unlock" style="cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.45 0 0);text-decoration:underline">Change</span>
               </div>` : `
               <button type="button" data-action="date-picker-toggle" style="all:unset;cursor:pointer;width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--border3);border-radius:9px;padding:10px 12px;color:inherit;font-size:14px;font-family:inherit;display:flex;align-items:center;justify-content:space-between">
                 <span>${shootDateDisplayLabel}</span>
@@ -3714,7 +3714,7 @@ function barsSVG(r) {
                   </div>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">
-                  ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0.015 150)">${w}</div>`).join('')}
+                  ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0 0)">${w}</div>`).join('')}
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
                   ${pickerCells.map(c => c.blank ? `<div></div>` : `
@@ -3733,13 +3733,13 @@ function barsSVG(r) {
               ${state.timePickerOpen ? `
               <div data-picker-popover style="position:absolute;left:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--border3);border-radius:14px;padding:10px;box-shadow:0 12px 28px oklch(0 0 0 / 0.14);z-index:80;min-width:190px;display:flex;gap:6px">
                 <div style="display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto;flex:1">
-                  ${Array.from({ length: 12 }, (_, i) => i + 1).map(h => `<button type="button" data-action="time-part-pick" data-part="hour" data-value="${h}" style="all:unset;cursor:pointer;text-align:center;padding:7px 0;border-radius:8px;font-weight:700;font-size:13px;background:${h === curHour12 ? 'oklch(0.45 0.14 150)' : 'transparent'};color:${h === curHour12 ? 'oklch(1 0 0)' : 'oklch(0.25 0.02 150)'}">${String(h).padStart(2, '0')}</button>`).join('')}
+                  ${Array.from({ length: 12 }, (_, i) => i + 1).map(h => `<button type="button" data-action="time-part-pick" data-part="hour" data-value="${h}" style="all:unset;cursor:pointer;text-align:center;padding:7px 0;border-radius:8px;font-weight:700;font-size:13px;background:${h === curHour12 ? 'oklch(0.45 0 0)' : 'transparent'};color:${h === curHour12 ? 'oklch(1 0 0)' : 'oklch(0.25 0 0)'}">${String(h).padStart(2, '0')}</button>`).join('')}
                 </div>
                 <div style="display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto;flex:1">
-                  ${[0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(m => `<button type="button" data-action="time-part-pick" data-part="minute" data-value="${m}" style="all:unset;cursor:pointer;text-align:center;padding:7px 0;border-radius:8px;font-weight:700;font-size:13px;background:${m === curMM ? 'oklch(0.45 0.14 150)' : 'transparent'};color:${m === curMM ? 'oklch(1 0 0)' : 'oklch(0.25 0.02 150)'}">${String(m).padStart(2, '0')}</button>`).join('')}
+                  ${[0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(m => `<button type="button" data-action="time-part-pick" data-part="minute" data-value="${m}" style="all:unset;cursor:pointer;text-align:center;padding:7px 0;border-radius:8px;font-weight:700;font-size:13px;background:${m === curMM ? 'oklch(0.45 0 0)' : 'transparent'};color:${m === curMM ? 'oklch(1 0 0)' : 'oklch(0.25 0 0)'}">${String(m).padStart(2, '0')}</button>`).join('')}
                 </div>
                 <div style="display:flex;flex-direction:column;gap:4px;flex:0.8">
-                  ${['AM', 'PM'].map(mo => `<button type="button" data-action="time-part-pick" data-part="meridiem" data-value="${mo}" style="all:unset;cursor:pointer;text-align:center;padding:7px 0;border-radius:8px;font-weight:700;font-size:13px;background:${mo === curMeridiem ? 'oklch(0.45 0.14 150)' : 'transparent'};color:${mo === curMeridiem ? 'oklch(1 0 0)' : 'oklch(0.25 0.02 150)'}">${mo}</button>`).join('')}
+                  ${['AM', 'PM'].map(mo => `<button type="button" data-action="time-part-pick" data-part="meridiem" data-value="${mo}" style="all:unset;cursor:pointer;text-align:center;padding:7px 0;border-radius:8px;font-weight:700;font-size:13px;background:${mo === curMeridiem ? 'oklch(0.45 0 0)' : 'transparent'};color:${mo === curMeridiem ? 'oklch(1 0 0)' : 'oklch(0.25 0 0)'}">${mo}</button>`).join('')}
                 </div>
               </div>` : ''}
             </div>
@@ -3752,7 +3752,7 @@ function barsSVG(r) {
             <button type="button" data-action="deadline-picker-toggle" style="all:unset;cursor:pointer;width:100%;box-sizing:border-box;background:var(--card);border:1px solid oklch(0.58 0.19 25 / 0.45);border-radius:9px;padding:10px 12px;color:inherit;font-size:14px;font-family:inherit;display:flex;align-items:center;justify-content:space-between">
               <span>${deadlineDisplayLabel}</span>
             </button>
-            <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">Optional — if set, "overdue" is based on this instead of the shoot date. ${d.deadline ? `<span data-action="deadline-clear" style="cursor:pointer;color:oklch(0.55 0.14 150);text-decoration:underline">Clear</span>` : ''}</div>
+            <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">Optional — if set, "overdue" is based on this instead of the shoot date. ${d.deadline ? `<span data-action="deadline-clear" style="cursor:pointer;color:oklch(0.55 0 0);text-decoration:underline">Clear</span>` : ''}</div>
             ${state.shootDeadlinePickerOpen ? `
             <div data-picker-popover style="position:absolute;left:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--border3);border-radius:14px;padding:16px;box-shadow:0 12px 28px oklch(0 0 0 / 0.14);z-index:80;min-width:260px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -3763,7 +3763,7 @@ function barsSVG(r) {
                 </div>
               </div>
               <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px">
-                ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0.015 150)">${w}</div>`).join('')}
+                ${WEEKDAY_LABELS.map(w => `<div style="text-align:center;font-size:10.5px;font-weight:700;color:oklch(0.55 0 0)">${w}</div>`).join('')}
               </div>
               <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
                 ${deadlinePickerCells.map(c => c.blank ? `<div></div>` : `
@@ -3783,47 +3783,47 @@ function barsSVG(r) {
           ${draftPaidAmount > 0 ? `
           <div style="margin-top:2px">
             ${dpField('Received on', 'draft.paidDate', d.paidDate || '', { align: 'left', placeholder: 'Same as shoot date' })}
-            <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">When you received this payment — so it counts toward the right month's income. If left blank, the shoot date is used.</div>
+            <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">When you received this payment — so it counts toward the right month's income. If left blank, the shoot date is used.</div>
           </div>` : ''}
           ${!isForeign && draftGrandTotal > 0 ? `
           <div style="margin:-2px 0 2px">
             ${draftGrandTotal - draftPaidAmount > 0
-              ? `<button type="button" data-action="shoot-milestone-pick" data-amount="${Math.round(draftGrandTotal)}" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;border:1.5px solid oklch(0.5 0.13 150);background:oklch(0.95 0.03 150);color:oklch(0.32 0.13 150);font-size:12.5px;font-weight:700">✓ Mark as fully paid — sets received to ${draftGrandTotalLabel}</button>`
-              : `<div style="display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;background:oklch(0.92 0.06 150);color:oklch(0.34 0.13 150);font-size:12.5px;font-weight:700">✓ Fully paid — no balance <button type="button" data-action="shoot-milestone-pick" data-amount="0" style="all:unset;cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.5 0.015 150);text-decoration:underline">undo</button></div>`}
+              ? `<button type="button" data-action="shoot-milestone-pick" data-amount="${Math.round(draftGrandTotal)}" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;border:1.5px solid oklch(0.5 0 0);background:oklch(0.95 0 0);color:oklch(0.32 0 0);font-size:12.5px;font-weight:700">✓ Mark as fully paid — sets received to ${draftGrandTotalLabel}</button>`
+              : `<div style="display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;background:oklch(0.92 0 0);color:oklch(0.34 0 0);font-size:12.5px;font-weight:700">✓ Fully paid — no balance <button type="button" data-action="shoot-milestone-pick" data-amount="0" style="all:unset;cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.5 0 0);text-decoration:underline">undo</button></div>`}
           </div>` : ''}
           ${isForeign && draftUsdCharged > 0 ? `
           <div style="margin:-2px 0 2px">
             ${draftPaidAmount >= draftForeignEstPhp && draftForeignEstPhp > 0
-              ? `<div style="display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;background:oklch(0.92 0.06 150);color:oklch(0.34 0.13 150);font-size:12.5px;font-weight:700">✓ Marked as received <button type="button" data-action="shoot-milestone-pick" data-amount="0" style="all:unset;cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.5 0.015 150);text-decoration:underline">undo</button></div>`
-              : `<button type="button" data-action="shoot-milestone-pick" data-amount="${draftForeignEstPhp}" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;border:1.5px solid oklch(0.5 0.13 150);background:oklch(0.95 0.03 150);color:oklch(0.32 0.13 150);font-size:12.5px;font-weight:700">✓ Fill ₱ Received ≈ ${fmtMoney(draftForeignEstPhp)} (from $${draftUsdCharged.toLocaleString('en-US')}) — edit to actual</button>`}
+              ? `<div style="display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;background:oklch(0.92 0 0);color:oklch(0.34 0 0);font-size:12.5px;font-weight:700">✓ Marked as received <button type="button" data-action="shoot-milestone-pick" data-amount="0" style="all:unset;cursor:pointer;font-size:11px;font-weight:600;color:oklch(0.5 0 0);text-decoration:underline">undo</button></div>`
+              : `<button type="button" data-action="shoot-milestone-pick" data-amount="${draftForeignEstPhp}" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:9px;border-radius:9px;border:1.5px solid oklch(0.5 0 0);background:oklch(0.95 0 0);color:oklch(0.32 0 0);font-size:12.5px;font-weight:700">✓ Fill ₱ Received ≈ ${fmtMoney(draftForeignEstPhp)} (from $${draftUsdCharged.toLocaleString('en-US')}) — edit to actual</button>`}
           </div>
-          <div style="font-size:11px;color:oklch(0.5 0.015 150);margin:-1px 0 4px 2px;line-height:1.4">${usdRateIsLive ? `Live mid‑market ₱${liveUsdRate.toFixed(2)}/$1${state.usdRateDate ? ` · ${state.usdRateDate}` : ''}` : `Est. ₱${USD_TO_PHP}/$1 (offline)`} — estimate only, replace with the exact amount you received in Wise.</div>` : ''}
-          ${isForeign ? `<div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin:-4px 0 4px 2px;line-height:1.45">In Finances, your <b style="color:oklch(0.3 0.02 150)">₱ Received</b> counts toward the totals. The <b style="color:oklch(0.3 0.02 150)">$</b> is kept as a record only.</div>` : ''}
+          <div style="font-size:11px;color:oklch(0.5 0 0);margin:-1px 0 4px 2px;line-height:1.4">${usdRateIsLive ? `Live mid‑market ₱${liveUsdRate.toFixed(2)}/$1${state.usdRateDate ? ` · ${state.usdRateDate}` : ''}` : `Est. ₱${USD_TO_PHP}/$1 (offline)`} — estimate only, replace with the exact amount you received in Wise.</div>` : ''}
+          ${isForeign ? `<div style="font-size:11.5px;color:oklch(0.5 0 0);margin:-4px 0 4px 2px;line-height:1.45">In Finances, your <b style="color:oklch(0.3 0 0)">₱ Received</b> counts toward the totals. The <b style="color:oklch(0.3 0 0)">$</b> is kept as a record only.</div>` : ''}
           ${isCustomPackage ? `<div class="field"><label>Custom Package Amount (₱)</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.package))}" data-bind="draft.package" data-fmt="money" placeholder="0"/></div>` : ''}
           ${isRealEstate ? `
           <div style="background:var(--card2);border:1px solid var(--border3);border-radius:12px;padding:14px 16px">
             <button type="button" data-action="shoot-addons-toggle" style="all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%">
-              <span style="font-size:12.5px;font-weight:700;color:oklch(0.25 0.02 150)">Add-ons ${(!state.shootAddonsOpen && hasAddons) ? `· ${addonsTotal.toLocaleString('en-US')} added` : '(optional)'}</span>
-              <span style="font-size:12px;color:oklch(0.5 0.015 150)">${state.shootAddonsOpen ? '▾' : '▸'}</span>
+              <span style="font-size:12.5px;font-weight:700;color:oklch(0.25 0 0)">Add-ons ${(!state.shootAddonsOpen && hasAddons) ? `· ${addonsTotal.toLocaleString('en-US')} added` : '(optional)'}</span>
+              <span style="font-size:12px;color:oklch(0.5 0 0)">${state.shootAddonsOpen ? '▾' : '▸'}</span>
             </button>
             ${state.shootAddonsOpen ? `
             <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
               ${ADDON_DEFS.map(ad => {
                 const qty = draftAddons[ad.key] || 0;
                 const subtotalLabel = qty > 0 ? fmtMoney(qty * ad.price) : '—';
-                const subtotalColor = qty > 0 ? 'oklch(0.4 0.13 150)' : 'oklch(0.6 0.015 150)';
+                const subtotalColor = qty > 0 ? 'oklch(0.4 0 0)' : 'oklch(0.6 0 0)';
                 const counterControls = ad.flat ? `
-                  <button type="button" data-action="shoot-addon-toggle" data-key="${ad.key}" style="all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;font-weight:700;font-size:12.5px;background:${qty > 0 ? 'oklch(0.92 0.06 150)' : 'oklch(0.91 0.012 150)'};color:${qty > 0 ? 'oklch(0.4 0.13 150)' : 'oklch(0.4 0.02 150)'}">${qty > 0 ? 'Added ✓' : 'Add'}</button>
+                  <button type="button" data-action="shoot-addon-toggle" data-key="${ad.key}" style="all:unset;cursor:pointer;padding:6px 14px;border-radius:7px;font-weight:700;font-size:12.5px;background:${qty > 0 ? 'oklch(0.92 0 0)' : 'oklch(0.91 0 0)'};color:${qty > 0 ? 'oklch(0.4 0 0)' : 'oklch(0.4 0 0)'}">${qty > 0 ? 'Added ✓' : 'Add'}</button>
                 ` : `
-                  <button type="button" data-action="shoot-addon-dec" data-key="${ad.key}" style="all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;background:oklch(0.91 0.012 150);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:oklch(0.35 0.02 150)">−</button>
+                  <button type="button" data-action="shoot-addon-dec" data-key="${ad.key}" style="all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;background:oklch(0.91 0 0);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:oklch(0.35 0 0)">−</button>
                   <div style="width:22px;text-align:center;font-weight:700;font-size:13.5px">${qty}</div>
-                  <button type="button" data-action="shoot-addon-inc" data-key="${ad.key}" style="all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;background:oklch(0.92 0.06 150);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:oklch(0.4 0.13 150)">+</button>
+                  <button type="button" data-action="shoot-addon-inc" data-key="${ad.key}" style="all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;background:oklch(0.92 0 0);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:oklch(0.4 0 0)">+</button>
                 `;
                 return `
                 <div style="display:flex;align-items:center;gap:10px">
                   <div style="flex:1;min-width:0">
-                    <div style="font-size:13px;font-weight:600;color:oklch(0.25 0.02 150)">${esc(ad.label)}</div>
-                    <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">₱${ad.price.toLocaleString('en-US')} ${esc(ad.unitLabel)}</div>
+                    <div style="font-size:13px;font-weight:600;color:oklch(0.25 0 0)">${esc(ad.label)}</div>
+                    <div style="font-size:11.5px;color:oklch(0.5 0 0)">₱${ad.price.toLocaleString('en-US')} ${esc(ad.unitLabel)}</div>
                   </div>
                   ${counterControls}
                   <div style="width:70px;text-align:right;font-size:13px;font-weight:700;color:${subtotalColor}">${subtotalLabel}</div>
@@ -3832,14 +3832,14 @@ function barsSVG(r) {
             </div>
             ${hasAddons ? `
             <div style="display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border3)">
-              <div style="font-size:12.5px;color:oklch(0.5 0.015 150)">Add-ons Subtotal</div>
-              <div style="font-size:13px;font-weight:700;color:oklch(0.4 0.13 150)">${fmtMoney(addonsTotal)}</div>
+              <div style="font-size:12.5px;color:oklch(0.5 0 0)">Add-ons Subtotal</div>
+              <div style="font-size:13px;font-weight:700;color:oklch(0.4 0 0)">${fmtMoney(addonsTotal)}</div>
             </div>` : ''}
             ` : ''}
           </div>` : ''}
           ${showPaymentTerms ? `
           <div style="background:var(--card2);border:1px solid var(--border3);border-radius:12px;padding:16px">
-            <div style="font-size:12.5px;font-weight:700;color:oklch(0.25 0.02 150);margin-bottom:12px">Payment Terms</div>
+            <div style="font-size:12.5px;font-weight:700;color:oklch(0.25 0 0);margin-bottom:12px">Payment Terms</div>
             <div style="display:flex;gap:3px;height:8px;border-radius:5px;overflow:hidden;margin-bottom:12px">
               ${paymentMilestones.map(pm => `<div style="flex:${pm.weight};background:${pm.barColor};border-radius:5px"></div>`).join('')}
             </div>
@@ -3847,22 +3847,22 @@ function barsSVG(r) {
               ${paymentMilestones.map(pm => `
               <div data-action="shoot-milestone-pick" data-amount="${Math.round(pm.target)}" style="text-align:center;cursor:pointer;background:${pm.chipBg};border:1px solid ${pm.chipBorder};border-radius:9px;padding:8px 4px">
                 <div style="font-size:10.5px;font-weight:700;color:${pm.labelColor};margin-bottom:2px">${pm.shortLabel} ${pm.mark}</div>
-                <div style="font-size:12.5px;font-weight:700;color:oklch(0.25 0.02 150)">${pm.amountLabel}</div>
+                <div style="font-size:12.5px;font-weight:700;color:oklch(0.25 0 0)">${pm.amountLabel}</div>
               </div>`).join('')}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border3)">
-              <div style="font-size:12.5px;color:oklch(0.5 0.015 150)">Total (${draftGrandTotalLabel}) · Remaining Balance</div>
+              <div style="font-size:12.5px;color:oklch(0.5 0 0)">Total (${draftGrandTotalLabel}) · Remaining Balance</div>
               <div style="font-size:15px;font-weight:800;color:oklch(0.62 0.17 45)">${draftBalanceLabel}</div>
             </div>
           </div>` : ''}
           ${showSimpleTotal ? `
           <div style="background:var(--card2);border:1px solid var(--border3);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center">
             <div>
-              <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">Total Project Amount</div>
-              <div style="font-size:15px;font-weight:800;color:oklch(0.25 0.02 150)">${draftGrandTotalLabel}</div>
+              <div style="font-size:11.5px;color:oklch(0.5 0 0)">Total Project Amount</div>
+              <div style="font-size:15px;font-weight:800;color:oklch(0.25 0 0)">${draftGrandTotalLabel}</div>
             </div>
             <div style="text-align:right">
-              <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">Remaining Balance</div>
+              <div style="font-size:11.5px;color:oklch(0.5 0 0)">Remaining Balance</div>
               <div style="font-size:15px;font-weight:800;color:oklch(0.62 0.17 45)">${draftBalanceLabel}</div>
             </div>
           </div>` : ''}
@@ -3870,12 +3870,12 @@ function barsSVG(r) {
           <div class="field"><label>Script Status</label>
             <select data-bind="draft.scriptStatus">${Object.keys(SCRIPT_STATUS_META).map(v => `<option value="${v}" ${d.scriptStatus === v ? 'selected' : ''}>${v}</option>`).join('')}</select>
           </div>` : ''}
-          ${isRealEstate && !isScriptedShootType ? `<div style="background:oklch(0.92 0.06 150 / 0.4);border-radius:9px;padding:10px 12px;font-size:12.5px;color:oklch(0.4 0.13 150)">Script is provided by the client for this package tier.</div>` : ''}
+          ${isRealEstate && !isScriptedShootType ? `<div style="background:oklch(0.92 0 0 / 0.4);border-radius:9px;padding:10px 12px;font-size:12.5px;color:oklch(0.4 0 0)">Script is provided by the client for this package tier.</div>` : ''}
           <div class="field"><input type="text" value="${esc(d.notes)}" data-bind="draft.notes" placeholder="Notes (optional)"/></div>
           ${isEdit ? `
           <div style="border-top:1px solid var(--border3);margin-top:6px;padding-top:14px">
-            <button type="button" data-action="shoot-create-billing" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:11px;border-radius:10px;border:1.5px solid oklch(0.5 0.13 150);background:oklch(0.95 0.03 150);color:oklch(0.32 0.13 150);font-size:13px;font-weight:700">Create ${isForeign ? 'Invoice' : 'Statement of Account'} from this shoot</button>
-            <div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:5px;text-align:center;line-height:1.45">Pulls in the client and details — add the due date and QR in Documents.</div>
+            <button type="button" data-action="shoot-create-billing" style="all:unset;cursor:pointer;display:block;text-align:center;box-sizing:border-box;width:100%;padding:11px;border-radius:10px;border:1.5px solid oklch(0.5 0 0);background:oklch(0.95 0 0);color:oklch(0.32 0 0);font-size:13px;font-weight:700">Create ${isForeign ? 'Invoice' : 'Statement of Account'} from this shoot</button>
+            <div style="font-size:11px;color:oklch(0.5 0 0);margin-top:5px;text-align:center;line-height:1.45">Pulls in the client and details — add the due date and QR in Documents.</div>
           </div>` : ''}
         </div>
         <div class="modal-actions">
@@ -3892,9 +3892,9 @@ function barsSVG(r) {
     <div class="modal-backdrop chip" style="z-index:70">
       <div class="modal-box" style="width:340px;padding:24px">
         <div class="modal-title" style="margin-bottom:8px">Discard this shoot?</div>
-        <div style="font-size:13.5px;color:oklch(0.48 0.015 150);margin-bottom:20px;line-height:1.5">Are you sure you want to close this? Any details you've entered will be lost.</div>
+        <div style="font-size:13.5px;color:oklch(0.48 0 0);margin-bottom:20px;line-height:1.5">Are you sure you want to close this? Any details you've entered will be lost.</div>
         <div style="display:flex;gap:10px;justify-content:flex-end">
-          <button type="button" style="all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;background:var(--card2);color:oklch(0.35 0.02 150);font-weight:600;font-size:13px" data-action="shoot-confirm-close-cancel">Cancel</button>
+          <button type="button" style="all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;background:var(--card2);color:oklch(0.35 0 0);font-weight:600;font-size:13px" data-action="shoot-confirm-close-cancel">Cancel</button>
           <button type="button" style="all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;background:oklch(0.58 0.19 25);color:oklch(1 0 0);font-weight:700;font-size:13px" data-action="shoot-confirm-close-confirm">Yes, close</button>
         </div>
       </div>
@@ -3946,15 +3946,15 @@ function barsSVG(r) {
     const total = rows.reduce((a, b) => a + b.amount, 0);
     const body = rows.length ? rows.map(r => `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border2)">
-        <div style="min-width:0"><div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.label)}</div>${r.sub ? `<div style="color:oklch(0.5 0.015 150);font-size:11.5px;margin-top:2px">${esc(r.sub)}</div>` : ''}</div>
+        <div style="min-width:0"><div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.label)}</div>${r.sub ? `<div style="color:oklch(0.5 0 0);font-size:11.5px;margin-top:2px">${esc(r.sub)}</div>` : ''}</div>
         <div style="font-weight:700;font-size:13.5px;white-space:nowrap">${fmtMoney(r.amount)}</div>
-      </div>`).join('') : `<div style="padding:18px 0;color:oklch(0.55 0.015 150);font-size:13px">Nothing to show here.</div>`;
+      </div>`).join('') : `<div style="padding:18px 0;color:oklch(0.55 0 0);font-size:13px">Nothing to show here.</div>`;
     return `
     <div class="modal-backdrop chip" data-action="modal-backdrop-close" data-which="financebreakdown">
       <div class="modal-box" style="width:420px" data-stop>
         <div class="modal-head"><div class="modal-title">${esc(title)}</div><button type="button" class="modal-close" data-action="modal-close" data-which="financebreakdown">✕</button></div>
         <div style="max-height:52vh;overflow-y:auto">${body}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:2px solid var(--border3)"><div style="font-weight:700;font-size:13px;color:oklch(0.45 0.015 150)">${esc(totalLabel)}</div><div class="sg" style="font-weight:700;font-size:18px">${fmtMoney(total)}</div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:2px solid var(--border3)"><div style="font-weight:700;font-size:13px;color:oklch(0.45 0 0)">${esc(totalLabel)}</div><div class="sg" style="font-weight:700;font-size:18px">${fmtMoney(total)}</div></div>
       </div>
     </div>`;
   }
@@ -3992,8 +3992,8 @@ function barsSVG(r) {
   // prefix is 'finance' or 'expense' so the range buttons fire the right action.
   function exportRangeControls(rk, prefix) {
     const ranges = [['1m', 'Last Month'], ['3m', 'Last 3 Months'], ['6m', 'Last 6 Months'], ['1y', 'Last 1 Year'], ['thisyear', 'This Year'], ['lastyear', 'Last Year']];
-    const btn = (k, l, wide) => { const a = rk === k; return `<button type="button" data-action="${prefix}-export-range" data-range="${k}" style="all:unset;cursor:pointer;text-align:center;padding:10px 6px;border-radius:10px;font-weight:700;font-size:12px;${wide ? 'grid-column:span 3;' : ''}background:${a ? 'oklch(0.5 0.13 150 / 0.14)' : 'oklch(0.97 0.006 150)'};color:${a ? 'oklch(0.42 0.13 150)' : 'oklch(0.5 0.015 150)'};border:1px solid ${a ? 'oklch(0.45 0.14 150)' : 'oklch(0 0 0 / 0.08)'}">${l}</button>`; };
-    let html = `<div style="font-size:12px;color:oklch(0.48 0.015 150);font-weight:600;margin-bottom:8px">Time range</div>
+    const btn = (k, l, wide) => { const a = rk === k; return `<button type="button" data-action="${prefix}-export-range" data-range="${k}" style="all:unset;cursor:pointer;text-align:center;padding:10px 6px;border-radius:10px;font-weight:700;font-size:12px;${wide ? 'grid-column:span 3;' : ''}background:${a ? 'oklch(0.5 0 0 / 0.14)' : 'oklch(0.97 0 0)'};color:${a ? 'oklch(0.42 0 0)' : 'oklch(0.5 0 0)'};border:1px solid ${a ? 'oklch(0.45 0 0)' : 'oklch(0 0 0 / 0.08)'}">${l}</button>`; };
+    let html = `<div style="font-size:12px;color:oklch(0.48 0 0);font-weight:600;margin-bottom:8px">Time range</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:${rk === 'custom' ? '12px' : '18px'}">
         ${ranges.map(([k, l]) => btn(k, l, false)).join('')}
         ${btn('custom', 'Custom range', true)}
@@ -4097,7 +4097,7 @@ function barsSVG(r) {
           <button type="button" class="btn-primary" style="flex:1;justify-content:center;text-align:center" data-action="finance-export-csv">Download CSV</button>
           <button type="button" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 16px;border-radius:9px;background:oklch(0.55 0.14 235 / 0.14);color:oklch(0.42 0.13 235);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center" data-action="finance-export-pdf">Download PDF</button>
         </div>
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:12px;line-height:1.5">Income only (Full-Time + Side Hustle collected) for the selected range. Separate from expenses.</div>
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:12px;line-height:1.5">Income only (Full-Time + Side Hustle collected) for the selected range. Separate from expenses.</div>
       </div>
     </div>`;
   }
@@ -4198,7 +4198,7 @@ function barsSVG(r) {
           <button type="button" class="btn-primary" style="flex:1;justify-content:center;text-align:center" data-action="expense-export-csv">Download CSV</button>
           <button type="button" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 16px;border-radius:9px;background:oklch(0.55 0.14 235 / 0.14);color:oklch(0.42 0.13 235);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center" data-action="expense-export-pdf">Download PDF</button>
         </div>
-        <div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:12px;line-height:1.5">Expenses only, itemized with a subtotal per month, for the selected range. Separate from income.</div>
+        <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:12px;line-height:1.5">Expenses only, itemized with a subtotal per month, for the selected range. Separate from income.</div>
       </div>
     </div>`;
   }
@@ -4211,9 +4211,9 @@ function barsSVG(r) {
     <div class="modal-backdrop chip" style="z-index:70">
       <div class="modal-box" style="width:360px;padding:24px">
         <div class="modal-title" style="margin-bottom:8px">Reschedule shoot?</div>
-        <div style="font-size:13.5px;color:oklch(0.48 0.015 150);margin-bottom:20px;line-height:1.6">Move <b>${esc(d.client)}</b><br>from ${fmt(d.from)}<br>to <b>${fmt(d.to)}</b>?</div>
+        <div style="font-size:13.5px;color:oklch(0.48 0 0);margin-bottom:20px;line-height:1.6">Move <b>${esc(d.client)}</b><br>from ${fmt(d.from)}<br>to <b>${fmt(d.to)}</b>?</div>
         <div style="display:flex;gap:10px;justify-content:flex-end">
-          <button type="button" style="all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;background:var(--card2);color:oklch(0.35 0.02 150);font-weight:600;font-size:13px" data-action="reschedule-cancel">Cancel</button>
+          <button type="button" style="all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;background:var(--card2);color:oklch(0.35 0 0);font-weight:600;font-size:13px" data-action="reschedule-cancel">Cancel</button>
           <button type="button" style="all:unset;cursor:pointer;padding:9px 16px;border-radius:9px;background:linear-gradient(135deg, var(--accent1), var(--accent2));color:#fff;font-weight:700;font-size:13px" data-action="reschedule-confirm">Yes, reschedule</button>
         </div>
       </div>
@@ -4241,27 +4241,27 @@ function barsSVG(r) {
       <form class="modal-box" style="width:380px" data-stop data-action="save-shoot-payment">
         <div class="modal-head"><div class="modal-title">${esc(s.client || 'Shoot')}</div><button type="button" class="modal-close" data-action="modal-close" data-which="shootpayment">✕</button></div>
         <div class="modal-fields">
-          <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">${s.location ? esc(s.location) + ' · ' : ''}Package ${fmtMoney(pkg)} · Remaining <b>${fmtMoney(remaining)}</b></div>
+          <div style="font-size:12.5px;color:oklch(0.45 0 0)">${s.location ? esc(s.location) + ' · ' : ''}Package ${fmtMoney(pkg)} · Remaining <b>${fmtMoney(remaining)}</b></div>
           <div class="field"><label>Payment Type</label>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
-              ${SHOOT_PAY_LABELS.map(lb => { const a = (d.label || 'Payment') === lb; return `<button type="button" data-action="shoot-payment-label" data-label="${esc(lb)}" style="all:unset;cursor:pointer;padding:6px 11px;border-radius:20px;font-size:11.5px;font-weight:700;background:${a ? 'oklch(0.9 0.06 150)' : 'oklch(1 0 0)'};color:${a ? 'oklch(0.42 0.12 155)' : 'oklch(0.5 0.015 150)'};border:1px solid ${a ? 'oklch(0.45 0.14 150 / 0.4)' : 'oklch(0 0 0 / 0.08)'}">${esc(lb)}</button>`; }).join('')}
+              ${SHOOT_PAY_LABELS.map(lb => { const a = (d.label || 'Payment') === lb; return `<button type="button" data-action="shoot-payment-label" data-label="${esc(lb)}" style="all:unset;cursor:pointer;padding:6px 11px;border-radius:20px;font-size:11.5px;font-weight:700;background:${a ? 'oklch(0.9 0 0)' : 'oklch(1 0 0)'};color:${a ? 'oklch(0.42 0 0)' : 'oklch(0.5 0 0)'};border:1px solid ${a ? 'oklch(0.45 0 0 / 0.4)' : 'oklch(0 0 0 / 0.08)'}">${esc(lb)}</button>`; }).join('')}
             </div>
           </div>
           <div class="field"><label>Payment Amount (₱)</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.amount))}" data-bind="shootPaymentDraft.amount" data-fmt="money" placeholder="0" autofocus required/></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            ${quick.map(q => `<button type="button" data-action="shoot-payment-quick" data-amount="${q.amount}" data-label="${esc(q.label)}" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0.02 150)">${esc(q.label)} (${fmtMoney(q.amount)})</button>`).join('')}
-            ${remaining > 0 ? `<button type="button" data-action="shoot-payment-quick" data-amount="${remaining}" data-label="Payment" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0.02 150)">Pay remaining (${fmtMoney(remaining)})</button>` : ''}
+            ${quick.map(q => `<button type="button" data-action="shoot-payment-quick" data-amount="${q.amount}" data-label="${esc(q.label)}" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0 0)">${esc(q.label)} (${fmtMoney(q.amount)})</button>`).join('')}
+            ${remaining > 0 ? `<button type="button" data-action="shoot-payment-quick" data-amount="${remaining}" data-label="Payment" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0 0)">Pay remaining (${fmtMoney(remaining)})</button>` : ''}
           </div>
           ${dpField('Date paid', 'shootPaymentDraft.date', d.date || TODAY_STR, { align: 'left' })}
-          <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">New remaining: <strong>${fmtMoney(previewRemaining)}</strong>${previewRemaining === 0 && amt > 0 ? ' — Paid up ✓' : ''}</div>
+          <div style="font-size:12.5px;color:oklch(0.45 0 0)">New remaining: <strong>${fmtMoney(previewRemaining)}</strong>${previewRemaining === 0 && amt > 0 ? ' — Paid up ✓' : ''}</div>
           ${history.length > 0 ? `
           <div style="border-top:1px solid var(--border2);padding-top:12px">
-            <div style="font-size:11.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:8px">Payment History</div>
+            <div style="font-size:11.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:8px">Payment History</div>
             <div style="display:flex;flex-direction:column;gap:6px;max-height:170px;overflow-y:auto">
               ${history.map(h => `
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card2);border-radius:8px;padding:7px 10px">
-                  <div style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:oklch(0.9 0.06 150);color:oklch(0.42 0.12 155);white-space:nowrap">${esc(h.label || 'Payment')}</span><span style="font-size:12px;color:oklch(0.45 0.015 150)">${fmtDate(h.date)}</span></div>
-                  <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12.5px;font-weight:700">${fmtMoney(h.amount)}</span><button type="button" data-action="shoot-payment-history-delete" data-hist-id="${esc(h.id)}" style="all:unset;cursor:pointer;color:oklch(0.5 0.015 150);font-size:12px;padding:2px 4px" title="Remove this payment">✕</button></div>
+                  <div style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:oklch(0.9 0 0);color:oklch(0.42 0 0);white-space:nowrap">${esc(h.label || 'Payment')}</span><span style="font-size:12px;color:oklch(0.45 0 0)">${fmtDate(h.date)}</span></div>
+                  <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12.5px;font-weight:700">${fmtMoney(h.amount)}</span><button type="button" data-action="shoot-payment-history-delete" data-hist-id="${esc(h.id)}" style="all:unset;cursor:pointer;color:oklch(0.5 0 0);font-size:12px;padding:2px 4px" title="Remove this payment">✕</button></div>
                 </div>`).join('')}
             </div>
           </div>` : ''}
@@ -4306,22 +4306,22 @@ function barsSVG(r) {
       <form class="modal-box" style="width:360px" data-stop data-action="save-loan-payment">
         <div class="modal-head"><div class="modal-title">${esc(l.lender)}</div><button type="button" class="modal-close" data-action="modal-close" data-which="loanpayment">✕</button></div>
         <div class="modal-fields">
-          <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">Remaining balance: <strong>${fmtMoney(remaining)}</strong></div>
+          <div style="font-size:12.5px;color:oklch(0.45 0 0)">Remaining balance: <strong>${fmtMoney(remaining)}</strong></div>
           <div class="field"><label>Payment Amount (₱)</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.amount))}" data-bind="loanPaymentDraft.amount" data-fmt="money" placeholder="0" autofocus required/></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" data-action="loan-payment-quick" data-amount="${l.monthlyDue}" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0.02 150)">Monthly Due (${fmtMoney(l.monthlyDue)})</button>
-            <button type="button" data-action="loan-payment-quick" data-amount="${remaining}" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0.02 150)">Pay Off Full (${fmtMoney(remaining)})</button>
+            <button type="button" data-action="loan-payment-quick" data-amount="${l.monthlyDue}" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0 0)">Monthly Due (${fmtMoney(l.monthlyDue)})</button>
+            <button type="button" data-action="loan-payment-quick" data-amount="${remaining}" style="all:unset;cursor:pointer;padding:5px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--card2);color:oklch(0.35 0 0)">Pay Off Full (${fmtMoney(remaining)})</button>
           </div>
-          <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">New balance: <strong>${fmtMoney(previewRemaining)}</strong>${previewRemaining === 0 && amt > 0 ? ' — will be marked Paid Off ✓' : ''}</div>
+          <div style="font-size:12.5px;color:oklch(0.45 0 0)">New balance: <strong>${fmtMoney(previewRemaining)}</strong>${previewRemaining === 0 && amt > 0 ? ' — will be marked Paid Off ✓' : ''}</div>
           ${history.length > 0 ? `
           <div style="border-top:1px solid var(--border2);padding-top:12px">
-            <div style="font-size:11.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:8px">Payment History</div>
+            <div style="font-size:11.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:8px">Payment History</div>
             <div style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto">
               ${history.map(h => `
                 <div style="display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:8px;padding:7px 10px">
-                  <div style="font-size:12px;color:oklch(0.45 0.015 150)">${fmtDate(h.date)}</div>
+                  <div style="font-size:12px;color:oklch(0.45 0 0)">${fmtDate(h.date)}</div>
                   <div style="font-size:12.5px;font-weight:600">${fmtMoney(h.amount)}</div>
-                  <button type="button" data-action="loan-payment-history-delete" data-hist-id="${esc(h.id)}" style="all:unset;cursor:pointer;color:oklch(0.5 0.015 150);font-size:12px;padding:2px 4px" title="Remove this payment">✕</button>
+                  <button type="button" data-action="loan-payment-history-delete" data-hist-id="${esc(h.id)}" style="all:unset;cursor:pointer;color:oklch(0.5 0 0);font-size:12px;padding:2px 4px" title="Remove this payment">✕</button>
                 </div>`).join('')}
             </div>
           </div>` : ''}
@@ -4352,7 +4352,7 @@ function barsSVG(r) {
       <form class="modal-box" style="width:420px" data-stop data-action="save-loan">
         <div class="modal-head"><div class="modal-title">${isEdit ? 'Edit Loan' : 'Add Loan'}</div><button type="button" class="modal-close" data-action="modal-close" data-which="loan">✕</button></div>
         <div class="modal-fields">
-          <div class="field"><label>Type</label><div style="display:flex;gap:8px;margin-top:2px"><button type="button" data-action="loan-set-dir" data-dir="ko" style="flex:1;cursor:pointer;text-align:center;padding:9px 0;border-radius:10px;font-size:13px;font-weight:700;border:1px solid oklch(0 0 0 / 0.08);${!d.owedToMe ? 'background:oklch(0.93 0.06 25);color:oklch(0.45 0.16 25)' : 'background:var(--card2);color:oklch(0.5 0.015 150)'}">Utang ko</button><button type="button" data-action="loan-set-dir" data-dir="me" style="flex:1;cursor:pointer;text-align:center;padding:9px 0;border-radius:10px;font-size:13px;font-weight:700;border:1px solid oklch(0 0 0 / 0.08);${d.owedToMe ? 'background:oklch(0.9 0.07 150);color:oklch(0.42 0.13 150)' : 'background:var(--card2);color:oklch(0.5 0.015 150)'}">Utang sakin</button></div></div><div class="field"><label>Lender / Source</label><input type="text" value="${esc(d.lender)}" data-bind="loanDraft.lender" placeholder="e.g. BPI Personal Loan" required/></div>
+          <div class="field"><label>Type</label><div style="display:flex;gap:8px;margin-top:2px"><button type="button" data-action="loan-set-dir" data-dir="ko" style="flex:1;cursor:pointer;text-align:center;padding:9px 0;border-radius:10px;font-size:13px;font-weight:700;border:1px solid oklch(0 0 0 / 0.08);${!d.owedToMe ? 'background:oklch(0.93 0.06 25);color:oklch(0.45 0.16 25)' : 'background:var(--card2);color:oklch(0.5 0 0)'}">Utang ko</button><button type="button" data-action="loan-set-dir" data-dir="me" style="flex:1;cursor:pointer;text-align:center;padding:9px 0;border-radius:10px;font-size:13px;font-weight:700;border:1px solid oklch(0 0 0 / 0.08);${d.owedToMe ? 'background:oklch(0.9 0 0);color:oklch(0.42 0 0)' : 'background:var(--card2);color:oklch(0.5 0 0)'}">Utang sakin</button></div></div><div class="field"><label>Lender / Source</label><input type="text" value="${esc(d.lender)}" data-bind="loanDraft.lender" placeholder="e.g. BPI Personal Loan" required/></div>
           <div class="row-2">
             <div class="field"><label>Monthly Due (₱)</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.monthlyDue))}" data-bind="loanDraft.monthlyDue" data-fmt="money" required/></div>
             <div class="field"><label>Due Day of Month</label><input type="number" min="1" max="31" value="${esc(d.dueDay)}" data-bind="loanDraft.dueDay" placeholder="e.g. 23"/></div>
@@ -4369,13 +4369,13 @@ function barsSVG(r) {
                   <button type="button" data-action="loan-start-year-next" style="all:unset;cursor:pointer;width:24px;height:24px;border-radius:7px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px">›</button>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-                  ${LOAN_MONTH_ABBR.map((m, i) => { const mk = loanStartYear + '-' + String(i + 1).padStart(2, '0'); const sel = d.startMonth === mk; return `<div data-action="loan-start-pick" data-month="${mk}" style="text-align:center;padding:9px 0;border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:600;background:${sel ? 'oklch(0.45 0.14 150)' : 'var(--card2)'};color:${sel ? 'oklch(1 0 0)' : 'oklch(0.3 0.02 150)'}">${m}</div>`; }).join('')}
+                  ${LOAN_MONTH_ABBR.map((m, i) => { const mk = loanStartYear + '-' + String(i + 1).padStart(2, '0'); const sel = d.startMonth === mk; return `<div data-action="loan-start-pick" data-month="${mk}" style="text-align:center;padding:9px 0;border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:600;background:${sel ? 'oklch(0.45 0 0)' : 'var(--card2)'};color:${sel ? 'oklch(1 0 0)' : 'oklch(0.3 0 0)'}">${m}</div>`; }).join('')}
                 </div>
               </div>` : ''}
             </div>
           </div>
           <div class="field"><label>Balance left (₱), optional</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.remainingBalance))}" data-bind="loanDraft.remainingBalance" data-fmt="money" placeholder="Leave blank if nothing paid yet"/></div>
-          ${(loanMonthlyNum > 0 && loanTermNum > 0) ? `<div style="background:oklch(0.5 0.13 150 / 0.08);border:1px solid oklch(0.5 0.13 150 / 0.2);border-radius:10px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:oklch(0.4 0.13 150);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px">Auto computed</div><div style="font-size:14px"><b>Total loan: ${fmtMoney(loanMonthlyNum * loanTermNum)}</b> <span style="color:oklch(0.5 0.015 150)">(${formatMoneyLiveDisplay(String(d.monthlyDue))} &times; ${loanTermNum})</span></div>${loanEndLabel ? `<div style="font-size:12.5px;color:oklch(0.5 0.015 150);margin-top:2px">Ends ~${loanEndLabel}</div>` : ''}</div>` : ''}
+          ${(loanMonthlyNum > 0 && loanTermNum > 0) ? `<div style="background:oklch(0.5 0 0 / 0.08);border:1px solid oklch(0.5 0 0 / 0.2);border-radius:10px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:oklch(0.4 0 0);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:4px">Auto computed</div><div style="font-size:14px"><b>Total loan: ${fmtMoney(loanMonthlyNum * loanTermNum)}</b> <span style="color:oklch(0.5 0 0)">(${formatMoneyLiveDisplay(String(d.monthlyDue))} &times; ${loanTermNum})</span></div>${loanEndLabel ? `<div style="font-size:12.5px;color:oklch(0.5 0 0);margin-top:2px">Ends ~${loanEndLabel}</div>` : ''}</div>` : ''}
           <div class="field"><label>Status</label>
             <select data-bind="loanDraft.status">
               <option value="ongoing" ${d.status === 'ongoing' ? 'selected' : ''}>Ongoing</option>
@@ -4405,38 +4405,38 @@ function barsSVG(r) {
       <button type="button" class="btn-primary" data-action="gear-add-open">+ Add Item</button>
     </div>
 
-    <div class="card" style="margin-bottom:16px;background:linear-gradient(160deg, oklch(0.42 0.14 150), oklch(0.28 0.1 155));color:oklch(1 0 0);border:none">
+    <div class="card" style="margin-bottom:16px;background:linear-gradient(160deg, oklch(0.42 0 0), oklch(0.28 0 0));color:oklch(1 0 0);border:none">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
         <div>
-          <div style="font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:oklch(0.9 0.05 150)">${reached ? 'Status' : 'ROI Progress'}</div>
+          <div style="font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:oklch(0.9 0 0)">${reached ? 'Status' : 'ROI Progress'}</div>
           <div class="sg" style="font-size:34px;font-weight:700;margin-top:4px">${reached ? 'Fully recovered ✓' : ctx.gearRoiPercent + '% recovered'}</div>
         </div>
         <div style="text-align:right">
-          <div style="font-size:11.5px;color:oklch(0.85 0.06 150);text-transform:uppercase;letter-spacing:0.04em">Side income</div>
+          <div style="font-size:11.5px;color:oklch(0.85 0 0);text-transform:uppercase;letter-spacing:0.04em">Side income</div>
           <div class="sg" style="font-size:24px;font-weight:700;margin-top:2px">${fmtMoney(ctx.gearRoiIncome)}</div>
-          <div style="font-size:11px;color:oklch(0.85 0.06 150);margin-top:3px">shoots + other, recovering your gear</div>
+          <div style="font-size:11px;color:oklch(0.85 0 0);margin-top:3px">shoots + other, recovering your gear</div>
         </div>
       </div>
       <div style="height:12px;background:oklch(1 0 0 / 0.2);border-radius:8px;overflow:hidden;margin-top:16px">
-        <div style="height:100%;width:${ctx.gearRoiPercent}%;background:oklch(0.85 0.14 150);border-radius:8px"></div>
+        <div style="height:100%;width:${ctx.gearRoiPercent}%;background:oklch(0.85 0 0);border-radius:8px"></div>
       </div>
       <div style="display:flex;gap:30px;margin-top:14px;flex-wrap:wrap;font-size:12.5px">
-        <div><div style="color:oklch(0.85 0.06 150);text-transform:uppercase;font-size:11px;letter-spacing:0.04em">Net to recover</div><div style="font-weight:700;margin-top:2px">${fmtMoney(ctx.gearNetInvestment)}</div></div>
-        <div><div style="color:oklch(0.85 0.06 150);text-transform:uppercase;font-size:11px;letter-spacing:0.04em">${reached ? 'Surplus' : 'Remaining'}</div><div style="font-weight:700;margin-top:2px">${fmtMoney(reached ? surplus : ctx.gearRoiRemaining)}</div></div>
+        <div><div style="color:oklch(0.85 0 0);text-transform:uppercase;font-size:11px;letter-spacing:0.04em">Net to recover</div><div style="font-weight:700;margin-top:2px">${fmtMoney(ctx.gearNetInvestment)}</div></div>
+        <div><div style="color:oklch(0.85 0 0);text-transform:uppercase;font-size:11px;letter-spacing:0.04em">${reached ? 'Surplus' : 'Remaining'}</div><div style="font-weight:700;margin-top:2px">${fmtMoney(reached ? surplus : ctx.gearRoiRemaining)}</div></div>
       </div>
     </div>
 
     ${ctx.gearRoiOther > 0 ? `
     <div class="card" style="padding:14px 16px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap">
-      <div style="flex:1;min-width:150px;background:oklch(0.97 0.006 150);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase">From shoots</div><div class="sg" style="font-size:17px;font-weight:800;margin-top:3px;color:oklch(0.5 0.14 150)">${fmtMoney(ctx.gearRoiShoots)}</div></div>
-      <div style="flex:1;min-width:150px;background:oklch(0.97 0.006 150);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase">From other (rentals)</div><div class="sg" style="font-size:17px;font-weight:800;margin-top:3px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.gearRoiOther)}</div></div>
+      <div style="flex:1;min-width:150px;background:oklch(0.97 0 0);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase">From shoots</div><div class="sg" style="font-size:17px;font-weight:800;margin-top:3px;color:oklch(0.5 0 0)">${fmtMoney(ctx.gearRoiShoots)}</div></div>
+      <div style="flex:1;min-width:150px;background:oklch(0.97 0 0);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase">From other (rentals)</div><div class="sg" style="font-size:17px;font-weight:800;margin-top:3px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.gearRoiOther)}</div></div>
     </div>` : ''}
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin-bottom:24px">
-      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0.015 150);font-size:12px;font-weight:600;text-transform:uppercase">Total Invested</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px">${fmtMoney(ctx.gearTotalCost)}</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:2px">${ctx.gearItems.length} item${ctx.gearItems.length === 1 ? '' : 's'}</div></div>
-      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0.015 150);font-size:12px;font-weight:600;text-transform:uppercase">Recovered from Sales</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px;color:oklch(0.5 0.15 150)">${fmtMoney(ctx.gearSoldProceeds)}</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:2px">${ctx.gearSoldCount} sold</div></div>
-      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0.015 150);font-size:12px;font-weight:600;text-transform:uppercase">Net to Recover</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px">${fmtMoney(ctx.gearNetInvestment)}</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:2px">after sales</div></div>
-      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0.015 150);font-size:12px;font-weight:600;text-transform:uppercase">${reached ? 'Surplus' : 'Still to Recover'}</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px;color:${reached ? 'oklch(0.5 0.15 150)' : 'oklch(0.62 0.17 45)'}">${fmtMoney(reached ? surplus : ctx.gearRoiRemaining)}</div><div style="font-size:11.5px;color:oklch(0.5 0.015 150);margin-top:2px">via side income</div></div>
+      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">Total Invested</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px">${fmtMoney(ctx.gearTotalCost)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">${ctx.gearItems.length} item${ctx.gearItems.length === 1 ? '' : 's'}</div></div>
+      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">Recovered from Sales</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px;color:oklch(0.5 0 0)">${fmtMoney(ctx.gearSoldProceeds)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">${ctx.gearSoldCount} sold</div></div>
+      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">Net to Recover</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px">${fmtMoney(ctx.gearNetInvestment)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">after sales</div></div>
+      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">${reached ? 'Surplus' : 'Still to Recover'}</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px;color:${reached ? 'oklch(0.5 0 0)' : 'oklch(0.62 0.17 45)'}">${fmtMoney(reached ? surplus : ctx.gearRoiRemaining)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">via side income</div></div>
     </div>
 
     <div class="search-wrap">
@@ -4449,17 +4449,17 @@ function barsSVG(r) {
       ${ctx.gearRows.map(g => `
         <div class="t-row" style="grid-template-columns:2fr 1fr 1fr 1.3fr 96px;align-items:center">
           <div style="font-weight:600;font-size:13.5px">${esc(g.name)}</div>
-          <div style="font-size:12.5px;color:oklch(0.5 0.015 150)">${g.dateLabel}</div>
+          <div style="font-size:12.5px;color:oklch(0.5 0 0)">${g.dateLabel}</div>
           <div style="font-size:13.5px;font-weight:600">${g.costLabel}</div>
           <div>${g.sold
-            ? `<span class="badge" style="background:oklch(0.92 0.06 25);color:oklch(0.5 0.19 25)">Sold ${g.soldForLabel}</span>${g.soldName || g.soldDateLabel ? `<div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:3px">${esc(g.soldName || '')}${g.soldName && g.soldDateLabel ? ' · ' : ''}${g.soldDateLabel}</div>` : ''}`
-            : `<span class="badge" style="background:oklch(0.9 0.05 150);color:oklch(0.42 0.13 150)">Owned</span>`}</div>
+            ? `<span class="badge" style="background:oklch(0.92 0.06 25);color:oklch(0.5 0.19 25)">Sold ${g.soldForLabel}</span>${g.soldName || g.soldDateLabel ? `<div style="font-size:11px;color:oklch(0.5 0 0);margin-top:3px">${esc(g.soldName || '')}${g.soldName && g.soldDateLabel ? ' · ' : ''}${g.soldDateLabel}</div>` : ''}`
+            : `<span class="badge" style="background:oklch(0.9 0 0);color:oklch(0.42 0 0)">Owned</span>`}</div>
           <div style="display:flex;gap:6px;justify-content:flex-end">
-            <button type="button" data-action="gear-edit" data-id="${esc(g.id)}" title="Edit" style="all:unset;cursor:pointer;color:oklch(0.45 0.14 150);font-size:18px;padding:8px 9px;border-radius:9px">✎</button>
+            <button type="button" data-action="gear-edit" data-id="${esc(g.id)}" title="Edit" style="all:unset;cursor:pointer;color:oklch(0.45 0 0);font-size:18px;padding:8px 9px;border-radius:9px">✎</button>
             <button type="button" data-action="gear-delete" data-id="${esc(g.id)}" title="Delete" style="all:unset;cursor:pointer;color:oklch(0.58 0.19 25);font-size:18px;padding:8px 9px;border-radius:9px">✕</button>
           </div>
         </div>`).join('')}
-      ${ctx.gearRows.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0.015 150);font-size:13px">${ctx.gearItems.length ? 'No gear matches your search.' : 'No items yet. Tap "+ Add Item" to start.'}</div>` : ''}
+      ${ctx.gearRows.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0 0);font-size:13px">${ctx.gearItems.length ? 'No gear matches your search.' : 'No items yet. Tap "+ Add Item" to start.'}</div>` : ''}
     </div>`;
   }
 
@@ -4491,7 +4491,7 @@ function barsSVG(r) {
               <div class="field"><label>Sold For (₱)</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.soldFor))}" data-bind="gearDraft.soldFor" data-fmt="money" placeholder="0"/></div>
               ${dpField('Date Sold', 'gearDraft.soldDate', d.soldDate || '', { align: 'right', future: true })}
             </div>
-            <div style="font-size:11.5px;color:oklch(0.5 0.015 150)">Money from the sale is subtracted from the amount you need to recover.</div>
+            <div style="font-size:11.5px;color:oklch(0.5 0 0)">Money from the sale is subtracted from the amount you need to recover.</div>
           </div>` : ''}
         </div>
         <div class="modal-actions">
@@ -4517,15 +4517,15 @@ function barsSVG(r) {
         <div class="modal-fields">
           <div class="field"><label>Goal Name</label><input type="text" value="${esc(d.name)}" data-bind="goalDraft.name" placeholder="e.g. Car Fund" required/></div>
           <div style="display:flex;gap:8px">
-            <button type="button" data-action="goal-currency-pick" data-currency="PHP" style="all:unset;cursor:pointer;padding:6px 14px;border-radius:8px;font-size:12.5px;font-weight:700;background:${!isUSD ? 'oklch(0.45 0.14 150)' : 'oklch(0.91 0.012 150)'};color:${!isUSD ? 'oklch(1 0 0)' : 'oklch(0.4 0.02 150)'}">₱ PHP</button>
-            <button type="button" data-action="goal-currency-pick" data-currency="USD" style="all:unset;cursor:pointer;padding:6px 14px;border-radius:8px;font-size:12.5px;font-weight:700;background:${isUSD ? 'oklch(0.45 0.14 150)' : 'oklch(0.91 0.012 150)'};color:${isUSD ? 'oklch(1 0 0)' : 'oklch(0.4 0.02 150)'}">$ USD</button>
+            <button type="button" data-action="goal-currency-pick" data-currency="PHP" style="all:unset;cursor:pointer;padding:6px 14px;border-radius:8px;font-size:12.5px;font-weight:700;background:${!isUSD ? 'oklch(0.45 0 0)' : 'oklch(0.91 0 0)'};color:${!isUSD ? 'oklch(1 0 0)' : 'oklch(0.4 0 0)'}">₱ PHP</button>
+            <button type="button" data-action="goal-currency-pick" data-currency="USD" style="all:unset;cursor:pointer;padding:6px 14px;border-radius:8px;font-size:12.5px;font-weight:700;background:${isUSD ? 'oklch(0.45 0 0)' : 'oklch(0.91 0 0)'};color:${isUSD ? 'oklch(1 0 0)' : 'oklch(0.4 0 0)'}">$ USD</button>
           </div>
           <div class="row-2">
             <div class="field"><label>Target Amount (${currencySymbol})</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.target))}" data-bind="goalDraft.target" data-fmt="money"/>
-              ${isUSD ? `<div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">≈ ${targetPhpPreview}</div>` : ''}
+              ${isUSD ? `<div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">≈ ${targetPhpPreview}</div>` : ''}
             </div>
             <div class="field"><label>Current Amount (${currencySymbol})</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.current))}" data-bind="goalDraft.current" data-fmt="money"/>
-              ${isUSD ? `<div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:4px">≈ ${currentPhpPreview}</div>` : ''}
+              ${isUSD ? `<div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">≈ ${currentPhpPreview}</div>` : ''}
             </div>
           </div>
         </div>
@@ -4554,28 +4554,28 @@ function barsSVG(r) {
       <form class="modal-box" style="width:360px" data-stop data-action="save-goal-fund">
         <div class="modal-head"><div class="modal-title">${esc(g.name)}</div><button type="button" class="modal-close" data-action="modal-close" data-which="goalfund">✕</button></div>
         <div class="modal-fields">
-          <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">Currently saved: <strong>${currencySymbol}${displayCurrent.toLocaleString('en-US')}</strong></div>
+          <div style="font-size:12.5px;color:oklch(0.45 0 0)">Currently saved: <strong>${currencySymbol}${displayCurrent.toLocaleString('en-US')}</strong></div>
           <div style="display:flex;gap:8px">
-            <button type="button" data-action="goal-fund-mode" data-mode="deposit" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border-radius:8px;font-size:12.5px;font-weight:700;background:${mode === 'deposit' ? 'oklch(0.45 0.14 150)' : 'oklch(0.91 0.012 150)'};color:${mode === 'deposit' ? 'oklch(1 0 0)' : 'oklch(0.4 0.02 150)'}">Deposit</button>
-            <button type="button" data-action="goal-fund-mode" data-mode="withdraw" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border-radius:8px;font-size:12.5px;font-weight:700;background:${mode === 'withdraw' ? 'oklch(0.58 0.19 25)' : 'oklch(0.91 0.012 150)'};color:${mode === 'withdraw' ? 'oklch(1 0 0)' : 'oklch(0.4 0.02 150)'}">Withdraw</button>
+            <button type="button" data-action="goal-fund-mode" data-mode="deposit" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border-radius:8px;font-size:12.5px;font-weight:700;background:${mode === 'deposit' ? 'oklch(0.45 0 0)' : 'oklch(0.91 0 0)'};color:${mode === 'deposit' ? 'oklch(1 0 0)' : 'oklch(0.4 0 0)'}">Deposit</button>
+            <button type="button" data-action="goal-fund-mode" data-mode="withdraw" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:8px;border-radius:8px;font-size:12.5px;font-weight:700;background:${mode === 'withdraw' ? 'oklch(0.58 0.19 25)' : 'oklch(0.91 0 0)'};color:${mode === 'withdraw' ? 'oklch(1 0 0)' : 'oklch(0.4 0 0)'}">Withdraw</button>
           </div>
           <div class="field"><label>Amount (${currencySymbol})</label><input type="text" inputmode="decimal" value="${esc(formatMoneyLiveDisplay(d.amount))}" data-bind="goalFundDraft.amount" data-fmt="money" placeholder="0" autofocus required/></div>
           ${mode === 'withdraw' ? `<div class="field"><label>Reason for Withdrawal</label><input type="text" value="${esc(d.reason)}" data-bind="goalFundDraft.reason" placeholder="e.g. Emergency repair, bills, etc." required/></div>` : ''}
-          <div style="font-size:12.5px;color:oklch(0.45 0.015 150)">New total: <strong>${currencySymbol}${previewCurrent.toLocaleString('en-US')}</strong></div>
+          <div style="font-size:12.5px;color:oklch(0.45 0 0)">New total: <strong>${currencySymbol}${previewCurrent.toLocaleString('en-US')}</strong></div>
           ${history.length > 0 ? `
           <div style="border-top:1px solid var(--border2);padding-top:12px">
-            <div style="font-size:11.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:8px">Contribution History</div>
+            <div style="font-size:11.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:8px">Contribution History</div>
             <div style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto">
               ${history.map(h => `
                 <div style="background:var(--card2);border-radius:8px;padding:7px 10px">
                   <div style="display:flex;align-items:center;justify-content:space-between">
-                    <div style="font-size:12px;color:oklch(0.45 0.015 150)">${fmtDate(h.date)}</div>
+                    <div style="font-size:12px;color:oklch(0.45 0 0)">${fmtDate(h.date)}</div>
                     <div style="display:flex;align-items:center;gap:8px">
                       <div style="font-size:12.5px;font-weight:600;color:${h.mode === 'withdraw' ? 'oklch(0.58 0.19 25)' : 'inherit'}">${h.mode === 'withdraw' ? '−' : '+'}${currencySymbol}${(Number(h.amount) || 0).toLocaleString('en-US')}</div>
-                      <button type="button" data-action="goal-fund-history-delete" data-hist-id="${esc(h.id)}" style="all:unset;cursor:pointer;color:oklch(0.5 0.015 150);font-size:12px;padding:2px 4px" title="Remove this entry">✕</button>
+                      <button type="button" data-action="goal-fund-history-delete" data-hist-id="${esc(h.id)}" style="all:unset;cursor:pointer;color:oklch(0.5 0 0);font-size:12px;padding:2px 4px" title="Remove this entry">✕</button>
                     </div>
                   </div>
-                  ${h.mode === 'withdraw' && h.reason ? `<div style="font-size:11px;color:oklch(0.5 0.015 150);margin-top:2px">${esc(h.reason)}</div>` : ''}
+                  ${h.mode === 'withdraw' && h.reason ? `<div style="font-size:11px;color:oklch(0.5 0 0);margin-top:2px">${esc(h.reason)}</div>` : ''}
                 </div>`).join('')}
             </div>
           </div>` : ''}
@@ -4628,9 +4628,9 @@ function barsSVG(r) {
           ${(data ? data.items : []).map(it => `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid oklch(0 0 0 / 0.06)">
               <span style="font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(it.primary)}</span>
-              <span style="font-size:12px;color:oklch(0.48 0.015 150);flex:none">${esc(it.secondary)}</span>
+              <span style="font-size:12px;color:oklch(0.48 0 0);flex:none">${esc(it.secondary)}</span>
             </div>`).join('')}
-          ${(!data || data.items.length === 0) ? `<div style="color:oklch(0.55 0.015 150);font-size:13px;padding:6px 4px">Nothing here yet.</div>` : ''}
+          ${(!data || data.items.length === 0) ? `<div style="color:oklch(0.55 0 0);font-size:13px;padding:6px 4px">Nothing here yet.</div>` : ''}
         </div>
       </div>
     </div>`;
@@ -5422,19 +5422,19 @@ function barsSVG(r) {
     <div class="modal-backdrop chip" data-action="modal-backdrop-close" data-which="expcat">
       <form class="modal-box" style="width:340px" data-stop>
         <div class="modal-head"><div class="modal-title">Move to…</div><button type="button" class="modal-close" data-action="modal-close" data-which="expcat">✕</button></div>
-        <div style="font-size:12.5px;color:oklch(0.45 0.015 150);margin-bottom:4px">${esc(e.description || 'Untitled')} · <strong>${fmtMoney(e.amount)}</strong></div>
-        <div style="font-size:11px;color:oklch(0.55 0.015 150);margin-bottom:14px">The app will remember this for future "${esc(expenseRuleKey(e.description || ''))}" entries.</div>
+        <div style="font-size:12.5px;color:oklch(0.45 0 0);margin-bottom:4px">${esc(e.description || 'Untitled')} · <strong>${fmtMoney(e.amount)}</strong></div>
+        <div style="font-size:11px;color:oklch(0.55 0 0);margin-bottom:14px">The app will remember this for future "${esc(expenseRuleKey(e.description || ''))}" entries.</div>
         <div style="display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto">
-          ${allCats.map(cat => { const on = cat === current; const isCustom = !EXPENSE_CATEGORIES.includes(cat); return `<button type="button" data-action="exp-cat-set" data-id="${esc(e.id)}" data-cat="${esc(cat)}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:${on ? '700' : '500'};background:${on ? 'oklch(0.92 0.05 150)' : 'var(--card2)'};color:${on ? 'oklch(0.4 0.13 150)' : 'oklch(0.3 0.02 150)'};border:1px solid ${on ? 'oklch(0.45 0.14 150)' : 'transparent'}">${esc(cat)}${isCustom ? ' <span style="font-size:9px;color:oklch(0.55 0.015 150);font-weight:600">custom</span>' : ''}${on ? ' ✓' : ''}</button>`; }).join('')}
+          ${allCats.map(cat => { const on = cat === current; const isCustom = !EXPENSE_CATEGORIES.includes(cat); return `<button type="button" data-action="exp-cat-set" data-id="${esc(e.id)}" data-cat="${esc(cat)}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:${on ? '700' : '500'};background:${on ? 'oklch(0.92 0 0)' : 'var(--card2)'};color:${on ? 'oklch(0.4 0 0)' : 'oklch(0.3 0 0)'};border:1px solid ${on ? 'oklch(0.45 0 0)' : 'transparent'}">${esc(cat)}${isCustom ? ' <span style="font-size:9px;color:oklch(0.55 0 0);font-weight:600">custom</span>' : ''}${on ? ' ✓' : ''}</button>`; }).join('')}
         </div>
         <div style="margin-top:12px;border-top:1px solid var(--border2);padding-top:12px">
-          <div style="font-size:10.5px;font-weight:700;color:oklch(0.5 0.015 150);text-transform:uppercase;margin-bottom:6px">Or create a new one</div>
+          <div style="font-size:10.5px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase;margin-bottom:6px">Or create a new one</div>
           <div style="display:flex;gap:8px">
             <input type="text" value="${esc(state.expNewCatDraft || '')}" data-bind="expNewCatDraft" placeholder="e.g. Talent Fees" style="flex:1;min-width:0;box-sizing:border-box;background:var(--card);border:1px solid var(--border3);border-radius:9px;padding:9px 11px;color:inherit;font-size:13px;font-family:inherit"/>
-            <button type="button" data-action="exp-cat-set-new" data-id="${esc(e.id)}" style="all:unset;cursor:pointer;flex:none;padding:9px 15px;border-radius:9px;font-size:12.5px;font-weight:700;background:oklch(0.45 0.14 150);color:oklch(1 0 0)">Add</button>
+            <button type="button" data-action="exp-cat-set-new" data-id="${esc(e.id)}" style="all:unset;cursor:pointer;flex:none;padding:9px 15px;border-radius:9px;font-size:12.5px;font-weight:700;background:oklch(0.45 0 0);color:oklch(1 0 0)">Add</button>
           </div>
         </div>
-        ${e.category ? `<button type="button" data-action="exp-cat-clear" data-id="${esc(e.id)}" style="all:unset;cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;margin-top:12px;padding:9px;font-size:12px;font-weight:600;color:oklch(0.55 0.015 150)">↺ Reset to automatic</button>` : ''}
+        ${e.category ? `<button type="button" data-action="exp-cat-clear" data-id="${esc(e.id)}" style="all:unset;cursor:pointer;display:block;text-align:center;width:100%;box-sizing:border-box;margin-top:12px;padding:9px;font-size:12px;font-weight:600;color:oklch(0.55 0 0)">↺ Reset to automatic</button>` : ''}
       </form>
     </div>`;
   }
