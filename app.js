@@ -8,15 +8,15 @@
   const STATUS_META = [
     { value: 'tentative', label: 'Tentative',  color: 'oklch(0.6 0 0)',   progress: 5 },
     { value: 'idea',      label: 'Booked',     color: 'oklch(0.48 0 0)', progress: 15 },
-    { value: 'resched',   label: 'Resched',    color: 'oklch(0.62 0.17 45)',   progress: 15 },
+    { value: 'resched',   label: 'Resched',    color: 'oklch(0.62 0 0)',   progress: 15 },
     { value: 'shot',      label: 'Editing',    color: 'oklch(0.55 0 0)',  progress: 55 },
-    { value: 'approval',  label: 'For Approval', color: 'oklch(0.62 0.16 70)', progress: 80 },
+    { value: 'approval',  label: 'For Approval', color: 'oklch(0.62 0 0)', progress: 80 },
     { value: 'posted',    label: 'Completed',  color: 'oklch(0.45 0 0)',  progress: 100 },
   ];
   const SCRIPT_STATUS_META = {
     'Not Started': { color: 'oklch(0.48 0 0)', bg: 'oklch(0.48 0 0 / 0.14)' },
-    'Drafting':    { color: 'oklch(0.5 0.16 240)',   bg: 'oklch(0.55 0.15 240 / 0.16)' },
-    'In Review':   { color: 'oklch(0.58 0.16 80)',   bg: 'oklch(0.62 0.15 80 / 0.16)' },
+    'Drafting':    { color: 'oklch(0.5 0 0)',   bg: 'oklch(0.55 0 0 / 0.16)' },
+    'In Review':   { color: 'oklch(0.58 0 0)',   bg: 'oklch(0.62 0 0 / 0.16)' },
     'Final':       { color: 'oklch(0.55 0 0)',  bg: 'oklch(0.55 0 0 / 0.16)' },
   };
   const PACKAGE_TIERS = [
@@ -66,8 +66,8 @@
   const LEAD_STATUS_LABELS = { Client: 'Completed' };
   function leadStatusLabel(v) { return LEAD_STATUS_LABELS[v] || v; }
   const LEAD_STATUS_META = {
-    'New Lead':      { color: 'oklch(0.5 0.16 235)',  bg: 'oklch(0.55 0.15 235 / 0.16)' },
-    'Contacted':     { color: 'oklch(0.58 0.16 80)',  bg: 'oklch(0.62 0.15 80 / 0.16)' },
+    'New Lead':      { color: 'oklch(0.5 0 0)',  bg: 'oklch(0.55 0 0 / 0.16)' },
+    'Contacted':     { color: 'oklch(0.58 0 0)',  bg: 'oklch(0.62 0 0 / 0.16)' },
     'Proposal Sent': { color: 'oklch(0.55 0 0)', bg: 'oklch(0.55 0 0 / 0.16)' },
     'Booked':        { color: 'oklch(0.55 0 0)', bg: 'oklch(0.55 0 0 / 0.16)' },
     'Client':        { color: 'oklch(0.45 0 0)', bg: 'oklch(0.5 0 0 / 0.14)' },
@@ -241,7 +241,7 @@
     if (days < 0) return { label: `${Math.abs(days)}d overdue`, color: 'oklch(0.58 0.19 25)' };
     if (days === 0) return { label: 'Today', color: 'oklch(0.58 0.19 25)' };
     if (days <= 3) return { label: `${days}d left`, color: 'oklch(0.58 0.19 25)' };
-    if (days <= 7) return { label: `${days}d left`, color: 'oklch(0.58 0.16 80)' };
+    if (days <= 7) return { label: `${days}d left`, color: 'oklch(0.58 0 0)' };
     return { label: `${days}d left`, color: 'oklch(0.48 0 0)' };
   }
   function ordinal(n) {
@@ -506,7 +506,7 @@
     if (!t) {
       t = document.createElement('div');
       t.id = 'viewer-toast';
-      t.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;background:oklch(0.42 0.11 255);color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:11px 18px;border-radius:999px;box-shadow:0 6px 20px oklch(0 0 0 / 0.18);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw';
+      t.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;background:oklch(0.42 0 0);color:#fff;font:600 13px Inter,system-ui,sans-serif;padding:11px 18px;border-radius:999px;box-shadow:0 6px 20px oklch(0 0 0 / 0.18);opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw';
       document.body.appendChild(t);
     }
     t.textContent = 'View only. Changes are turned off';
@@ -1267,7 +1267,7 @@
     const pkg = Number(sh.package) || 0;
     const paidAmt = Number(sh.paid) || 0;
     const dl = (status === 'posted' || status === 'approval')
-      ? (paidAmt < pkg ? { label: 'Delivered, unpaid', color: 'oklch(0.62 0.17 45)' } : { label: 'Delivered', color: 'oklch(0.45 0 0)' })
+      ? (paidAmt < pkg ? { label: 'Delivered, unpaid', color: 'oklch(0.62 0 0)' } : { label: 'Delivered', color: 'oklch(0.45 0 0)' })
       : status === 'tentative' ? { label: 'Not confirmed', color: 'oklch(0.5 0 0)' }
       : daysLeftLabelAndColor(days);
     const balance = pkg - paidAmt;
@@ -1293,7 +1293,7 @@
       daysLeftLabel: dl.label, daysLeftColor: dl.color,
       packageLabel: fmtMoney(sh.package), paidLabel: fmtMoney(sh.paid),
       balanceLabel: balance > 0 ? fmtMoney(balance) : 'Paid up',
-      balanceColor: balance > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)',
+      balanceColor: balance > 0 ? 'oklch(0.62 0 0)' : 'oklch(0.5 0 0)',
     };
   }
 
@@ -1739,11 +1739,11 @@ function barsSVG(r) {
         startBadgeLabel: startLabel ? `Starts ${startLabel}` : 'Not started yet',
         monthPayShowDue: !paidThisMonth && nearDue,
         monthPayLabel: paidThisMonth ? 'Paid this month ✓' : (nearDue ? 'Not paid yet' : (dueDays !== null ? `Due in ${dueDays}d` : 'Not paid yet this month')),
-        monthPayColor: paidThisMonth ? 'oklch(0.42 0 0)' : (nearDue ? 'oklch(0.5 0.17 55)' : 'oklch(0.45 0 0)'),
-        monthPayBg: paidThisMonth ? 'oklch(0.75 0 0 / 0.16)' : (nearDue ? 'oklch(0.82 0.15 65 / 0.18)' : 'oklch(0.9 0 0)'),
+        monthPayColor: paidThisMonth ? 'oklch(0.42 0 0)' : (nearDue ? 'oklch(0.5 0 0)' : 'oklch(0.45 0 0)'),
+        monthPayBg: paidThisMonth ? 'oklch(0.75 0 0 / 0.16)' : (nearDue ? 'oklch(0.82 0 0 / 0.18)' : 'oklch(0.9 0 0)'),
         statusLabel: isPaid ? 'Paid Off' : (isUpcoming ? 'Upcoming' : 'Ongoing'), owedTag: l.owedToMe ? '<div style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:oklch(0.42 0 0);background:oklch(0.9 0 0);border-radius:999px;padding:3px 9px;margin-bottom:8px">\u2193 Utang sakin</div>' : '',
-        statusColor: isPaid ? 'oklch(0.5 0 0)' : (isUpcoming ? 'oklch(0.48 0.14 245)' : 'oklch(0.58 0.16 80)'),
-        statusBg: isPaid ? 'oklch(0.75 0 0 / 0.16)' : (isUpcoming ? 'oklch(0.68 0.11 245 / 0.16)' : 'oklch(0.78 0.14 80 / 0.16)'),
+        statusColor: isPaid ? 'oklch(0.5 0 0)' : (isUpcoming ? 'oklch(0.48 0 0)' : 'oklch(0.58 0 0)'),
+        statusBg: isPaid ? 'oklch(0.75 0 0 / 0.16)' : (isUpcoming ? 'oklch(0.68 0 0 / 0.16)' : 'oklch(0.78 0 0 / 0.16)'),
         amountLabel: fmtMoney(l.amount), remainingLabel: fmtMoney(l.remainingBalance), monthlyDueLabel: fmtMoney(l.monthlyDue),
         dueLabel: dueDay ? `Due every ${ordinal(dueDay)} of the month` : 'No active due date',
         showDueBadge: !!dueBadge, dueBadgeLabel: dueBadge ? dueBadge.label : '', dueBadgeColor: dueBadge ? dueBadge.color : '',
@@ -1771,7 +1771,7 @@ function barsSVG(r) {
     let analysisText, analysisColor;
     if (todayTotal > avgDaily * 1.3) {
       analysisText = `You're spending more today (${fmtMoney(todayTotal)}) compared to your average of ${fmtMoney(Math.round(avgDaily))}/day this month.`;
-      analysisColor = 'oklch(0.62 0.17 45)';
+      analysisColor = 'oklch(0.62 0 0)';
     } else if (todayTotal > 0 && todayTotal < avgDaily * 0.7) {
       analysisText = `You're spending less today — only ${fmtMoney(todayTotal)} compared to your average of ${fmtMoney(Math.round(avgDaily))}/day.`;
       analysisColor = 'oklch(0.5 0 0)';
@@ -2313,19 +2313,19 @@ function barsSVG(r) {
     </div>
 
     ${ctx.showBackupReminder ? `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:oklch(0.96 0.05 85);border:1px solid oklch(0.8 0.12 85);border-radius:14px;padding:14px 18px;margin-bottom:16px">
-      <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:oklch(0.4 0.05 70)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:oklch(0.96 0 0);border:1px solid oklch(0.8 0 0);border-radius:14px;padding:14px 18px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:10px;font-size:13.5px;color:oklch(0.4 0 0)">
         <span style="font-size:18px">💾</span>
         <span><strong>Backup reminder.</strong> ${esc(ctx.backupReminderLabel)} Mag-download ng kopya para sigurado.</span>
       </div>
       <div style="display:flex;gap:8px">
         <button type="button" data-action="backup-download" class="btn-primary" style="padding:9px 14px">Download backup</button>
-        <button type="button" data-action="backup-remind-later" style="all:unset;cursor:pointer;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;color:oklch(0.45 0.03 70)">Later</button>
+        <button type="button" data-action="backup-remind-later" style="all:unset;cursor:pointer;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;color:oklch(0.45 0 0)">Later</button>
       </div>
     </div>` : ''}
 
     ${ctx.loansDueSoon.length ? `
-    <div class="card" style="margin-bottom:16px;border:1px solid oklch(0.8 0.14 45 / 0.5)">
+    <div class="card" style="margin-bottom:16px;border:1px solid oklch(0.8 0 0 / 0.5)">
       <div class="card-title" style="display:flex;align-items:center;gap:8px">🔔 Loan Payments Due Soon</div>
       <div style="display:flex;flex-direction:column;gap:10px">
         ${ctx.loansDueSoon.map(l => `
@@ -2620,7 +2620,7 @@ function barsSVG(r) {
     const sideHustle = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px">
         <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="sidehustle" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Collected ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.5 0 0)">${fmtMoney(ctx.monthSideHustleCollected)}</div></div>
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.monthOutstanding)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.62 0 0)">${fmtMoney(ctx.monthOutstanding)}</div></div>
         <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="package" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Total Package Value ›</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.monthTotalPackage)}</div></div>
       </div>
       <div class="table-wrap">
@@ -2654,7 +2654,7 @@ function barsSVG(r) {
               <button type="button" data-action="shoot-payment-open" data-id="${esc(s.id)}" style="all:unset;cursor:pointer;font-size:10.5px;font-weight:700;color:oklch(0.45 0 0);margin-top:2px;width:fit-content">+ Log payment</button>
             </div>
             <div style="cursor:pointer" data-action="shoot-edit" data-id="${esc(s.id)}"><div style="font-size:13.5px;font-weight:600">${fmtMoney(pkg)}</div><div style="color:oklch(0.5 0 0);font-size:11px;margin-top:2px">${s.packageTierLabel}</div></div>
-            <div style="font-size:13.5px;font-weight:700;color:${bal > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)'}">${bal > 0 ? fmtMoney(bal) : 'Paid up'}</div>
+            <div style="font-size:13.5px;font-weight:700;color:${bal > 0 ? 'oklch(0.62 0 0)' : 'oklch(0.5 0 0)'}">${bal > 0 ? fmtMoney(bal) : 'Paid up'}</div>
           </div>`;
         }).join('')}
         ${ctx.monthShoots.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0 0);font-size:13px">No shoots or payments in ${esc(ctx.financeMonthLabel)}.</div>` : ''}
@@ -2744,9 +2744,9 @@ function barsSVG(r) {
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px">
         <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="fulltime" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Full-Time ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px">${fmtMoney(ctx.ftMonthTotal)}</div></div>
         <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="sidehustle" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Side Hustle Collected ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px">${fmtMoney(ctx.monthSideHustleCollected)}</div></div>
-        ${ctx.totalOther > 0 ? `<div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Other Income</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.otherMonthTotal)}</div></div>` : ''}
+        ${ctx.totalOther > 0 ? `<div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Other Income</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.55 0 0)">${fmtMoney(ctx.otherMonthTotal)}</div></div>` : ''}
         <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="combined" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Combined Income ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.55 0 0)">${fmtMoney(ctx.monthCombinedTotal)}</div></div>
-        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.monthOutstanding)}</div></div>
+        <div class="card" style="padding:20px;cursor:pointer" data-action="finance-breakdown" data-key="remaining" title="Tap to see breakdown"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Remaining Balance ›</div><div class="sg" style="font-size:24px;font-weight:700;margin-top:8px;color:oklch(0.62 0 0)">${fmtMoney(ctx.monthOutstanding)}</div></div>
       </div>
       <div class="card" style="margin-bottom:24px">
         <div class="card-title">Income Split</div>
@@ -2764,7 +2764,7 @@ function barsSVG(r) {
         ${combinedRows.map(r => `
           <div class="t-row" style="grid-template-columns:1fr 1.4fr 2fr 1fr">
             <div style="font-size:12.5px;color:oklch(0.45 0 0)">${r.dateLabel}</div>
-            <div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;padding:3px 9px;border-radius:20px;background:${r.source === 'Full-Time' ? 'oklch(0.92 0 0)' : r.source === 'Other' ? 'oklch(0.92 0.06 70)' : 'oklch(0.92 0 0)'};color:${r.source === 'Full-Time' ? 'oklch(0.4 0 0)' : r.source === 'Other' ? 'oklch(0.45 0.13 70)' : 'oklch(0.4 0 0)'}">${r.source}</span></div>
+            <div><span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;padding:3px 9px;border-radius:20px;background:${r.source === 'Full-Time' ? 'oklch(0.92 0 0)' : r.source === 'Other' ? 'oklch(0.92 0 0)' : 'oklch(0.92 0 0)'};color:${r.source === 'Full-Time' ? 'oklch(0.4 0 0)' : r.source === 'Other' ? 'oklch(0.45 0 0)' : 'oklch(0.4 0 0)'}">${r.source}</span></div>
             <div style="font-size:13.5px;font-weight:600">${esc(r.label)}</div>
             <div style="font-size:13.5px;font-weight:600">${r.amountLabel}</div>
           </div>`).join('')}
@@ -2773,7 +2773,7 @@ function barsSVG(r) {
 
     const other = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px">
-        <div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">This Month</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.otherMonthTotal)}</div><div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:3px">${esc(ctx.financeMonthLabel)}</div></div>
+        <div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">This Month</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px;color:oklch(0.55 0 0)">${fmtMoney(ctx.otherMonthTotal)}</div><div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:3px">${esc(ctx.financeMonthLabel)}</div></div>
         <div class="card" style="padding:20px"><div style="color:oklch(0.45 0 0);font-size:12.5px;font-weight:600;text-transform:uppercase">Total — All Time</div><div class="sg" style="font-size:26px;font-weight:700;margin-top:8px">${fmtMoney(ctx.totalOther)}</div><div style="font-size:11.5px;color:oklch(0.55 0 0);margin-top:3px">All other income ever logged</div></div>
       </div>
       <div class="card" style="margin-bottom:24px">
@@ -2790,9 +2790,9 @@ function barsSVG(r) {
         <div class="t-head" style="grid-template-columns:2fr 1fr 1fr 32px"><div>Source</div><div>Date</div><div>Amount</div><div></div></div>
         ${ctx.otherMonthRows.map(o => `
           <div class="t-row" style="grid-template-columns:2fr 1fr 1fr 32px">
-            <div style="font-weight:600;font-size:14px">${esc(o.source || 'Other Income')}${o.via === 'telegram' ? ` <span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 6px;border-radius:5px;background:oklch(0.92 0.04 235);color:oklch(0.45 0.13 235);vertical-align:middle">Telegram</span>` : ''}</div>
+            <div style="font-weight:600;font-size:14px">${esc(o.source || 'Other Income')}${o.via === 'telegram' ? ` <span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 6px;border-radius:5px;background:oklch(0.92 0 0);color:oklch(0.45 0 0);vertical-align:middle">Telegram</span>` : ''}</div>
             <div style="font-size:12.5px;color:oklch(0.45 0 0)">${o.dateLabel}</div>
-            <div style="font-size:13.5px;font-weight:600;color:oklch(0.55 0.14 70)">${o.amountLabel}</div>
+            <div style="font-size:13.5px;font-weight:600;color:oklch(0.55 0 0)">${o.amountLabel}</div>
             <button type="button" style="all:unset;cursor:pointer;color:oklch(0.48 0 0);font-size:14px;text-align:right" data-action="other-delete" data-id="${esc(o.id)}" title="Delete">✕</button>
           </div>`).join('')}
         ${ctx.otherMonthRows.length === 0 ? `<div style="padding:20px;color:oklch(0.55 0 0);font-size:13px">No other income for ${esc(ctx.financeMonthLabel)}.</div>` : ''}
@@ -3045,7 +3045,7 @@ function barsSVG(r) {
             <div style="height:100%;width:${l.paidPercent}%;background:linear-gradient(90deg, oklch(0.5 0 0), oklch(0.42 0 0));border-radius:5px"></div>
           </div>
           ${l.monthsLeftLabel ? `<div style="font-size:11.5px;color:oklch(0.5 0 0);margin-bottom:${l.showMonthPay ? '10px' : '18px'}">${l.monthsLeftLabel}</div>` : `<div style="margin-bottom:${l.showMonthPay ? '4px' : '18px'}"></div>`}
-          ${l.isUpcoming ? `<div style="margin-bottom:16px"><span style="display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:oklch(0.68 0.11 245 / 0.16);color:oklch(0.45 0.14 245)">${esc(l.startBadgeLabel)}</span></div>` : (l.showMonthPay ? `<div style="margin-bottom:16px"><span style="display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:${l.monthPayBg};color:${l.monthPayColor}">${l.monthPayLabel}${l.monthPayShowDue && l.showDueBadge ? ` · ${l.dueBadgeLabel}` : ''}</span></div>` : '')}
+          ${l.isUpcoming ? `<div style="margin-bottom:16px"><span style="display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:oklch(0.68 0 0 / 0.16);color:oklch(0.45 0 0)">${esc(l.startBadgeLabel)}</span></div>` : (l.showMonthPay ? `<div style="margin-bottom:16px"><span style="display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px;background:${l.monthPayBg};color:${l.monthPayColor}">${l.monthPayLabel}${l.monthPayShowDue && l.showDueBadge ? ` · ${l.dueBadgeLabel}` : ''}</span></div>` : '')}
           <div style="display:flex;justify-content:space-between;align-items:center">
             <div style="font-size:13.5px;color:oklch(0.45 0 0)">Monthly due: <span style="color:oklch(0.2 0 0);font-weight:700">${l.monthlyDueLabel}</span></div>
             ${l.showDueBadge ? `<div style="font-size:12px;font-weight:700;color:${l.dueBadgeColor}">${l.dueBadgeLabel}</div>` : ''}
@@ -3098,8 +3098,8 @@ function barsSVG(r) {
     const docTitle = isInvoice ? (isInv ? 'Invoice' : 'Statement of Account') : meta.title;
     const docRefLabel = isInvoice ? (isInv ? 'Invoice No.' : 'SOA No.') : 'Reference No.';
     const docNumberFieldLabel = isInv ? 'Invoice Number' : 'Statement (SOA) Number';
-    const paymentStatusColor = d.paymentStatus === 'Paid' ? 'oklch(0.45 0 0)' : d.paymentStatus === 'Partial' ? 'oklch(0.55 0.14 80)' : 'oklch(0.55 0.18 25)';
-    const paymentStatusBg = d.paymentStatus === 'Paid' ? 'oklch(0.92 0 0)' : d.paymentStatus === 'Partial' ? 'oklch(0.93 0.07 80)' : 'oklch(0.92 0.08 25)';
+    const paymentStatusColor = d.paymentStatus === 'Paid' ? 'oklch(0.45 0 0)' : d.paymentStatus === 'Partial' ? 'oklch(0.55 0 0)' : 'oklch(0.55 0.18 25)';
+    const paymentStatusBg = d.paymentStatus === 'Paid' ? 'oklch(0.92 0 0)' : d.paymentStatus === 'Partial' ? 'oklch(0.93 0 0)' : 'oklch(0.92 0.08 25)';
     const packageRateRows = [
       { key: 'basic', label: 'Package 1 - Basic' },
       { key: 'standard', label: 'Package 2 - Standard' },
@@ -3241,7 +3241,7 @@ function barsSVG(r) {
             </div>
             <div style="display:flex;gap:8px;flex:none">
               ${r.type === 'quotation' ? `<button type="button" data-action="doc-book-shoot" data-id="${esc(r.id)}" title="Client pushed through — create a booked shoot from this quotation" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.45 0 0);color:#fff;font-size:12.5px;font-weight:700">✓ Book</button>` : ''}
-              <button type="button" data-action="doc-history-edit" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.93 0.03 250);color:oklch(0.45 0.13 260);font-size:12.5px;font-weight:700">Edit</button>
+              <button type="button" data-action="doc-history-edit" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.93 0 0);color:oklch(0.45 0 0);font-size:12.5px;font-weight:700">Edit</button>
               <button type="button" data-action="doc-history-download" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.92 0 0);color:oklch(0.4 0 0);font-size:12.5px;font-weight:700">Download</button>
               <button type="button" data-action="doc-history-delete" data-id="${esc(r.id)}" style="all:unset;cursor:pointer;padding:8px 12px;border-radius:8px;background:oklch(0.92 0.08 25);color:oklch(0.5 0.19 25);font-size:12.5px;font-weight:700">Delete</button>
             </div>
@@ -3324,7 +3324,7 @@ function barsSVG(r) {
           <div class="field"><label>Inclusions</label><textarea rows="4" data-bind="docDraft.lineItems" placeholder="One per line, e.g.&#10;Full-day video shoot - ₱10,000&#10;Drone coverage - ₱3,000&#10;Editing and color grading - ₱2,000">${esc(d.lineItems)}</textarea><div style="font-size:11px;color:oklch(0.5 0 0);margin-top:4px">One item per line. Add "- ₱amount" at the end to show a price. Each line becomes a numbered inclusion.</div></div>
         </div>` : ''}
         ${state.editingDocId ? `
-        <div style="font-size:12px;color:oklch(0.45 0.13 260);background:oklch(0.96 0.03 260);border:1px solid oklch(0.86 0.05 260);padding:8px 11px;border-radius:9px;margin-top:4px">✎ Editing this ${docTitle.toLowerCase()}${isInvoice ? ` (#${esc(d.invoiceNumber)})` : ''} — “Update” saves it back to the same record (no new copy).</div>
+        <div style="font-size:12px;color:oklch(0.45 0 0);background:oklch(0.96 0 0);border:1px solid oklch(0.86 0 0);padding:8px 11px;border-radius:9px;margin-top:4px">✎ Editing this ${docTitle.toLowerCase()}${isInvoice ? ` (#${esc(d.invoiceNumber)})` : ''} — “Update” saves it back to the same record (no new copy).</div>
         <div style="display:flex;gap:8px;margin-top:8px">
           <button type="button" class="btn-primary" style="flex:1;text-align:center" data-action="doc-generate">Update ${docTitle}</button>
           <button type="button" class="btn-ghost" style="text-align:center;background:var(--card2);padding:0 16px" data-action="doc-cancel-edit">Cancel</button>
@@ -3438,19 +3438,19 @@ function barsSVG(r) {
       <div class="card" style="padding:16px">
         <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0 0)"><span>🔥</span> Pace ngayong buwan</div>
         <div class="sg" style="font-size:22px;font-weight:700;margin-top:8px">${esc(ctx.smartInsights.pace.amountLabel)}</div>
-        ${ctx.smartInsights.pace.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.95 0.06 45)' : 'oklch(0.93 0 0)'};color:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)'}">${ctx.smartInsights.pace.pct > 0 ? '▲' : '▼'} ${Math.abs(ctx.smartInsights.pace.pct)}% vs last month</span></div>` : ''}
+        ${ctx.smartInsights.pace.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.95 0 0)' : 'oklch(0.93 0 0)'};color:${ctx.smartInsights.pace.pct > 0 ? 'oklch(0.62 0 0)' : 'oklch(0.5 0 0)'}">${ctx.smartInsights.pace.pct > 0 ? '▲' : '▼'} ${Math.abs(ctx.smartInsights.pace.pct)}% vs last month</span></div>` : ''}
         <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:9px;line-height:1.5">Same point noong nakaraang buwan: ${esc(ctx.smartInsights.pace.lastLabel)}.</div>
       </div>
       <div class="card" style="padding:16px">
         <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0 0)"><span>🎯</span> Projected month end</div>
         <div class="sg" style="font-size:22px;font-weight:700;margin-top:8px">${esc(ctx.smartInsights.projected.amountLabel)}</div>
-        <div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.95 0.06 45)' : 'oklch(0.93 0 0)'};color:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.62 0.17 45)' : 'oklch(0.5 0 0)'}">${ctx.smartInsights.projected.over > 0 ? esc(ctx.smartInsights.projected.overLabel) + ' over' : esc(ctx.smartInsights.projected.overLabel) + ' under'} last month</span></div>
+        <div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.95 0 0)' : 'oklch(0.93 0 0)'};color:${ctx.smartInsights.projected.over > 0 ? 'oklch(0.62 0 0)' : 'oklch(0.5 0 0)'}">${ctx.smartInsights.projected.over > 0 ? esc(ctx.smartInsights.projected.overLabel) + ' over' : esc(ctx.smartInsights.projected.overLabel) + ' under'} last month</span></div>
         <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:9px;line-height:1.5">Sa run rate mo ngayon, ito ang tatapusin mong gastos sa buwan.</div>
       </div>
       ${ctx.smartInsights.mover ? `<div class="card" style="padding:16px">
         <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:oklch(0.5 0 0)"><span>📈</span> Biggest mover</div>
         <div class="sg" style="font-size:20px;font-weight:700;margin-top:8px">${esc(ctx.smartInsights.mover.name)} ${esc(ctx.smartInsights.mover.amountLabel)}</div>
-        ${ctx.smartInsights.mover.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:oklch(0.95 0.06 45);color:oklch(0.62 0.17 45)">▲ ${ctx.smartInsights.mover.pct}% vs last month</span></div>` : ''}
+        ${ctx.smartInsights.mover.pct !== null ? `<div><span style="display:inline-flex;align-items:center;gap:4px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:8px;background:oklch(0.95 0 0);color:oklch(0.62 0 0)">▲ ${ctx.smartInsights.mover.pct}% vs last month</span></div>` : ''}
         <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:9px;line-height:1.5">Dito pinaka lumaki yung gastos mo. Last month: ${esc(ctx.smartInsights.mover.lastLabel)}.</div>
       </div>` : ''}
       ${isPersonal() ? '' : `      <div class="card" style="padding:16px">
@@ -3487,14 +3487,14 @@ function barsSVG(r) {
         </div>
         <div>
           <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px"><span style="color:oklch(0.42 0 0)">Expenses</span><span style="font-weight:700">${fmtMoney(ctx.selMonthExpenses)}</span></div>
-          <div style="height:10px;background:oklch(0.91 0 0);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.round((ctx.selMonthExpenses / ctx.selMonthChartMax) * 100)}%;background:oklch(0.62 0.17 45);border-radius:5px"></div></div>
+          <div style="height:10px;background:oklch(0.91 0 0);border-radius:5px;overflow:hidden"><div style="height:100%;width:${Math.round((ctx.selMonthExpenses / ctx.selMonthChartMax) * 100)}%;background:oklch(0.62 0 0);border-radius:5px"></div></div>
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid oklch(0 0 0 / 0.06)">
         <span style="font-size:12.5px;font-weight:600;color:oklch(0.42 0 0)">Net Profit</span>
         <span style="font-size:16px;font-weight:700;color:${ctx.selMonthNetProfit > 0 ? 'oklch(0.45 0 0)' : 'oklch(0.58 0.19 25)'}">${fmtMoney(ctx.selMonthNetProfit)}</span>
       </div>
-      ${ctx.selMonthOutstanding > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px"><span style="color:oklch(0.5 0 0)">Outstanding (still to collect)</span><span style="font-weight:700;color:oklch(0.62 0.17 45)">${fmtMoney(ctx.selMonthOutstanding)}</span></div>` : ''}
+      ${ctx.selMonthOutstanding > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px"><span style="color:oklch(0.5 0 0)">Outstanding (still to collect)</span><span style="font-weight:700;color:oklch(0.62 0 0)">${fmtMoney(ctx.selMonthOutstanding)}</span></div>` : ''}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px">
       <div class="card">
@@ -3635,7 +3635,7 @@ function barsSVG(r) {
       { value: 'General Project', label: 'General Project', icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><rect x="2.5" y="6" width="13.5" height="12" rx="2"/><path d="M16 10l5.5-3v10L16 14z"/></svg>' },
     ].map(tp => {
       const active = d.shootType === tp.value;
-      const accent = tp.value === 'Real Estate' ? { color: 'oklch(0.5 0.16 235)', bg: 'oklch(0.55 0.15 240 / 0.16)' } : { color: 'oklch(0.45 0 0)', bg: 'oklch(0.5 0 0 / 0.14)' };
+      const accent = tp.value === 'Real Estate' ? { color: 'oklch(0.5 0 0)', bg: 'oklch(0.55 0 0 / 0.16)' } : { color: 'oklch(0.45 0 0)', bg: 'oklch(0.5 0 0 / 0.14)' };
       return { ...tp, bg: active ? accent.bg : 'oklch(0.97 0 0)', color: active ? accent.color : 'oklch(0.5 0 0)', border: active ? accent.color : 'oklch(0 0 0 / 0.08)' };
     });
 
@@ -3852,7 +3852,7 @@ function barsSVG(r) {
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border3)">
               <div style="font-size:12.5px;color:oklch(0.5 0 0)">Total (${draftGrandTotalLabel}) · Remaining Balance</div>
-              <div style="font-size:15px;font-weight:800;color:oklch(0.62 0.17 45)">${draftBalanceLabel}</div>
+              <div style="font-size:15px;font-weight:800;color:oklch(0.62 0 0)">${draftBalanceLabel}</div>
             </div>
           </div>` : ''}
           ${showSimpleTotal ? `
@@ -3863,7 +3863,7 @@ function barsSVG(r) {
             </div>
             <div style="text-align:right">
               <div style="font-size:11.5px;color:oklch(0.5 0 0)">Remaining Balance</div>
-              <div style="font-size:15px;font-weight:800;color:oklch(0.62 0.17 45)">${draftBalanceLabel}</div>
+              <div style="font-size:15px;font-weight:800;color:oklch(0.62 0 0)">${draftBalanceLabel}</div>
             </div>
           </div>` : ''}
           ${isRealEstate && isScriptedShootType ? `
@@ -4095,7 +4095,7 @@ function barsSVG(r) {
         ${exportRangeControls(rk, 'finance')}
         <div style="display:flex;gap:10px">
           <button type="button" class="btn-primary" style="flex:1;justify-content:center;text-align:center" data-action="finance-export-csv">Download CSV</button>
-          <button type="button" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 16px;border-radius:9px;background:oklch(0.55 0.14 235 / 0.14);color:oklch(0.42 0.13 235);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center" data-action="finance-export-pdf">Download PDF</button>
+          <button type="button" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 16px;border-radius:9px;background:oklch(0.55 0 0 / 0.14);color:oklch(0.42 0 0);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center" data-action="finance-export-pdf">Download PDF</button>
         </div>
         <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:12px;line-height:1.5">Income only (Full-Time + Side Hustle collected) for the selected range. Separate from expenses.</div>
       </div>
@@ -4196,7 +4196,7 @@ function barsSVG(r) {
         ${exportRangeControls(rk, 'expense')}
         <div style="display:flex;gap:10px">
           <button type="button" class="btn-primary" style="flex:1;justify-content:center;text-align:center" data-action="expense-export-csv">Download CSV</button>
-          <button type="button" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 16px;border-radius:9px;background:oklch(0.55 0.14 235 / 0.14);color:oklch(0.42 0.13 235);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center" data-action="expense-export-pdf">Download PDF</button>
+          <button type="button" style="all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 16px;border-radius:9px;background:oklch(0.55 0 0 / 0.14);color:oklch(0.42 0 0);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center" data-action="expense-export-pdf">Download PDF</button>
         </div>
         <div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:12px;line-height:1.5">Expenses only, itemized with a subtotal per month, for the selected range. Separate from income.</div>
       </div>
@@ -4429,14 +4429,14 @@ function barsSVG(r) {
     ${ctx.gearRoiOther > 0 ? `
     <div class="card" style="padding:14px 16px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap">
       <div style="flex:1;min-width:150px;background:oklch(0.97 0 0);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase">From shoots</div><div class="sg" style="font-size:17px;font-weight:800;margin-top:3px;color:oklch(0.5 0 0)">${fmtMoney(ctx.gearRoiShoots)}</div></div>
-      <div style="flex:1;min-width:150px;background:oklch(0.97 0 0);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase">From other (rentals)</div><div class="sg" style="font-size:17px;font-weight:800;margin-top:3px;color:oklch(0.55 0.14 70)">${fmtMoney(ctx.gearRoiOther)}</div></div>
+      <div style="flex:1;min-width:150px;background:oklch(0.97 0 0);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:oklch(0.5 0 0);text-transform:uppercase">From other (rentals)</div><div class="sg" style="font-size:17px;font-weight:800;margin-top:3px;color:oklch(0.55 0 0)">${fmtMoney(ctx.gearRoiOther)}</div></div>
     </div>` : ''}
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin-bottom:24px">
       <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">Total Invested</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px">${fmtMoney(ctx.gearTotalCost)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">${ctx.gearItems.length} item${ctx.gearItems.length === 1 ? '' : 's'}</div></div>
       <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">Recovered from Sales</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px;color:oklch(0.5 0 0)">${fmtMoney(ctx.gearSoldProceeds)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">${ctx.gearSoldCount} sold</div></div>
       <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">Net to Recover</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px">${fmtMoney(ctx.gearNetInvestment)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">after sales</div></div>
-      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">${reached ? 'Surplus' : 'Still to Recover'}</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px;color:${reached ? 'oklch(0.5 0 0)' : 'oklch(0.62 0.17 45)'}">${fmtMoney(reached ? surplus : ctx.gearRoiRemaining)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">via side income</div></div>
+      <div class="card" style="padding:18px"><div style="color:oklch(0.45 0 0);font-size:12px;font-weight:600;text-transform:uppercase">${reached ? 'Surplus' : 'Still to Recover'}</div><div class="sg" style="font-size:22px;font-weight:700;margin-top:6px;color:${reached ? 'oklch(0.5 0 0)' : 'oklch(0.62 0 0)'}">${fmtMoney(reached ? surplus : ctx.gearRoiRemaining)}</div><div style="font-size:11.5px;color:oklch(0.5 0 0);margin-top:2px">via side income</div></div>
     </div>
 
     <div class="search-wrap">
@@ -4660,8 +4660,8 @@ function barsSVG(r) {
     const pageFn = pageMap[state.view] || viewDashboard;
 
     const html = `
-      ${offlineMode ? `<div style="position:sticky;top:0;z-index:100;background:oklch(0.62 0.17 45);color:#fff;padding:9px 14px;text-align:center;font-size:12.5px;font-weight:600">⚠ Offline — showing your last saved data. Editing is disabled until you reconnect.</div>` : ''}
-      ${IS_VIEWER ? `<div style="position:sticky;top:0;z-index:100;background:oklch(0.42 0.11 255);color:#fff;padding:9px 14px;text-align:center;font-size:12.5px;font-weight:600">👁 View only. You are a viewer here, changes are turned off.</div>` : ''}
+      ${offlineMode ? `<div style="position:sticky;top:0;z-index:100;background:oklch(0.62 0 0);color:#fff;padding:9px 14px;text-align:center;font-size:12.5px;font-weight:600">⚠ Offline — showing your last saved data. Editing is disabled until you reconnect.</div>` : ''}
+      ${IS_VIEWER ? `<div style="position:sticky;top:0;z-index:100;background:oklch(0.42 0 0);color:#fff;padding:9px 14px;text-align:center;font-size:12.5px;font-weight:600">👁 View only. You are a viewer here, changes are turned off.</div>` : ''}
       <div class="app-shell">
         ${renderSidebar()}
         <main class="main">${pageFn(ctx)}</main>
